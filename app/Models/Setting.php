@@ -11,6 +11,6 @@ class Setting extends Model
     use HasFactory;
 
     protected $fillable = [
-        'name', 'address', 'contact', 'tin_number', 'license_key'
+        'name', 'address', 'contact', 'tin_number', 'license_key', 'logo_link'
     ];
 }

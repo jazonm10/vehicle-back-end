@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('contact')->nullable();
             $table->string('tin_number')->nullable();
             $table->string('license_key')->nullable();
+            $table->longText('logo_link')->nullable();
             $table->timestamps();
         });
     }
