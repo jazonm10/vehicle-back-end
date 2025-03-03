@@ -21,6 +21,7 @@ class DatabaseSeeder extends Seeder
         // ]);
 
         $this->call(UserPermissionSeeder::class);
+        $this->call(SettingSeeder::class);
         $this->call(ThemeSeeder::class);
     }
 }

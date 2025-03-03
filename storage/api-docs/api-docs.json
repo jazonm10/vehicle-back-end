@@ -1,0 +1,178 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Production Management System",
+        "version": "1.0.0"
+    },
+    "paths": {
+        "/api/setting": {
+            "get": {
+                "tags": [
+                    "Setting"
+                ],
+                "summary": "Get list of setting",
+                "description": "Get all setting",
+                "operationId": "ae7d87d76fada074ea883f2e1e23ea62",
+                "responses": {
+                    "200": {
+                        "description": "Successful operation"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Setting"
+                ],
+                "summary": "Create a new user",
+                "description": "Create a new setting",
+                "operationId": "73e029d0273bbeb45ef7aac868663356",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "contact",
+                                    "email"
+                                ],
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "example": "BTC Power Cebu Inc."
+                                    },
+                                    "address": {
+                                        "type": "string",
+                                        "example": "MEPZ1 Main Rd, MEPZ 1, Lapu-Lapu City, Cebu"
+                                    },
+                                    "contact": {
+                                        "type": "string",
+                                        "example": "(032) 383 9299"
+                                    },
+                                    "logo_link": {
+                                        "type": "string",
+                                        "example": "john@example.com"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "User created"
+                    }
+                }
+            }
+        },
+        "/api/setting/{id}": {
+            "get": {
+                "tags": [
+                    "Setting"
+                ],
+                "summary": "Get a setting by ID",
+                "description": "Get a specific setting",
+                "operationId": "d0d2e9167b36c60236ad07107397b36e",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Setting found"
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Setting"
+                ],
+                "summary": "Update a setting",
+                "description": "Update a setting",
+                "operationId": "0900f9e217dd9743de1aa7d3df57266d",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "contact",
+                                    "email"
+                                ],
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "example": "BTC Power Cebu Inc."
+                                    },
+                                    "address": {
+                                        "type": "string",
+                                        "example": "MEPZ1 Main Rd, MEPZ 1, Lapu-Lapu City, Cebu"
+                                    },
+                                    "contact": {
+                                        "type": "string",
+                                        "example": "(032) 383 9299"
+                                    },
+                                    "logo_link": {
+                                        "type": "string",
+                                        "example": "john@example.com"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "User updated"
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Setting"
+                ],
+                "summary": "Delete a setting",
+                "description": "Delete a setting",
+                "operationId": "323e177b65c5dfbfc7863c2efb353129",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "User setting"
+                    }
+                }
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Setting",
+            "description": "Setting"
+        }
+    ]
+}

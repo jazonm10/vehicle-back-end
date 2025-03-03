@@ -14,6 +14,7 @@ class ThemeSeeder extends Seeder
      */
     public function run(): void
     {
+        Theme::truncate();
         $theme = [
             'Joomla' => 'background: linear-gradient(to right, #1e3c72, #2a5298);',
             'DeepPurple' => 'background: linear-gradient(to right, #673ab7, #512da8);',
