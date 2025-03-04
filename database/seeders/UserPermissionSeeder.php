@@ -52,7 +52,7 @@ class UserPermissionSeeder extends Seeder
 
             $data = [
                 'name' => $value,
-                'email' => $value . '@hris.tapsend.click',
+                'email' => $value . '@btcpower.com',
                 'password' => Hash::make('password')
             ];
             $user = User::create($data);
