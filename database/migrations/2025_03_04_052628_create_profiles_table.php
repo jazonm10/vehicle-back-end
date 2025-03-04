@@ -20,8 +20,8 @@ return new class extends Migration
             $table->string('gender')->nullable();
             $table->string('birth_date')->nullable();
             $table->string('contact_number')->nullable();
-            $table->string('address')->nullable();
-            $table->longText('properties')->nullable();
+            $table->string('permanent_address')->nullable();
+            $table->string('present_address')->nullable();
             $table->timestamps();
         });
     }

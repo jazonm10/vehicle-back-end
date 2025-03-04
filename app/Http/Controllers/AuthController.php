@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Models\Profile;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 
@@ -16,10 +17,29 @@ class AuthController extends Controller
         $fields = $request->validate([
             'name' => 'required:max:255',
             'email' => 'required|email|unique:users',
-            'password' => 'required|confirmed'
+            'password' => 'required|confirmed',
+            'first_name' => 'required:max:255',
+            'last_name' => 'required:max:255',
+            'gender' => 'required:max:255',
+            'birth_date' => 'required:max:255',
+            'contact_number' => 'required:max:255',
+            'permanent_address' => 'required:max:255',
+            'present_address' => 'required:max:255'
         ]);
 
         $user = User::create($fields);
+
+        $profile = Profile::create([
+            'user_id' => $user->id,
+            'first_name' => $request->get('first_name'),
+            'middle_name' => $request->get('middle_name'),
+            'last_name' => $request->get('last_name'),
+            'gender' => $request->get('gender'),
+            'birth_date' => $request->get('birth_date'),
+            'contact_number' => $request->get('contact_number'),
+            'permanent_address' => $request->get('permanent_address'),
+            'present_address' => $request->get('present_address')
+        ]);
 
         $token = $user->createToken($request->name);
 

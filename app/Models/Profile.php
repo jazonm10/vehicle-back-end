@@ -5,19 +5,22 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class Profile extends Model
+use Spatie\MediaLibrary\HasMedia;
+use Spatie\MediaLibrary\InteractsWithMedia;
+
+class Profile extends Model implements HasMedia
 {
     /** @use HasFactory<\Database\Factories\ProfileFactory> */
-    use HasFactory;
+    use HasFactory, InteractsWithMedia;
 
     protected $fillable = [
+        'user_id',
         'first_name',
         'middle_name',
         'last_name',
         'gender',
         'birth_date',
         'contact_number',
-        'address',
-        'properties'
+        'address'
     ];
 }
