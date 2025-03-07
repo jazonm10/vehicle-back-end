@@ -39,6 +39,11 @@ class User extends Authenticatable
         'remember_token',
     ];
 
+    public function settings()
+    {
+        return $this->hasOne('App\Models\UserSetting', 'user_id', 'id');
+    } 
+
     /**
      * Get the attributes that should be cast.
      *

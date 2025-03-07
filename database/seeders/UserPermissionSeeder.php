@@ -9,6 +9,7 @@ use Spatie\Permission\Models\Role;
 use Spatie\Permission\Models\Permission;
 
 use App\Models\User;
+use App\Models\UserSetting;
 
 use Illuminate\Support\Facades\Hash;
 
@@ -58,6 +59,15 @@ class UserPermissionSeeder extends Seeder
             $user = User::create($data);
             $user->assignRole($value);
             $user->givePermissionTo($permission[$value]);
+
+            
+            $user_setting = UserSetting::create([
+                'user_id' => $user->id,
+                'is_dark' => 1,
+                'theme_header' => 'background: rgba(0,40,85,1);',
+                'theme_button' => 'background: rgba(0,40,85,1);',
+                'theme_menu' => 'background: linear-gradient(172deg, rgba(0,40,85,1) 56%, rgba(98,187,70,1) 100%);'
+            ]);
 
         }
     }
