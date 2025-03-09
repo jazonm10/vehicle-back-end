@@ -44,6 +44,11 @@ class User extends Authenticatable
         return $this->hasOne('App\Models\UserSetting', 'user_id', 'id');
     } 
 
+    public function profile()
+    {
+        return $this->hasOne('App\Models\Profile', 'user_id', 'id');
+    } 
+
     /**
      * Get the attributes that should be cast.
      *

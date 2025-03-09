@@ -22,10 +22,14 @@ class UserPermissionSeeder extends Seeder
     {
         $user = ['menu user', 'create user', 'edit user', 'view user'];
 
+        $appointment = ['menu appointment', 'create appointment', 'edit appointment', 'view appointment'];
+
+        $patient = ['menu patient', 'create patient', 'edit patient', 'view patient'];
+
         $setting = ['menu setting', 'create setting', 'edit setting', 'view setting'];
 
         $permissions = array_merge(
-            $user, $setting
+            $user, $appointment, $patient, $setting
         );
 
         foreach ($permissions as $key=>$value) {
@@ -63,7 +67,7 @@ class UserPermissionSeeder extends Seeder
             
             $user_setting = UserSetting::create([
                 'user_id' => $user->id,
-                'is_dark' => 1,
+                'is_dark' => 0,
                 'theme_header' => 'background: rgba(0,40,85,1);',
                 'theme_button' => 'background: rgba(0,40,85,1);',
                 'theme_menu' => 'background: linear-gradient(172deg, rgba(0,40,85,1) 56%, rgba(98,187,70,1) 100%);'

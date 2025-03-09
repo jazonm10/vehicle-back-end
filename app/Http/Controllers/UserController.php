@@ -1,0 +1,138 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
+
+use Spatie\Permission\Models\Role;
+use Spatie\Permission\Models\Permission;
+
+use App\Models\User;
+use App\Models\Profile;
+
+use Illuminate\Support\Facades\DB;
+
+class UserController extends Controller implements HasMiddleware
+{
+    public static function middleware () 
+    {
+        return [
+            new Middleware('auth:sanctum', except: [])
+        ];
+    }
+
+    /**
+     * Display a listing of the resource.
+     */
+    public function index(Request $request)
+    {
+        $filter = $request->input('filter');
+
+        $user = User::query();
+        $user->whereNotIn('id', [1]);
+        $user->where(function ($query) use ($filter) {
+            $query->where('name', 'like', '%'.$filter.'%')
+                ->orWhere('email', 'like', '%'.$filter.'%')
+                ->orWhereHas('profile', function ($query) use ($filter) {
+                $query->whereRaw("CONCAT(first_name, ' ', last_name) like '%" . $filter . "%'");
+                });
+        });
+        
+        return $user->with(['profile', 'roles', 'permissions'])
+        ->paginate($request->input('per_row'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        //
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+        $fields = $request->validate([
+            'name' => 'required:max:255',
+            'email' => 'required|email|unique:users',
+            'password' => 'required|confirmed',
+            'first_name' => 'required:max:255',
+            'last_name' => 'required:max:255',
+            'gender' => 'required:max:255',
+            'birth_date' => 'required:max:255',
+            'contact_number' => 'required:max:255',
+            'permanent_address' => 'required:max:255',
+            'present_address' => 'required:max:255'
+        ]);
+
+        $user = User::create($fields);
+
+        $profile = Profile::create([
+            'user_id' => $user->id,
+            'first_name' => $request->get('first_name'),
+            'middle_name' => $request->get('middle_name'),
+            'last_name' => $request->get('last_name'),
+            'gender' => $request->get('gender'),
+            'birth_date' => $request->get('birth_date'),
+            'contact_number' => $request->get('contact_number'),
+            'permanent_address' => $request->get('permanent_address'),
+            'present_address' => $request->get('present_address')
+        ]);
+
+        return [
+            'user' => $user
+        ];
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(User $user)
+    {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(User $user)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, User $user)
+    {
+        DB::table('profiles')
+        ->where('user_id', $user->id)
+        ->update([
+            'first_name' => $request->get('first_name'),
+            'middle_name' => $request->get('middle_name'),
+            'last_name' => $request->get('last_name'),
+            'gender' => $request->get('gender'),
+            'birth_date' => $request->get('birth_date'),
+            'contact_number' => $request->get('contact_number'),
+            'permanent_address' => $request->get('permanent_address'),
+            'present_address' => $request->get('present_address')
+        ]);
+
+        return [
+            'user' => $user
+        ];
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(User $user)
+    {
+        //
+    }
+}
