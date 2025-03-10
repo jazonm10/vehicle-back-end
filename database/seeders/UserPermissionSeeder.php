@@ -70,7 +70,8 @@ class UserPermissionSeeder extends Seeder
                 'is_dark' => 0,
                 'theme_header' => 'background: rgba(0,40,85,1);',
                 'theme_button' => 'background: rgba(0,40,85,1);',
-                'theme_menu' => 'background: linear-gradient(172deg, rgba(0,40,85,1) 56%, rgba(98,187,70,1) 100%);'
+                'theme_menu' => 'background: linear-gradient(172deg, rgba(0,40,85,1) 56%, rgba(98,187,70,1) 100%);',
+                'theme_input' => '#002855'
             ]);
 
         }

@@ -18,6 +18,7 @@ return new class extends Migration
             $table->longText('theme_header')->nullable();
             $table->longText('theme_button')->nullable();
             $table->longText('theme_menu')->nullable();
+            $table->longText('theme_input')->nullable();
             $table->timestamps();
         });
     }

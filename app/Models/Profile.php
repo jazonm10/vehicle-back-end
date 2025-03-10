@@ -21,6 +21,7 @@ class Profile extends Model implements HasMedia
         'gender',
         'birth_date',
         'contact_number',
-        'address'
+        'permanent_address',
+        'present_address'
     ];
 }

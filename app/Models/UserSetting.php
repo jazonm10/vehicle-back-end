@@ -14,6 +14,7 @@ class UserSetting extends Model
         'user_id', 'is_dark',
         'theme_header',
         'theme_button',
-        'theme_menu'
+        'theme_menu',
+        'theme_input'
     ];
 }
