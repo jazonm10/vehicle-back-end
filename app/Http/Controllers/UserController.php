@@ -14,6 +14,8 @@ use App\Models\Profile;
 
 use Illuminate\Support\Facades\DB;
 
+use Illuminate\Support\Facades\Hash;
+
 class UserController extends Controller implements HasMiddleware
 {
     public static function middleware () 
@@ -134,5 +136,40 @@ class UserController extends Controller implements HasMiddleware
     public function destroy(User $user)
     {
         //
+    }
+
+    public function role(Request $request)
+    {   
+        $result = Role::where('id', '!=', 1);
+        if ($request->input('id')) {
+            $result->where('id', '=', $request->input('id'));
+        }
+        if ($request->input('permissions')) {
+            $result->with('permissions');
+        }
+        return $result->get();
+    }
+
+    public function manage_permission (Request $request, $id) {
+        $data = $request->all();
+        $permission = $request->get('permission');
+        $user = User::find($id);
+        $user->revokePermissionTo($permission['revoke']);
+        $user->givePermissionTo($permission['give']);
+        return $user;
+    }
+
+    public function manage_password(Request $request, User $user)
+    {
+        $fields = $request->validate([
+            'password' => 'required|confirmed'
+        ]);
+
+        $result = User::find($user->id);
+        $result->update([
+            'password' => Hash::make($request->get('password'))
+        ]);
+
+        return response()->json(compact('user'),201);
     }
 }

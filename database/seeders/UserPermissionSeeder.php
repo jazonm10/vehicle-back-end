@@ -9,18 +9,21 @@ use Spatie\Permission\Models\Role;
 use Spatie\Permission\Models\Permission;
 
 use App\Models\User;
+use App\Models\Profile;
 use App\Models\UserSetting;
 
 use Illuminate\Support\Facades\Hash;
+
+use Faker\Generator as Faker;
 
 class UserPermissionSeeder extends Seeder
 {
     /**
      * Run the database seeds.
      */
-    public function run(): void
+    public function run(Faker $faker): void
     {
-        $user = ['menu user', 'create user', 'edit user', 'view user'];
+        $user = ['menu user', 'create user', 'edit user', 'view user', 'manage user password', 'manage user permission'];
 
         $appointment = ['menu appointment', 'create appointment', 'edit appointment', 'view appointment'];
 
@@ -63,6 +66,18 @@ class UserPermissionSeeder extends Seeder
             $user = User::create($data);
             $user->assignRole($value);
             $user->givePermissionTo($permission[$value]);
+
+            $profile = Profile::create([
+                'user_id' => $user->id,
+                'first_name' => $faker->firstName,
+                'middle_name' => '',
+                'last_name' => $faker->lastName,
+                'gender' => 'Gender',
+                'birth_date' => $faker->dateTime,
+                'contact_number' => $faker->phoneNumber,
+                'permanent_address' => '',
+                'present_address' => ''
+            ]);
 
             
             $user_setting = UserSetting::create([

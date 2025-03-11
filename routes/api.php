@@ -18,4 +18,15 @@ Route::post('/login', [AuthController::class, 'login']);
 Route::post('/logout', [AuthController::class, 'logout'])
 ->middleware('auth:sanctum');
 
+Route::prefix('user-role')->middleware(['auth:sanctum'])->group(function () {
+    Route::get('/', [UserController::class, 'role']);
+});
+
+Route::prefix('user-permission')->middleware(['auth:sanctum'])->group(function () {
+    Route::put('/{user}', [UserController::class, 'manage_permission']);
+});
+
+Route::prefix('user-password')->middleware(['auth:sanctum'])->group(function () {
+    Route::put('/{user}', [UserController::class, 'manage_password']);
+});
 
