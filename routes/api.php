@@ -5,13 +5,23 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\SettingController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\ThemeController;
 
 // Route::get('/user', function (Request $request) {
 //     return $request->user();
 // })->middleware('auth:sanctum');
 
 Route::apiResource('setting', SettingController::class);
-Route::apiResource('user', UserController::class);
+Route::apiResource('theme', ThemeController::class);
+// Route::apiResource('user', UserController::class);
+
+Route::prefix('user')->middleware(['auth:sanctum'])->group(function () {
+    Route::get('/', [UserController::class, 'index']);
+    Route::get('/{user}', [UserController::class, 'show']);
+    Route::post('/', [UserController::class, 'store']);
+    Route::post('/{profile}', [UserController::class, 'update']);
+    Route::delete('/{user}', [UserController::class, 'destroy']);
+});
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);

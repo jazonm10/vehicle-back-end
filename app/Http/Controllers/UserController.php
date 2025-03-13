@@ -11,6 +11,7 @@ use Spatie\Permission\Models\Permission;
 
 use App\Models\User;
 use App\Models\Profile;
+use App\Models\UserSetting;
 
 use Illuminate\Support\Facades\DB;
 
@@ -73,6 +74,9 @@ class UserController extends Controller implements HasMiddleware
         ]);
 
         $user = User::create($fields);
+        $user->assignRole('user');
+        $user->givePermissionTo(User::default_permission());
+        $user->revokePermissionTo(User::default_permission());
 
         $profile = Profile::create([
             'user_id' => $user->id,
@@ -85,6 +89,23 @@ class UserController extends Controller implements HasMiddleware
             'permanent_address' => $request->get('permanent_address'),
             'present_address' => $request->get('present_address')
         ]);
+
+        $user_setting = UserSetting::create([
+            'user_id' => $user->id,
+            'is_dark' => 0,
+            'theme_header' => 'background: #002855',
+            'theme_background' => 'background: #ffffff',
+            'theme_button' => 'background: #002855',
+            'theme_menu' => 'background: linear-gradient(172deg, rgba(0,40,85,1) 56%, rgba(98,187,70,1) 100%);',
+            'theme_input' => '#002855'
+        ]);
+
+        // Attach image using Spatie MediaLibrary
+        $file = $request->hasFile('file');
+        if ($file) {
+            $profile->addMedia($request->file('file'))
+            ->toMediaCollection('profile', 'profile');
+        }
 
         return [
             'user' => $user
@@ -110,11 +131,10 @@ class UserController extends Controller implements HasMiddleware
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, User $user)
+    public function update(Request $request, Profile $profile)
     {
-        DB::table('profiles')
-        ->where('user_id', $user->id)
-        ->update([
+        $profile = Profile::find($profile->id);
+        $profile->update([
             'first_name' => $request->get('first_name'),
             'middle_name' => $request->get('middle_name'),
             'last_name' => $request->get('last_name'),
@@ -125,8 +145,15 @@ class UserController extends Controller implements HasMiddleware
             'present_address' => $request->get('present_address')
         ]);
 
+        $file = $request->hasFile('file');
+        if ($file) {
+            $profile->clearMediaCollection('profile'); // Delete old image
+            $profile->addMedia($request->file('file'))
+            ->toMediaCollection('profile', 'profile'); // Add new image
+        }
+
         return [
-            'user' => $user
+            'profile' => $profile
         ];
     }
 

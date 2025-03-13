@@ -83,8 +83,9 @@ class UserPermissionSeeder extends Seeder
             $user_setting = UserSetting::create([
                 'user_id' => $user->id,
                 'is_dark' => 0,
-                'theme_header' => 'background: rgba(0,40,85,1);',
-                'theme_button' => 'background: rgba(0,40,85,1);',
+                'theme_header' => 'background: #002855',
+                'theme_background' => 'background: #ffffff',
+                'theme_button' => 'background: #002855',
                 'theme_menu' => 'background: linear-gradient(172deg, rgba(0,40,85,1) 56%, rgba(98,187,70,1) 100%);',
                 'theme_input' => '#002855'
             ]);

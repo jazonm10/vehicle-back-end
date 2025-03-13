@@ -4,17 +4,26 @@ namespace App\Http\Controllers;
 
 use App\Models\Theme;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\StoreThemeRequest;
-use App\Http\Requests\UpdateThemeRequest;
+use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
+
+use Illuminate\Http\Request;
 
 class ThemeController extends Controller
 {
+    public static function middleware () 
+    {
+        return [
+            new Middleware('auth:sanctum', except: [])
+        ];
+    }
+
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
-        //
+        return Theme::all();
     }
 
     /**
@@ -28,7 +37,7 @@ class ThemeController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StoreThemeRequest $request)
+    public function store(Request $request)
     {
         //
     }
@@ -52,7 +61,7 @@ class ThemeController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateThemeRequest $request, Theme $theme)
+    public function update(Request $request, Theme $theme)
     {
         //
     }

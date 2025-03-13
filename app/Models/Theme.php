@@ -11,6 +11,6 @@ class Theme extends Model
     use HasFactory;
 
     protected $fillable = [
-        'name', 'properties'
+        'name', 'color', 'properties'
     ];
 }

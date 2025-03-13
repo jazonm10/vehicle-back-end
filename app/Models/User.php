@@ -46,7 +46,8 @@ class User extends Authenticatable
 
     public function profile()
     {
-        return $this->hasOne('App\Models\Profile', 'user_id', 'id');
+        return $this->hasOne('App\Models\Profile', 'user_id', 'id')
+        ->with(['media']);
     } 
 
     /**
@@ -60,5 +61,22 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public static function default_permission () {
+        
+        $user = ['menu user', 'create user', 'edit user', 'view user', 'manage user password', 'manage user permission'];
+
+        $appointment = ['menu appointment', 'create appointment', 'edit appointment', 'view appointment'];
+
+        $patient = ['menu patient', 'create patient', 'edit patient', 'view patient'];
+
+        $setting = ['menu setting', 'create setting', 'edit setting', 'view setting'];
+
+        $permission = array_merge(
+            $user, $appointment, $patient, $setting
+        );
+
+        return $permission;
     }
 }

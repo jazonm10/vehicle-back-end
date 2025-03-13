@@ -16,6 +16,7 @@ return new class extends Migration
             $table->integer('user_id')->nullable();
             $table->boolean('is_dark')->nullable();
             $table->longText('theme_header')->nullable();
+            $table->longText('theme_background')->nullable();
             $table->longText('theme_button')->nullable();
             $table->longText('theme_menu')->nullable();
             $table->longText('theme_input')->nullable();

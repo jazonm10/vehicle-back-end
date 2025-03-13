@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('themes', function (Blueprint $table) {
             $table->id();
             $table->string('name')->nullable();
+            $table->string('color')->nullable();
             $table->longText('properties')->nullable();
             $table->timestamps();
         });

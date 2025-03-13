@@ -13,6 +13,7 @@ class UserSetting extends Model
     protected $fillable = [
         'user_id', 'is_dark',
         'theme_header',
+        'theme_background',
         'theme_button',
         'theme_menu',
         'theme_input'
