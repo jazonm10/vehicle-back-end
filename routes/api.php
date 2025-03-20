@@ -6,6 +6,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\SettingController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\ThemeController;
+use App\Http\Controllers\ItemController;
 
 // Route::get('/user', function (Request $request) {
 //     return $request->user();
@@ -39,4 +40,8 @@ Route::prefix('user-permission')->middleware(['auth:sanctum'])->group(function (
 Route::prefix('user-password')->middleware(['auth:sanctum'])->group(function () {
     Route::put('/{user}', [UserController::class, 'manage_password']);
 });
+
+
+
+Route::apiResource('item', ItemController::class);
 
