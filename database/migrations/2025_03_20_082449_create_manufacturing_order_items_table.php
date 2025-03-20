@@ -1,0 +1,52 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('manufacturing_order_items', function (Blueprint $table) {
+            $table->id();
+            $table->integer('manufacturing_order_id')->nullable();
+            $table->integer('manufacturing_order_item_type_id')->nullable();
+            $table->integer('manufacturing_order_item_status_id')->nullable();
+            $table->string('mo_id')->nullable();
+            $table->string('item_number')->nullable();
+            $table->string('group')->nullable();
+            $table->string('ipn')->nullable();
+            $table->string('description')->nullable();
+            $table->string('type')->nullable();
+            $table->string('manufacturing')->nullable();
+            $table->string('manufacturing_product_code')->nullable();
+            $table->string('source_location')->nullable();
+            $table->string('stock')->nullable();
+            $table->string('unit_quantity')->nullable();
+            $table->string('mo_quantity')->nullable();
+            $table->string('wip_quantity')->nullable();
+            $table->string('pick_quantity')->nullable();
+            $table->string('short_quantity')->nullable();
+            $table->string('unit')->nullable();
+            $table->string('invoice_number')->nullable();
+            $table->string('kitted')->nullable();
+            $table->string('individual_kitting')->nullable();
+            $table->string('track')->nullable();
+            $table->string('rack')->nullable();
+            $table->string('comment')->nullable();
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('manufacturing_order_items');
+    }
+};
