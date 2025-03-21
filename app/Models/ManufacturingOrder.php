@@ -24,6 +24,6 @@ class ManufacturingOrder extends Model
     public function manufacturing_order_items()
     {
         return $this->hasMany('App\Models\ManufacturingOrderItem', 'manufacturing_order_id', 'id')
-        ->with(['status', 'manage_user']);
+        ->with(['status', 'history']);
     }
 }

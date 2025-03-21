@@ -40,17 +40,17 @@ class ManufacturingOrderItem extends Model
 
     public function status()
     {
-        return $this->hasOne('App\Model\ManufacturingOrderItemStatus', 'id', 'manufacturing_order_item_status_id');
+        return $this->hasOne('App\Models\ManufacturingOrderItemStatus', 'id', 'manufacturing_order_item_status_id');
     }
     
     public function type()
     {
-        return $this->hasOne('App\Model\ManufacturingOrderItemType', 'id', 'manufacturing_order_item_type_id');
+        return $this->hasOne('App\Models\ManufacturingOrderItemType', 'id', 'manufacturing_order_item_type_id');
     }
 
     public function history()
     {
-        return $this->hasMany('App\Model\ManufacturingOrderItemLog', 'asset_inventory_id', 'id')
+        return $this->hasMany('App\Models\ManufacturingOrderItemLog', 'manufacturing_order_item_id', 'id')
         ->with(['status', 'manage_user']);
     }
 }

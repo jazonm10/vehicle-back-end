@@ -17,12 +17,12 @@ class ManufacturingOrderItemLog extends Model
 
     public function status()
     {
-        return $this->hasOne('App\ManufacturingOrderItemStatus', 'id', 'manufacturing_order_status_id');
+        return $this->hasOne('App\Models\ManufacturingOrderItemStatus', 'id', 'manufacturing_order_status_id');
     }
 
     public function manage_user()
     {
-        return $this->hasOne('App\User', 'id', 'manage_user')
+        return $this->hasOne('App\Models\User', 'id', 'manage_user')
         ->with('profile');
     }
 }
