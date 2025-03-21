@@ -89,12 +89,11 @@ class ManufacturingOrderController extends Controller implements HasMiddleware
             ]);
         }
         
-        return "ok";
-        // if ($result) {
-        //     return response($result, 201);
-        // } else {
-        //     return response('Their seems to be a problem, with the request.', 500);
-        // }
+        if ($result) {
+            return response($result, 201);
+        } else {
+            return response('Their seems to be a problem, with the request.', 500);
+        }
     }
 
     /**
