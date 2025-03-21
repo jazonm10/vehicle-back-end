@@ -24,7 +24,8 @@ class ManufacturingOrderController extends Controller implements HasMiddleware
     {
         $filter = $request->input('filter');
 
-        $respond = ManufacturingOrder::where('mo_id', 'like', '%'.$filter.'%');
+        $respond = ManufacturingOrder::where('mo_id', 'like', '%'.$filter.'%')
+        ->with(['manufacturing_order_items']);
 
         return $respond->paginate($request->input('per_row'));
     }
