@@ -70,39 +70,43 @@ class ManufacturingOrderController extends Controller implements HasMiddleware
         $result->save();
 
         $items = $request->input('items');
-
-        foreach ($items as $key=>$value) {
-            // return $value['mo_id'];
-            $res_item = ManufacturingOrderItem::create([
-                "manufacturing_order_id" => $result->id,
-                "manufacturing_order_item_type_id" => null,
-                "manufacturing_order_item_status_id" => 1,
-                "mo_id" => $value["mo_id"],
-                "item_number" => $value["item_number"],
-                "group" => $value["group"],
-                "ipn" => $value["ipn"],
-                "description" => $value["description"],
-                "type" => $value["type"],  
-                "manufacturing" => $value["manufacturing"],  
-                "manufacturing_product_code" => $value["manufacturing_product_code"],  
-                "source_location" => $value["source_location"],  
-                "stock" => $value["stock"],  
-                "unit_quantity" => $value["unit_quantity"],  
-                "mo_quantity" => $value["mo_quantity"],               
-                "wip_quantity" => $value["wip_quantity"],
-                "pick_quantity" => $value["pick_quantity"],
-                "short_quantity" => $value["short_quantity"],
-                "unit" => $value["unit"],
-                "invoice_number" => $value["invoice_number"],
-                "kitted" => $value["kitted"],
-                "individual_kitting" => $value["individual_kitting"],
-                "track" => $value["track"],
-                "rack" => $value["rack"],
-                "comment" => $value["comment"]
-            ]);
-
-
+        
+        if ($items) {
+            if (!empty($items)) {
+                
+                foreach ($items as $key=>$value) {
+                    // return $value['mo_id'];
+                    $res_item = ManufacturingOrderItem::create([
+                        "manufacturing_order_id" => $result->id,
+                        "manufacturing_order_item_type_id" => null,
+                        "manufacturing_order_item_status_id" => 1,
+                        "mo_id" => $value["mo_id"],
+                        "item_number" => $value["item_number"],
+                        "group" => $value["group"],
+                        "ipn" => $value["ipn"],
+                        "description" => $value["description"],
+                        "type" => $value["type"],  
+                        "manufacturing" => $value["manufacturing"],  
+                        "manufacturing_product_code" => $value["manufacturing_product_code"],  
+                        "source_location" => $value["source_location"],  
+                        "stock" => $value["stock"],  
+                        "unit_quantity" => $value["unit_quantity"],  
+                        "mo_quantity" => $value["mo_quantity"],               
+                        "wip_quantity" => $value["wip_quantity"],
+                        "pick_quantity" => $value["pick_quantity"],
+                        "short_quantity" => $value["short_quantity"],
+                        "unit" => $value["unit"],
+                        "invoice_number" => $value["invoice_number"],
+                        "kitted" => $value["kitted"],
+                        "individual_kitting" => $value["individual_kitting"],
+                        "track" => $value["track"],
+                        "rack" => $value["rack"],
+                        "comment" => $value["comment"]
+                    ]);
+                }
+            }
         }
+        
         
         if ($result) {
             return response($result, 201);
