@@ -57,7 +57,7 @@ class ManufacturingOrderController extends Controller implements HasMiddleware
 
         $items = $data["items"];
 
-        foreach ($permissions as $key=>$value) {
+        foreach ($items as $key=>$value) {
             ManufacturingOrderItem::create([
                 "manufacturing_order_id" => $value["manufacturing_order_id"],
                 "manufacturing_order_item_type_id" => $value["manufacturing_order_item_type_id"],
