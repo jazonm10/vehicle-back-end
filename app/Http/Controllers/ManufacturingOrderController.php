@@ -22,10 +22,22 @@ class ManufacturingOrderController extends Controller implements HasMiddleware
      */
     public function index(Request $request)
     {
-        $filter = $request->input('filter');
+        
+        $relation = [];
 
-        $respond = ManufacturingOrder::where('mo_id', 'like', '%'.$filter.'%')
-        ->with(['manufacturing_order_items']);
+
+        $filter = $request->input('filter');
+        $with_items = $request->input('with_items');
+
+        if ($with_items) {
+            $relation[] = 'manufacturing_order_items';
+        }
+
+        $respond = ManufacturingOrder::where('mo_id', 'like', '%'.$filter.'%');
+        
+        if (!empty($relation)) {
+            $respond->with(['manufacturing_order_items']);
+        }
 
         return $respond->paginate($request->input('per_row'));
     }
@@ -57,11 +69,11 @@ class ManufacturingOrderController extends Controller implements HasMiddleware
         ]);
         $result->save();
 
-        $items = $data["items"];
+        $items = $request->input('items');
 
         foreach ($items as $key=>$value) {
             // return $value['mo_id'];
-            ManufacturingOrderItem::create([
+            $res_item = ManufacturingOrderItem::create([
                 "manufacturing_order_id" => $result->id,
                 "manufacturing_order_item_type_id" => null,
                 "manufacturing_order_item_status_id" => 1,
@@ -88,6 +100,8 @@ class ManufacturingOrderController extends Controller implements HasMiddleware
                 "rack" => $value["rack"],
                 "comment" => $value["comment"]
             ]);
+
+
         }
         
         if ($result) {
