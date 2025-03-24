@@ -5,6 +5,174 @@
         "version": "1.0.0"
     },
     "paths": {
+        "/api/manufacturing-order": {
+            "get": {
+                "tags": [
+                    "Manufacturing Order"
+                ],
+                "summary": "Get list of manufacturing order",
+                "description": "Get all manufacturing",
+                "operationId": "fca03835e4a6137cd166f11d29e20460",
+                "responses": {
+                    "200": {
+                        "description": "Successful operation"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Manufacturing Order"
+                ],
+                "summary": "Create a new MO",
+                "description": "Create a new setting",
+                "operationId": "5acb66be6ea196d66a27050fad017669",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "order_quantity",
+                                    "order_quantity"
+                                ],
+                                "properties": {
+                                    "mo_id": {
+                                        "type": "string",
+                                        "example": "CE0000000035804"
+                                    },
+                                    "pcn_numberss": {
+                                        "type": "string",
+                                        "example": "PCN-0001"
+                                    },
+                                    "description": {
+                                        "type": "string",
+                                        "example": "TEST MO"
+                                    },
+                                    "location": {
+                                        "type": "string",
+                                        "example": "CEBU"
+                                    },
+                                    "bom_item": {
+                                        "type": "string",
+                                        "example": "TEST BOM ITEM"
+                                    },
+                                    "bom_revision_number": {
+                                        "type": "string",
+                                        "example": "TEST REVISION NUMBER"
+                                    },
+                                    "order_quantity": {
+                                        "type": "string",
+                                        "example": "ORDER QUANTITY"
+                                    },
+                                    "order_date": {
+                                        "type": "string",
+                                        "example": "2025-01-01"
+                                    },
+                                    "manufacturing_order_items": {
+                                        "type": "array",
+                                        "items": {
+                                            "properties": {
+                                                "mo_id": {
+                                                    "type": "string",
+                                                    "example": "CE0000000035804"
+                                                },
+                                                "item_number": {
+                                                    "type": "string",
+                                                    "example": "4"
+                                                },
+                                                "group": {
+                                                    "type": "string",
+                                                    "example": "PCBA"
+                                                },
+                                                "ipn": {
+                                                    "type": "string",
+                                                    "example": "110-0085-01"
+                                                },
+                                                "description": {
+                                                    "type": "string",
+                                                    "example": "SECC Board"
+                                                },
+                                                "type": {
+                                                    "type": "string",
+                                                    "example": "Assembled"
+                                                },
+                                                "manufacturing": {
+                                                    "type": "string",
+                                                    "example": "BTCPower, Cebu Inc."
+                                                },
+                                                "manufacturing_product_code": {
+                                                    "type": "string",
+                                                    "example": "110-0085-01"
+                                                },
+                                                "source_location": {
+                                                    "type": "string",
+                                                    "example": "CEBU2"
+                                                },
+                                                "stock": {
+                                                    "type": "string",
+                                                    "example": "null"
+                                                },
+                                                "mo_quantity": {
+                                                    "type": "string",
+                                                    "example": "70"
+                                                },
+                                                "wip_quantity": {
+                                                    "type": "string",
+                                                    "example": "0"
+                                                },
+                                                "pick_quantity": {
+                                                    "type": "string",
+                                                    "example": "70"
+                                                },
+                                                "short_quantity": {
+                                                    "type": "string",
+                                                    "example": "null"
+                                                },
+                                                "unit": {
+                                                    "type": "string",
+                                                    "example": "PC"
+                                                },
+                                                "invoice_number": {
+                                                    "type": "string",
+                                                    "example": "null"
+                                                },
+                                                "kitted": {
+                                                    "type": "string",
+                                                    "example": "null"
+                                                },
+                                                "individual_kitting": {
+                                                    "type": "string",
+                                                    "example": "null"
+                                                },
+                                                "track": {
+                                                    "type": "string",
+                                                    "example": "Serialized"
+                                                },
+                                                "rack": {
+                                                    "type": "string",
+                                                    "example": "null"
+                                                },
+                                                "comment": {
+                                                    "type": "string",
+                                                    "example": "null"
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "User created"
+                    }
+                }
+            }
+        },
         "/api/setting": {
             "get": {
                 "tags": [
@@ -170,6 +338,10 @@
         }
     },
     "tags": [
+        {
+            "name": "Manufacturing Order",
+            "description": "Manufacturing Order"
+        },
         {
             "name": "Setting",
             "description": "Setting"

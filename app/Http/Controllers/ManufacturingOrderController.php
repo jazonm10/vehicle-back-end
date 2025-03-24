@@ -71,7 +71,7 @@ class ManufacturingOrderController extends Controller implements HasMiddleware
      *             required={"bom_item", "bom_item"},
      *             required={"bom_revision_number", "bom_revision_number"},
      *             required={"order_quantity", "order_quantity"},
-     *             @OA\Property(property="mo_id", type="string", example="MO-0001"),
+     *             @OA\Property(property="mo_id", type="string", example="CE0000000035804"),
      *             @OA\Property(property="pcn_numberss", type="string", example="PCN-0001"),
      *             @OA\Property(property="description", type="string", example="TEST MO"),
      *             @OA\Property(property="location", type="string", example="CEBU"),
@@ -79,7 +79,33 @@ class ManufacturingOrderController extends Controller implements HasMiddleware
      *             @OA\Property(property="bom_revision_number", type="string", example="TEST REVISION NUMBER"),
      *             @OA\Property(property="order_quantity", type="string", example="ORDER QUANTITY"),
      *             @OA\Property(property="order_date", type="string", example="2025-01-01"),
-     *             @OA\Property(property="items", type="string", example="2025-01-01")
+     *             @OA\Property(
+     *                   property="manufacturing_order_items",
+     *                   type="array",
+     *                   @OA\Items(
+     *                       @OA\Property(property="mo_id", type="string", example="CE0000000035804"),
+     *                       @OA\Property(property="item_number", type="string", example="4"),
+     *                       @OA\Property(property="group", type="string", example="PCBA"),
+     *                       @OA\Property(property="ipn", type="string", example="110-0085-01"),
+     *                       @OA\Property(property="description", type="string", example="SECC Board"),
+     *                       @OA\Property(property="type", type="string", example="Assembled"),
+     *                       @OA\Property(property="manufacturing", type="string", example="BTCPower, Cebu Inc."),
+     *                       @OA\Property(property="manufacturing_product_code", type="string", example="110-0085-01"),
+     *                       @OA\Property(property="source_location", type="string", example="CEBU2"),
+     *                       @OA\Property(property="stock", type="string", example="null"),
+     *                       @OA\Property(property="mo_quantity", type="string", example="70"),
+     *                       @OA\Property(property="wip_quantity", type="string", example="0"),
+     *                       @OA\Property(property="pick_quantity", type="string", example="70"),
+     *                       @OA\Property(property="short_quantity", type="string", example="null"),
+     *                       @OA\Property(property="unit", type="string", example="PC"),
+     *                       @OA\Property(property="invoice_number", type="string", example="null"),
+     *                       @OA\Property(property="kitted", type="string", example="null"),
+     *                       @OA\Property(property="individual_kitting", type="string", example="null"),
+     *                       @OA\Property(property="track", type="string", example="Serialized"),
+     *                       @OA\Property(property="rack", type="string", example="null"),
+     *                       @OA\Property(property="comment", type="string", example="null")
+     *                   )
+     *              )
      *         )
      *     ),
      *     @OA\Response(response=201, description="User created"),
@@ -95,6 +121,20 @@ class ManufacturingOrderController extends Controller implements HasMiddleware
      */
     public function store(Request $request)
     {
+        $exist = ManufacturingOrder::where('mo_id', $request->input('mo_id'))
+        ->exists();
+
+        if ($exist) {
+            return response([
+                "errors" => [
+                    "mo_id" => [
+                        "mo_id already exist"
+                    ]
+                ],
+                "message" => 'Manufacturing Order already exist'
+            ], 422);
+        }
+
         $data = $request->all();
 
         $result = new ManufacturingOrder([
