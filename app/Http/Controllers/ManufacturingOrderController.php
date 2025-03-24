@@ -18,7 +18,14 @@ class ManufacturingOrderController extends Controller implements HasMiddleware
         ];
     }
     /**
-     * Display a listing of the resource.
+     * Get all manufacturing
+     * 
+     * @OA\Get(
+     *     path="/api/manufacturing-order",
+     *     summary="Get list of manufacturing order",
+     *     tags={"Manufacturing Order"},
+     *     @OA\Response(response=200, description="Successful operation"),
+     * )
      */
     public function index(Request $request)
     {
@@ -27,6 +34,9 @@ class ManufacturingOrderController extends Controller implements HasMiddleware
 
 
         $filter = $request->input('filter');
+
+        $mo_id = $request->input('mo_id');
+
         $with_items = $request->input('with_items');
 
         if ($with_items) {
@@ -34,6 +44,10 @@ class ManufacturingOrderController extends Controller implements HasMiddleware
         }
 
         $respond = ManufacturingOrder::where('mo_id', 'like', '%'.$filter.'%');
+
+        if ($mo_id) {
+            $respond->where('mo_id', $mo_id);
+        }
         
         if (!empty($relation)) {
             $respond->with(['manufacturing_order_items']);
@@ -43,7 +57,33 @@ class ManufacturingOrderController extends Controller implements HasMiddleware
     }
 
     /**
-     * Show the form for creating a new resource.
+     * Create a new setting
+     * 
+     * @OA\Post(
+     *     path="/api/manufacturing-order",
+     *     summary="Create a new MO",
+     *     tags={"Manufacturing Order"},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\JsonContent(
+     *             required={"mo_id", "mo_id"},
+     *             required={"pcn_number", "pcn_number"},
+     *             required={"bom_item", "bom_item"},
+     *             required={"bom_revision_number", "bom_revision_number"},
+     *             required={"order_quantity", "order_quantity"},
+     *             @OA\Property(property="mo_id", type="string", example="MO-0001"),
+     *             @OA\Property(property="pcn_numberss", type="string", example="PCN-0001"),
+     *             @OA\Property(property="description", type="string", example="TEST MO"),
+     *             @OA\Property(property="location", type="string", example="CEBU"),
+     *             @OA\Property(property="bom_item", type="string", example="TEST BOM ITEM"),
+     *             @OA\Property(property="bom_revision_number", type="string", example="TEST REVISION NUMBER"),
+     *             @OA\Property(property="order_quantity", type="string", example="ORDER QUANTITY"),
+     *             @OA\Property(property="order_date", type="string", example="2025-01-01"),
+     *             @OA\Property(property="items", type="string", example="2025-01-01")
+     *         )
+     *     ),
+     *     @OA\Response(response=201, description="User created"),
+     * )
      */
     public function create()
     {
