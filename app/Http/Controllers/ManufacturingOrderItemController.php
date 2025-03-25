@@ -81,6 +81,18 @@ class ManufacturingOrderItemController extends Controller implements HasMiddlewa
     public function update(Request $request, ManufacturingOrderItem $manufacturingOrderItem)
     {
 
+        $result = ManufacturingOrderItem::find($manufacturingOrderItem->id);
+        $result->update($request->all());
+        if ($result) {
+            return response($result, 201);
+        } else {
+            return response('Their seems to be a problem, with the request.', 500);
+        }
+    }
+
+    public function scan(Request $request, ManufacturingOrderItem $manufacturingOrderItem)
+    {
+
         $mo_items = ManufacturingOrderItem::find($manufacturingOrderItem->id);
 
         if ($mo_items->pick_quantity > 0) {

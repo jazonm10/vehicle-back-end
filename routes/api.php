@@ -52,3 +52,6 @@ Route::apiResource('manufacturing-order', ManufacturingOrderController::class);
 Route::apiResource('manufacturing-order-item', ManufacturingOrderItemController::class)
 ->middleware('auth:sanctum');
 
+Route::prefix('manufacturing-order-item')->middleware(['auth:sanctum'])->group(function () {
+    Route::put('/scan/{manufacturingOrderItem}', [ManufacturingOrderItemController::class, 'scan']);
+});
