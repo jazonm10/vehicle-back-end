@@ -85,7 +85,7 @@ class ManufacturingOrderItemController extends Controller implements HasMiddlewa
 
         if ($mo_items->pick_quantity > 0) {
             $mo_items->update([
-                'wip_quantity' => $mo_items->wip_quantity + 1
+                'wip_quantity' => $mo_items->wip_quantity + 1,
                 'pick_quantity' => $mo_items->pick_quantity - 1
             ]);
         } else {
