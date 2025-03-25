@@ -199,7 +199,7 @@ class ManufacturingOrderController extends Controller implements HasMiddleware
                         'manufacturing_order_item_status_id' => 1,
                         'remarks' => '',
                         'job' => '[]',
-                        'manage_user' => $user->id
+                        'manage_user' => 1
                     ]);
                 }
             }
