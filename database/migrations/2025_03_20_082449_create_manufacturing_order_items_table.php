@@ -27,10 +27,10 @@ return new class extends Migration
             $table->string('source_location')->nullable();
             $table->string('stock')->nullable();
             $table->string('unit_quantity')->nullable();
-            $table->string('mo_quantity')->nullable();
-            $table->string('wip_quantity')->nullable();
-            $table->string('pick_quantity')->nullable();
-            $table->string('short_quantity')->nullable();
+            $table->integer('mo_quantity')->nullable();
+            $table->integer('wip_quantity')->nullable();
+            $table->integer('pick_quantity')->nullable();
+            $table->integer('short_quantity')->nullable();
             $table->string('unit')->nullable();
             $table->string('invoice_number')->nullable();
             $table->string('kitted')->nullable();

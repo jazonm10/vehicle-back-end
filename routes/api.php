@@ -49,5 +49,6 @@ Route::prefix('user-password')->middleware(['auth:sanctum'])->group(function () 
 Route::apiResource('item', ItemController::class);
 
 Route::apiResource('manufacturing-order', ManufacturingOrderController::class);
-Route::apiResource('manufacturing-order-item', ManufacturingOrderItemController::class);
+Route::apiResource('manufacturing-order-item', ManufacturingOrderItemController::class)
+->middleware('auth:sanctum');
 

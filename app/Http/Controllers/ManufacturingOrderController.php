@@ -165,7 +165,6 @@ class ManufacturingOrderController extends Controller implements HasMiddleware
             if (!empty($manufacturing_order_items)) {
                 
                 foreach ($manufacturing_order_items as $key=>$value) {
-                    // return $value['mo_id'];
                     $res_item = ManufacturingOrderItem::create([
                         "manufacturing_order_id" => $result->id,
                         "manufacturing_order_item_type_id" => null,
