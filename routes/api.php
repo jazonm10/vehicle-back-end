@@ -8,6 +8,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\ThemeController;
 use App\Http\Controllers\ItemController;
 use App\Http\Controllers\ManufacturingOrderController;
+use App\Http\Controllers\ManufacturingOrderItemController;
 
 // Route::get('/user', function (Request $request) {
 //     return $request->user();
@@ -48,4 +49,5 @@ Route::prefix('user-password')->middleware(['auth:sanctum'])->group(function () 
 Route::apiResource('item', ItemController::class);
 
 Route::apiResource('manufacturing-order', ManufacturingOrderController::class);
+Route::apiResource('manufacturing-order-item', ManufacturingOrderItemController::class);
 

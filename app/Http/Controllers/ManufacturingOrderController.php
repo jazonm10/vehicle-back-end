@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\ManufacturingOrder;
 use App\Models\ManufacturingOrderItem;
+use App\Models\ManufacturingOrderItemLog;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
 
@@ -192,9 +193,19 @@ class ManufacturingOrderController extends Controller implements HasMiddleware
                         "rack" => $value["rack"],
                         "comment" => $value["comment"]
                     ]);
+
+                    ManufacturingOrderItemLog::create([
+                        'manufacturing_order_item_id' => $result['id'],
+                        'manufacturing_order_item_status_id' => 1,
+                        'remarks' => '',
+                        'job' => '[]',
+                        'manage_user' => $user->id
+                    ]);
                 }
             }
         }
+
+        
         
         
         if ($result) {
