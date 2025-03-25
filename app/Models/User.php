@@ -27,6 +27,9 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'employee_id',
+        'job_title',
+        'rfid_no'
     ];
 
     /**

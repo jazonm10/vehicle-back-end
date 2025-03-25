@@ -91,5 +91,37 @@ class UserPermissionSeeder extends Seeder
             ]);
 
         }
+
+        $user_file = public_path() . "/user.json";
+        $user_file = file_get_contents($user_file);
+        $user = json_decode($user_file, true);
+
+        foreach ($user as $key=>$value) {
+            var_dump('create user based on role ' . $value['employee_id']);
+            $data = [
+                'name' => $value['user_name'],
+                'email' => $value['email_address'],
+                'password' => Hash::make($value['employee_id']),
+                'employee_id' => $value['employee_id'],
+                'job_title' => $value['job_title']
+            ];
+            $user = User::create($data);
+            $user->assignRole('user');
+            $user->givePermissionTo($permission['user']);
+
+            $profile_details = [
+                'user_id' => $user->id,
+                'first_name' => $value['first_name'],
+                'middle_name' => $value['middle_name'],
+                'last_name' => $value['last_name'],
+                'gender' => $value['gender'],
+                'birth_date' => $value['birthdate'],
+                'contact_number' => $value['contact'],
+                'permanent_address' => '',
+                'present_address' => ''
+            ];
+            $profile = new Profile($profile_details);
+            $profile->save();
+        }
     }
 }

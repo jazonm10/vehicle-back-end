@@ -43,7 +43,16 @@ class ManufacturingOrderController extends Controller implements HasMiddleware
             $relation[] = 'manufacturing_order_items';
         }
 
-        $respond = ManufacturingOrder::where('mo_id', 'like', '%'.$filter.'%');
+        $respond = ManufacturingOrder::where(function ($query) use ($filter) {
+            $query->where('mo_id', 'like', '%'.$filter.'%')
+            ->orWhere('pcn_number', 'like', '%'.$filter.'%')
+            ->orWhere('description', 'like', '%'.$filter.'%')
+            ->orWhere('location', 'like', '%'.$filter.'%')
+            ->orWhere('bom_item', 'like', '%'.$filter.'%')
+            ->orWhere('bom_revision_number', 'like', '%'.$filter.'%')
+            ->orWhere('order_quantity', 'like', '%'.$filter.'%')
+            ->orWhere('order_date', 'like', '%'.$filter.'%');
+        });
 
         if ($mo_id) {
             $respond->where('mo_id', $mo_id);
@@ -216,6 +225,7 @@ class ManufacturingOrderController extends Controller implements HasMiddleware
      */
     public function update(Request $request, ManufacturingOrder $manufacturingOrder)
     {
+        
         $result = ManufacturingOrder::find($manufacturingOrder->id);
         $result->update($request->all());
         if ($result) {

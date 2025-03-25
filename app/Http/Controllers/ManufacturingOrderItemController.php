@@ -3,17 +3,44 @@
 namespace App\Http\Controllers;
 
 use App\Models\ManufacturingOrderItem;
-use App\Http\Requests\StoreManufacturingOrderItemRequest;
-use App\Http\Requests\UpdateManufacturingOrderItemRequest;
+use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
 
-class ManufacturingOrderItemController extends Controller
+use Illuminate\Http\Request;
+
+class ManufacturingOrderItemController extends Controller implements HasMiddleware
 {
+    public static function middleware () 
+    {
+        return [
+            new Middleware('auth:sanctum', except: ['index', 'show', 'store'])
+        ];
+    }
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        //
+        
+        $relation = [];
+
+
+        $filter = $request->input('filter');
+
+        $mo_id = $request->input('mo_id');
+
+        $respond = ManufacturingOrderItem::where(function ($query) use ($filter) {
+            $query->where('mo_id', 'like', '%'.$filter.'%')
+            ->orWhere('ipn', 'like', '%'.$filter.'%')
+            ->orWhere('description', 'like', '%'.$filter.'%')
+            ->orWhere('type', 'like', '%'.$filter.'%');
+        });
+
+        if ($mo_id) {
+            $respond->where('mo_id', $mo_id);
+        }
+
+        return $respond->paginate($request->input('per_row'));
     }
 
     /**
@@ -27,7 +54,7 @@ class ManufacturingOrderItemController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StoreManufacturingOrderItemRequest $request)
+    public function store(StoreManufacturingOrdeRequestrItemRequest $request)
     {
         //
     }
@@ -51,9 +78,15 @@ class ManufacturingOrderItemController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateManufacturingOrderItemRequest $request, ManufacturingOrderItem $manufacturingOrderItem)
+    public function update(Request $request, ManufacturingOrderItem $manufacturingOrderItem)
     {
-        //
+        $result = ManufacturingOrderItem::find($manufacturingOrderItem->id);
+        $result->update($request->all());
+        if ($result) {
+            return response($result, 201);
+        } else {
+            return response('Their seems to be a problem, with the request.', 500);
+        }
     }
 
     /**
