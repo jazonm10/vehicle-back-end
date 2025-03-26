@@ -78,7 +78,7 @@ class AuthController extends Controller
 
     public function login_production(Request $request)
     {
-
+        
         $request->validate([
             'rfid_no' => ['required', 'exists:users']
         ]);

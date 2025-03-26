@@ -102,6 +102,7 @@ class UserPermissionSeeder extends Seeder
                 'name' => $value['user_name'],
                 'email' => $value['email_address'],
                 'password' => Hash::make($value['employee_id']),
+                'rfid_no' => $value['rfid_no'],
                 'employee_id' => $value['employee_id'],
                 'job_title' => $value['job_title']
             ];
