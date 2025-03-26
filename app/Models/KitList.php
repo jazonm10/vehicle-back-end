@@ -21,7 +21,7 @@ class KitList extends Model
         'order_date'
     ];
 
-    public function manufacturing_order_items()
+    public function kit_list_items()
     {
         return $this->hasMany('App\Models\KitListItem', 'kit_list_id', 'id')
         ->with(['status', 'history']);
