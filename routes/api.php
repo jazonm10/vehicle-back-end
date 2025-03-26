@@ -53,19 +53,16 @@ Route::prefix('user-password')->middleware(['auth:sanctum'])->group(function () 
 Route::apiResource('item', ItemController::class);
 
 Route::apiResource('manufacturing-order', ManufacturingOrderController::class);
-Route::apiResource('manufacturing-order-item', ManufacturingOrderItemController::class)
-->middleware('auth:sanctum');
+Route::apiResource('manufacturing-order-item', ManufacturingOrderItemController::class);
 
 Route::prefix('manufacturing-order-item')->middleware(['auth:sanctum'])->group(function () {
     Route::put('/scan/{manufacturingOrderItem}', [ManufacturingOrderItemController::class, 'scan']);
 });
 
-Route::apiResource('kit-list', KitListController::class)
-->middleware('auth:sanctum');
-Route::apiResource('kit-list-item', KitListItemController::class)
-->middleware('auth:sanctum');
+Route::apiResource('kit-list', KitListController::class);
+Route::apiResource('kit-list-item', KitListItemController::class);
 
-Route::prefix('kit-list-item')->middleware(['auth:sanctum'])->group(function () {
+Route::prefix('kit-list-item')->group(function () {
     Route::put('/scan/{kitListItem}', [KitListItemController::class, 'scan']);
 });
 

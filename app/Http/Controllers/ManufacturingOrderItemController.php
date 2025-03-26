@@ -13,7 +13,7 @@ class ManufacturingOrderItemController extends Controller implements HasMiddlewa
     public static function middleware () 
     {
         return [
-            new Middleware('auth:sanctum', except: ['index', 'show', 'store'])
+            new Middleware('auth:sanctum', except: ['index', 'show', 'store', ''])
         ];
     }
     /**
