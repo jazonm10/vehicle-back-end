@@ -31,8 +31,11 @@ Route::prefix('user')->middleware(['auth:sanctum'])->group(function () {
 });
 
 Route::post('/register', [AuthController::class, 'register']);
-Route::post('/login', [AuthController::class, 'login'])
-->middleware(['throttle:5,1']);
+
+Route::post('/login', [AuthController::class, 'login'])->middleware(['throttle:5,1']);
+
+Route::post('/login-production', [AuthController::class, 'login_production']);
+
 Route::post('/logout', [AuthController::class, 'logout'])
 ->middleware('auth:sanctum');
 
@@ -51,13 +54,6 @@ Route::prefix('user-password')->middleware(['auth:sanctum'])->group(function () 
 
 
 Route::apiResource('item', ItemController::class);
-
-Route::apiResource('manufacturing-order', ManufacturingOrderController::class);
-Route::apiResource('manufacturing-order-item', ManufacturingOrderItemController::class);
-
-Route::prefix('manufacturing-order-item')->middleware(['auth:sanctum'])->group(function () {
-    Route::put('/scan/{manufacturingOrderItem}', [ManufacturingOrderItemController::class, 'scan']);
-});
 
 Route::apiResource('kit-list', KitListController::class);
 Route::apiResource('kit-list-item', KitListItemController::class);

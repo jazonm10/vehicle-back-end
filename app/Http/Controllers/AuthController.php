@@ -76,6 +76,26 @@ class AuthController extends Controller
 
     }
 
+    public function login_production(Request $request)
+    {
+
+        $request->validate([
+            'rfid_no' => ['required', 'exists:users']
+        ]);
+
+        $user = User::where('rfid_no', $request->rfid_no)
+        ->with(['permissions', 'profile'])
+        ->first();
+
+        $token = $user->createToken($user->name);
+
+        return [
+            'user' => $user,
+            'token' => $token->plainTextToken
+        ];
+
+    }
+
     public function logout(Request $request)
     {
         $request->user()->tokens()->delete();
