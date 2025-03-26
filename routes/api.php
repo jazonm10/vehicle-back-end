@@ -10,6 +10,10 @@ use App\Http\Controllers\ItemController;
 use App\Http\Controllers\ManufacturingOrderController;
 use App\Http\Controllers\ManufacturingOrderItemController;
 
+
+use App\Http\Controllers\KitListController;
+use App\Http\Controllers\KitListItemController;
+
 // Route::get('/user', function (Request $request) {
 //     return $request->user();
 // })->middleware('auth:sanctum');
@@ -55,3 +59,14 @@ Route::apiResource('manufacturing-order-item', ManufacturingOrderItemController:
 Route::prefix('manufacturing-order-item')->middleware(['auth:sanctum'])->group(function () {
     Route::put('/scan/{manufacturingOrderItem}', [ManufacturingOrderItemController::class, 'scan']);
 });
+
+Route::apiResource('kit-list', KitListController::class)
+->middleware('auth:sanctum');
+Route::apiResource('kit-list-item', KitListItemController::class)
+->middleware('auth:sanctum');
+
+Route::prefix('kit-list-item')->middleware(['auth:sanctum'])->group(function () {
+    Route::put('/scan/{kitListItem}', [KitListItemController::class, 'scan']);
+});
+
+

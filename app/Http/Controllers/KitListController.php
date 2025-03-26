@@ -1,0 +1,195 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\KitList;
+use App\Models\KitItem;
+use App\Models\KitItemLog;
+use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
+
+use Illuminate\Http\Request;
+
+class KitListController extends Controller implements HasMiddleware
+{
+    public static function middleware () 
+    {
+        return [
+            new Middleware('auth:sanctum', except: ['index', 'show', 'store'])
+        ];
+    }
+    /**
+     * Display a listing of the resource.
+     */
+    public function index(Request $request)
+    {
+        
+        $relation = [];
+
+
+        $filter = $request->input('filter');
+
+        $mo_id = $request->input('mo_id');
+
+        $with_items = $request->input('with_items');
+
+        if ($with_items) {
+            $relation[] = 'kit_list_items';
+        }
+
+        $respond = KitList::where(function ($query) use ($filter) {
+            $query->where('mo_id', 'like', '%'.$filter.'%')
+            ->orWhere('pcn_number', 'like', '%'.$filter.'%')
+            ->orWhere('description', 'like', '%'.$filter.'%')
+            ->orWhere('location', 'like', '%'.$filter.'%')
+            ->orWhere('bom_item', 'like', '%'.$filter.'%')
+            ->orWhere('bom_revision_number', 'like', '%'.$filter.'%')
+            ->orWhere('order_quantity', 'like', '%'.$filter.'%')
+            ->orWhere('order_date', 'like', '%'.$filter.'%');
+        });
+
+        if ($mo_id) {
+            $respond->where('mo_id', $mo_id);
+        }
+        
+        if (!empty($relation)) {
+            $respond->with($relation);
+        }
+
+        return $respond->paginate($request->input('per_row'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        //
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+        $exist = KitList::where('mo_id', $request->input('mo_id'))
+        ->exists();
+
+        if ($exist) {
+            return response([
+                "errors" => [
+                    "mo_id" => [
+                        "mo_id already exist"
+                    ]
+                ],
+                "message" => 'Manufacturing Order already exist'
+            ], 422);
+        }
+
+        $data = $request->all();
+
+        $result = new KitList([
+            "mo_id" => $data["mo_id"],
+            "pcn_number" => $data["pcn_number"],    
+            "description" => $data["description"],
+            "location" => $data["location"],
+            "bom_item" => $data["bom_item"],
+            "bom_revision_number" => $data["bom_revision_number"],
+            "order_quantity" => $data["order_quantity"],
+            "order_date" => $data["order_date"]
+        ]);
+        $result->save();
+
+        $kit_list_items = $request->input('kit_list_items');
+        
+        if ($kit_list_items) {
+            if (!empty($kit_list_items)) {
+                
+                foreach ($kit_list_items as $key=>$value) {
+                    $res_item = KitListItem::create([
+                        "kit_list_id" => $result->id,
+                        "kit_list_item_type_id" => null,
+                        "kit_list_item_status_id" => 1,
+                        "mo_id" => $value["mo_id"],
+                        "item_number" => $value["item_number"],
+                        "group" => $value["group"],
+                        "ipn" => $value["ipn"],
+                        "description" => $value["description"],
+                        "type" => $value["type"],  
+                        "manufacturing" => $value["manufacturing"],  
+                        "manufacturing_product_code" => $value["manufacturing_product_code"],  
+                        "source_location" => $value["source_location"],  
+                        "stock" => $value["stock"],  
+                        "unit_quantity" => $value["unit_quantity"],  
+                        "mo_quantity" => $value["mo_quantity"],               
+                        "wip_quantity" => $value["wip_quantity"],
+                        "pick_quantity" => $value["pick_quantity"],
+                        "short_quantity" => $value["short_quantity"],
+                        "unit" => $value["unit"],
+                        "invoice_number" => $value["invoice_number"],
+                        "kitted" => $value["kitted"],
+                        "individual_kitting" => $value["individual_kitting"],
+                        "track" => $value["track"],
+                        "rack" => $value["rack"],
+                        "comment" => $value["comment"]
+                    ]);
+
+                    KitListItemLog::create([
+                        'kit_list_item_id' => $result['id'],
+                        'kit_list_item_status_id' => 1,
+                        'remarks' => '',
+                        'job' => '[]',
+                        'manage_user' => 1
+                    ]);
+                }
+            }
+        }
+
+        
+        
+        
+        if ($result) {
+            return response($result, 201);
+        } else {
+            return response('Their seems to be a problem, with the request.', 500);
+        }
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(KitList $kitList)
+    {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(KitList $kitList)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, KitList $kitList)
+    {
+        $result = KitList::find($kitList->id);
+        $result->update($request->all());
+        if ($result) {
+            return response($result, 201);
+        } else {
+            return response('Their seems to be a problem, with the request.', 500);
+        }
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(KitList $kitList)
+    {
+        //
+    }
+}
