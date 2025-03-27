@@ -60,7 +60,7 @@ Route::apiResource('kit-list-item', KitListItemController::class);
 
 Route::prefix('kit-list-item')->group(function () {
     Route::put('/scan/{kitListItem}', [KitListItemController::class, 'scan']);
-    Route::post('/scan_bulk', [KitListItemController::class, 'scan_bulk']);
+    Route::post('/scan-bulk', [KitListItemController::class, 'scan_bulk']);
 });
 
 

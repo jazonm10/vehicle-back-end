@@ -133,8 +133,8 @@ class KitListItemController extends Controller implements HasMiddleware
             }
         }
 
-        if ($kit_list) {
-            return response($kit_list, 201);
+        if ($kit_list_items) {
+            return response($kit_list_items, 201);
         } else {
             return response('Their seems to be a problem, with the request.', 500);
         }
