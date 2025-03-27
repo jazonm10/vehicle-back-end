@@ -117,6 +117,33 @@ class KitListItemController extends Controller implements HasMiddleware
         }
     }
 
+    public function scan_bulk(Request $request)
+    {
+        $kit_list_items = $request->input('kit_list_items');
+
+        if ($kit_list_items) {
+            if (!empty($kit_list_items)) {
+                foreach ($kit_list_items as $key=>$value) {
+                    $id = $value['id'];
+                    if ($id) {
+                        $result = KitListItem::find($id);
+                        $result->update([
+                            "kit_quatity" => $value["kit_quatity"],
+                            "received_quantity" => $value["received_quantity"],
+                            "used_quantity" => $value["used_quantity"],
+                        ]);
+                    }
+                }
+            }
+        }
+
+        if ($kit_list) {
+            return response($kit_list, 201);
+        } else {
+            return response('Their seems to be a problem, with the request.', 500);
+        }
+    }
+
     /**
      * Remove the specified resource from storage.
      */

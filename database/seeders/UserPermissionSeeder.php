@@ -25,14 +25,12 @@ class UserPermissionSeeder extends Seeder
     {
         $user = ['menu user', 'create user', 'edit user', 'view user', 'manage user password', 'manage user permission'];
 
-        $appointment = ['menu appointment', 'create appointment', 'edit appointment', 'view appointment'];
-
-        $patient = ['menu patient', 'create patient', 'edit patient', 'view patient'];
+        $kit = ['menu kit', 'create kit', 'edit kit', 'view kit'];
 
         $setting = ['menu setting', 'create setting', 'edit setting', 'view setting'];
 
         $permissions = array_merge(
-            $user, $appointment, $patient, $setting
+            $user, $kit, $setting
         );
 
         foreach ($permissions as $key=>$value) {

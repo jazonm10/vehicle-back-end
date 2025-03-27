@@ -27,8 +27,8 @@ class KitListItem extends Model
         'unit_quantity',
         'mo_quantity',
         'wip_quantity',
-        'pick_quantity',
         'short_quantity',
+        'pick_quantity',
         
         'kit_quatity',
         'received_quantity',
