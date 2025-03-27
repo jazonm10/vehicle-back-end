@@ -29,6 +29,12 @@ class KitListItem extends Model
         'wip_quantity',
         'pick_quantity',
         'short_quantity',
+        
+        'kit_quatity',
+        'received_quantity',
+        'used_quantity',
+        'reject_quantity',
+
         'unit',
         'invoice_number',
         'kitted',

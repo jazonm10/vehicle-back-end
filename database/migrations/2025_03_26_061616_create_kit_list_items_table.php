@@ -31,6 +31,12 @@ return new class extends Migration
             $table->integer('wip_quantity')->nullable();
             $table->integer('pick_quantity')->nullable();
             $table->integer('short_quantity')->nullable();
+            
+            $table->integer('kit_quatity')->nullable();
+            $table->integer('received_quantity')->nullable();
+            $table->integer('used_quantity')->nullable();
+            $table->integer('reject_quantity')->nullable();
+
             $table->string('unit')->nullable();
             $table->string('invoice_number')->nullable();
             $table->string('kitted')->nullable();
