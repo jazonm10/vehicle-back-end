@@ -37,7 +37,7 @@ return new class extends Migration
             $table->integer('used_quantity')->nullable();
             $table->integer('reject_quantity')->nullable();
 
-            $table->integer('part_serial')->nullable();
+            $table->string('part_serial')->nullable();
 
             $table->string('unit')->nullable();
             $table->string('invoice_number')->nullable();
