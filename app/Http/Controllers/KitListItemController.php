@@ -127,11 +127,7 @@ class KitListItemController extends Controller implements HasMiddleware
                     $id = $value['id'];
                     if ($id) {
                         $result = KitListItem::find($id);
-                        $result->update([
-                            "kit_quatity" => $value["kit_quatity"],
-                            "received_quantity" => $value["received_quantity"],
-                            "used_quantity" => $value["used_quantity"],
-                        ]);
+                        $result->update($value);
                     }
                 }
             }
