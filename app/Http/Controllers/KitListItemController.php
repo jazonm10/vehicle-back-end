@@ -13,7 +13,7 @@ class KitListItemController extends Controller implements HasMiddleware
     public static function middleware () 
     {
         return [
-            new Middleware('auth:sanctum', except: ['index', 'show', 'store', 'scan'])
+            new Middleware('auth:sanctum', except: ['index', 'show', 'store', 'scan', 'scan_bulk'])
         ];
     }
     /**
