@@ -85,7 +85,8 @@ class KitListController extends Controller implements HasMiddleware
                     ]
                 ],
                 "message" => 'Manufacturing Order already exist',
-                "kit_list_status_id" => $exist->kit_list_status_id
+                "kit_list_status_id" => $exist->kit_list_status_id,
+                "id" => $exist->id
             ], 422);
         }
 
