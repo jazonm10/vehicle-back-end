@@ -75,7 +75,7 @@ class KitListController extends Controller implements HasMiddleware
     public function store(Request $request)
     {
         $exist = KitList::where('mo_id', $request->input('mo_id'))
-        ->exists();
+        ->first();
 
         if ($exist) {
             return response([
@@ -84,7 +84,8 @@ class KitListController extends Controller implements HasMiddleware
                         "mo_id already exist"
                     ]
                 ],
-                "message" => 'Manufacturing Order already exist'
+                "message" => 'Manufacturing Order already exist',
+                "kit_list_status_id" => $exist->kit_list_status_id
             ], 422);
         }
 
