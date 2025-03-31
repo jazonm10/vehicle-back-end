@@ -4,7 +4,7 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-use App\Models\KitListItemStatus;
+use App\Models\KitListStatus;
 
 class KitListStatusSeeder extends Seeder
 {
@@ -13,7 +13,7 @@ class KitListStatusSeeder extends Seeder
      */
     public function run(): void
     {
-        KitListItemStatus::truncate();
+        KitListStatus::truncate();
         $status = [
             [
                 'name' => 'PROCESSING',
@@ -37,7 +37,7 @@ class KitListStatusSeeder extends Seeder
                 'description' => $value['description'],
                 'color' => $value['color']
             ];
-            KitListItemStatus::create($data);
+            KitListStatus::create($data);
         }
     }
 }
