@@ -37,6 +37,8 @@ class KitListController extends Controller implements HasMiddleware
             $relation[] = 'kit_list_items';
         }
 
+        $relation[] = 'status';
+
         $respond = KitList::where(function ($query) use ($filter) {
             $query->where('mo_id', 'like', '%'.$filter.'%')
             ->orWhere('pcn_number', 'like', '%'.$filter.'%')

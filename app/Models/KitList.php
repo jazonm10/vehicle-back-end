@@ -29,7 +29,7 @@ class KitList extends Model
         ->with(['status', 'history']);
     }
 
-    public function kit_list_status()
+    public function status()
     {
         return $this->hasOne('App\Models\KitListStatus', 'id', 'kit_list_status_id');
     }
