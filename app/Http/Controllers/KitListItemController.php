@@ -126,10 +126,14 @@ class KitListItemController extends Controller implements HasMiddleware
 
         if ($kit_list_items) {
 
-            $result = KitList::find($request->input('kit_list_id'));
-            $result->update([
-               'kit_list_status_id' => $request->input('kit_list_status_id')
-            ]);
+            $kit_list_id = $request->input('kit_list_id');
+
+            if ($kit_list_id) {
+                $result = KitList::find($request->input('kit_list_id'));
+                $result->update([
+                    'kit_list_status_id' => $request->input('kit_list_status_id')
+                ]);
+            }
 
             if (!empty($kit_list_items)) {
                 foreach ($kit_list_items as $key=>$value) {

@@ -156,7 +156,11 @@ class KitListController extends Controller implements HasMiddleware
 
         
         
-        
+        $deserialized = $request->input('deserialized');
+        if ($deserialized) {
+            return response(json_decode($result, true), 201);
+        }
+
         if ($result) {
             return response($result, 201);
         } else {

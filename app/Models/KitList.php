@@ -28,4 +28,9 @@ class KitList extends Model
         return $this->hasMany('App\Models\KitListItem', 'kit_list_id', 'id')
         ->with(['status', 'history']);
     }
+
+    public function kit_list_status()
+    {
+        return $this->hasOne('App\Models\KitListStatus', 'id', 'kit_list_status_id');
+    }
 }
