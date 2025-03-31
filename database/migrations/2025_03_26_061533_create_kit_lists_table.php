@@ -13,6 +13,8 @@ return new class extends Migration
     {
         Schema::create('kit_lists', function (Blueprint $table) {
             $table->id();
+            $table->integer('kit_list_type_id')->nullable();
+            $table->integer('kit_list_status_id')->nullable();
             $table->string('mo_id')->nullable();
             $table->string('pcn_number')->nullable();
             $table->string('description')->nullable();

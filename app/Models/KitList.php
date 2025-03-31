@@ -11,6 +11,8 @@ class KitList extends Model
     use HasFactory;
 
     protected $fillable = [
+        'kit_list_type_id',
+        'kit_list_status_id',
         'mo_id',
         'pcn_number',
         'description',

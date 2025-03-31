@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\KitList;
 use App\Models\KitListItem;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
@@ -121,7 +122,15 @@ class KitListItemController extends Controller implements HasMiddleware
     {
         $kit_list_items = $request->input('kit_list_items');
 
+
+
         if ($kit_list_items) {
+
+            $result = KitList::find($request->input('kit_list_id'));
+            $result->update([
+               'kit_list_status_id' => $request->input('kit_list_status_id')
+            ]);
+
             if (!empty($kit_list_items)) {
                 foreach ($kit_list_items as $key=>$value) {
                     $id = $value['id'];

@@ -89,6 +89,8 @@ class KitListController extends Controller implements HasMiddleware
         $data = $request->all();
 
         $result = new KitList([
+            "kit_list_type_id" => null,
+            "kit_list_status_id" => 1,
             "mo_id" => $data["mo_id"],
             "pcn_number" => $data["pcn_number"],    
             "description" => $data["description"],
