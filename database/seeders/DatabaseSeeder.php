@@ -23,6 +23,7 @@ class DatabaseSeeder extends Seeder
         $this->call(UserPermissionSeeder::class);
         $this->call(SettingSeeder::class);
         $this->call(ThemeSeeder::class);
+        $this->call(KitListStatusSeeder::class);
         $this->call(KitListItemStatusSeeder::class);
     }
 }
