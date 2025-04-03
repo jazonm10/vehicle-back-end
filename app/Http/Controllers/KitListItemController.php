@@ -63,9 +63,9 @@ class KitListItemController extends Controller implements HasMiddleware
     /**
      * Display the specified resource.
      */
-    public function show(KitListItem $kitListItem)
+    public function show($id)
     {
-        $result = KitListItem::find($kitListItem);
+        $result = KitListItem::find($id);
         if (!$result) {
             return response()->json(['message' => 'Data not found'], 404);
         }
