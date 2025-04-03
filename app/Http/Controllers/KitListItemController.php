@@ -146,6 +146,17 @@ class KitListItemController extends Controller implements HasMiddleware
                         $result = KitListItem::find($id);
                         $result->update($value);
                     }
+
+                    $kit_list_item_status_id = $value['kit_list_item_status_id'];
+                    if ($kit_list_item_status_id) {
+                        KitListItemLog::create([
+                            'kit_list_item_id' => $result['id'],
+                            'kit_list_item_status_id' => $kit_list_item_status_id,
+                            'remarks' => $result['comment'],
+                            'job' => '[]',
+                            'manage_user' => 1
+                        ]);
+                    }
                 }
             }
         }
