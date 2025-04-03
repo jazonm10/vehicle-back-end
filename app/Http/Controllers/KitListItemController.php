@@ -148,11 +148,10 @@ class KitListItemController extends Controller implements HasMiddleware
                         $result->update($value);
                     }
 
-                    $kit_list_item_status_id = isset($value['kit_list_item_status_id']);
-                    if ($kit_list_item_status_id) {
+                    if (isset($value['kit_list_item_status_id'])) {
                         KitListItemLog::create([
                             'kit_list_item_id' => $value['id'],
-                            'kit_list_item_status_id' => $kit_list_item_status_id,
+                            'kit_list_item_status_id' => $value['kit_list_item_status_id'],
                             'remarks' => $value['comment'],
                             'job' => '[]',
                             'manage_user' => 1
