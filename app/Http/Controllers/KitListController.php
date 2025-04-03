@@ -175,7 +175,7 @@ class KitListController extends Controller implements HasMiddleware
     /**
      * Display the specified resource.
      */
-    public function show(KitList $kitList)
+    public function show($request, KitList $kitList)
     {
         $with_items = $request->input('with_items');
 
