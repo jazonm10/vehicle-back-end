@@ -183,7 +183,7 @@ class KitListController extends Controller implements HasMiddleware
             $relation[] = 'kit_list_items';
         }
 
-        $result = KitList::with($relation)->findOrFail($id);
+        $result = KitList::with($relation)->findOrFail($kitList);
         
         if (!$result) {
             return response()->json(['message' => 'Data not found'], 404);
