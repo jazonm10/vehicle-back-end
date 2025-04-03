@@ -94,33 +94,33 @@ class KitListItemController extends Controller implements HasMiddleware
         }
     }
 
-    public function scan(Request $request, KitListItem $kitListItem)
-    {
+    // public function scan(Request $request, KitListItem $kitListItem)
+    // {
 
-        $kit_list = KitListItem::find($kitListItem->id);
+    //     $kit_list = KitListItem::find($kitListItem->id);
 
-        if ($kit_list->pick_quantity > 0) {
-            $kit_list->update([
-                'wip_quantity' => $kit_list->wip_quantity + 1,
-                'pick_quantity' => $kit_list->pick_quantity - 1
-            ]);
-        } else {
-            return response([
-                "errors" => [
-                    "pick_quantity" => [
-                        "pick_quantity already zero"
-                    ]
-                ],
-                "message" => 'Out of order!'
-            ], 422);
-        }
+    //     if ($kit_list->pick_quantity > 0) {
+    //         $kit_list->update([
+    //             'wip_quantity' => $kit_list->wip_quantity + 1,
+    //             'pick_quantity' => $kit_list->pick_quantity - 1
+    //         ]);
+    //     } else {
+    //         return response([
+    //             "errors" => [
+    //                 "pick_quantity" => [
+    //                     "pick_quantity already zero"
+    //                 ]
+    //             ],
+    //             "message" => 'Out of order!'
+    //         ], 422);
+    //     }
 
-        if ($kit_list) {
-            return response($kit_list, 201);
-        } else {
-            return response('Their seems to be a problem, with the request.', 500);
-        }
-    }
+    //     if ($kit_list) {
+    //         return response($kit_list, 201);
+    //     } else {
+    //         return response('Their seems to be a problem, with the request.', 500);
+    //     }
+    // }
 
     public function scan_bulk(Request $request)
     {
@@ -155,6 +155,37 @@ class KitListItemController extends Controller implements HasMiddleware
         } else {
             return response('Their seems to be a problem, with the request.', 500);
         }
+    }
+
+    public function scan(Request $request)
+    {
+        $relation = [];
+
+        $filter = $request->input('filter');
+
+        $with_status = $request->input('with_status');
+
+        if ($with_status) {
+            $relation[] = 'status';
+        }
+
+        $respond = KitListItem::query();
+
+        $mo_id = $request->input('mo_id');
+        if ($mo_id) {
+            $respond->where('mo_id', $mo_id);
+        }
+
+        $part_serial = $request->input('part_serial');
+        if ($part_serial) {
+            $respond->where('part_serial', $part_serial);
+        }
+        
+        if (!empty($relation)) {
+            $respond->with($relation);
+        }
+
+        return response()->json($respond, 200);
     }
 
     /**

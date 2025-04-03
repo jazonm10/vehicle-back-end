@@ -16,12 +16,17 @@ class KitListItemStatusSeeder extends Seeder
         KitListItemStatus::truncate();
         $status = [
             [
-                'name' => 'PICKED',
+                'name' => 'KITTED',
                 'description' => 'N/A',
                 'color' => '#21BA45'
             ],
             [
-                'name' => 'USED',
+                'name' => 'COMPLETE',
+                'description' => 'N/A',
+                'color' => '#21BA45'
+            ],
+            [
+                'name' => 'LACKING',
                 'description' => 'N/A',
                 'color' => '#21BA45'
             ]
