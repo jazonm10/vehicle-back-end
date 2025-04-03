@@ -175,7 +175,7 @@ class KitListController extends Controller implements HasMiddleware
     /**
      * Display the specified resource.
      */
-    public function show($request, KitList $kitList)
+    public function show(Request $request, KitList $kitList)
     {
         $with_items = $request->input('with_items');
 
@@ -184,9 +184,11 @@ class KitListController extends Controller implements HasMiddleware
         }
 
         $result = KitList::find($kitList);
+
         if (!empty($relation)) {
             $result->with($relation);
         }
+        
         if (!$result) {
             return response()->json(['message' => 'Data not found'], 404);
         }
