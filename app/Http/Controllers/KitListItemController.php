@@ -184,7 +184,7 @@ class KitListItemController extends Controller implements HasMiddleware
         if (!empty($relation)) {
             $respond->with($relation);
         }
-
+        $respond = $respond->get();
         return response()->json($respond, 200);
     }
 
