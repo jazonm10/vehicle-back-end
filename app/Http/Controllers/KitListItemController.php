@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\KitList;
 use App\Models\KitListItem;
+use App\Models\KitListItemLog;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
 
