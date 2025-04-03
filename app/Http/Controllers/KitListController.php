@@ -177,11 +177,20 @@ class KitListController extends Controller implements HasMiddleware
      */
     public function show(KitList $kitList)
     {
-        $product = KitList::find($kitList);
-        if (!$product) {
+        $with_items = $request->input('with_items');
+
+        if ($with_items) {
+            $relation[] = 'kit_list_items';
+        }
+
+        $result = KitList::find($kitList);
+        if (!empty($relation)) {
+            $result->with($relation);
+        }
+        if (!$result) {
             return response()->json(['message' => 'Data not found'], 404);
         }
-        return response()->json($product, 200);
+        return response()->json($result, 200);
     }
 
     /**
