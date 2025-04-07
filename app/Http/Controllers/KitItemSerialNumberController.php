@@ -20,9 +20,52 @@ class KitItemSerialNumberController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        //
+        // $relation = [];
+
+
+        // $filter = $request->input('filter');
+
+        // $mo_id = $request->input('mo_id');
+        // $ipn = $request->input('ipn');
+
+        // $respond = KitItemSerialNumber::where(function ($query) use ($filter) {
+        //     $query->where('mo_id', 'like', '%'.$filter.'%')
+        //     ->orWhere('ipn', 'like', '%'.$filter.'%')
+        //     ->orWhere('description', 'like', '%'.$filter.'%')
+        //     ->orWhere('type', 'like', '%'.$filter.'%');
+        // });
+
+        // if ($mo_id) {
+        //     $respond->where('mo_id', $mo_id);
+        // }
+
+        // if ($ipn) {
+        //     $respond->where('ipn', $ipn);
+        // }
+
+        // return $respond->with(['serial', 'status'])->paginate($request->input('per_row'));
+    }
+
+    public function view(Request $request)
+    {
+        $mo_id = $request->input('mo_id');
+        $ipn = $request->input('ipn');
+
+        return KitItemSerialNumber::whereHas('kit_list_item', function ($ipn) {
+            if ($mo_d) {
+                $query->where('mo_d', '=', $mo_d);
+            }
+            if ($ipn) {
+                $query->where('ipn', '=', $ipn);
+            }
+        })
+        ->with(['kit_list_item' => function ($query) {
+            $query->select('ipn', 'mo_id');
+        }])
+        ->get();
+
     }
 
     /**

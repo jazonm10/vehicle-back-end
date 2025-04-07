@@ -67,6 +67,8 @@ Route::prefix('kit-list-item')->group(function () {
 
 Route::prefix('kit-list-item-serial')->group(function () {
     Route::post('/save-serial', [KitItemSerialNumberController::class, 'save_serial']);
+    Route::post('/view-serial', [KitItemSerialNumberController::class, 'view']);
 });
+
 
 
