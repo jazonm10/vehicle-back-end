@@ -26,7 +26,7 @@ class KitList extends Model
     public function kit_list_items()
     {
         return $this->hasMany('App\Models\KitListItem', 'kit_list_id', 'id')
-        ->with(['status', 'history']);
+        ->with(['serial', 'status', 'history']);
     }
 
     public function status()
