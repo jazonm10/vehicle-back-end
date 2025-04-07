@@ -22,6 +22,11 @@ class KitItemSerialNumber extends Model
     {
         return $this->hasOne('App\Models\KitItemSerialNumberStatus', 'id', 'kit_list_item_serial_number_status_id');
     }
+
+    public function kit_list_item()
+    {
+        return $this->hasOne('App\Models\KitListItem', 'id', 'kit_list_item_id');
+    }
     
     public function type()
     {
