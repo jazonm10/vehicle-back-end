@@ -53,9 +53,9 @@ class KitItemSerialNumberController extends Controller
         $mo_id = $request->input('mo_id');
         $ipn = $request->input('ipn');
 
-        return KitItemSerialNumber::whereHas('kit_list_item', function ($ipn) {
-            if ($mo_d) {
-                $query->where('mo_d', '=', $mo_d);
+        return KitItemSerialNumber::whereHas('kit_list_item', function () use ($ipn, $mo_id) {
+            if ($mo_id) {
+                $query->where('mo_d', '=', $mo_id);
             }
             if ($ipn) {
                 $query->where('ipn', '=', $ipn);
