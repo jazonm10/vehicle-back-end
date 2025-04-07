@@ -35,8 +35,6 @@ class KitListItem extends Model
         'used_quantity',
         'reject_quantity',
 
-        'part_serial',
-
         'unit',
         'invoice_number',
         'kitted',

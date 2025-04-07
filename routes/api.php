@@ -13,6 +13,7 @@ use App\Http\Controllers\ManufacturingOrderItemController;
 
 use App\Http\Controllers\KitListController;
 use App\Http\Controllers\KitListItemController;
+use App\Http\Controllers\KitItemSerialNumberController;
 
 // Route::get('/user', function (Request $request) {
 //     return $request->user();
@@ -61,6 +62,11 @@ Route::apiResource('kit-list-item', KitListItemController::class);
 Route::prefix('kit-list-item')->group(function () {
     Route::post('/scan', [KitListItemController::class, 'scan']);
     Route::post('/scan-bulk', [KitListItemController::class, 'scan_bulk']);
+});
+
+
+Route::prefix('kit-list-item-serial')->group(function () {
+    Route::post('/save-serial', [KitItemSerialNumberController::class, 'save_serial']);
 });
 
 
