@@ -47,7 +47,7 @@ class KitListItemController extends Controller implements HasMiddleware
             $respond->where('ipn', $ipn);
         }
 
-        return $respond->with(['serial', 'status'])->paginate($request->input('per_row'));
+        return $respond->with(['serial', 'status', 'history'])->paginate($request->input('per_row'));
     }
 
     /**
