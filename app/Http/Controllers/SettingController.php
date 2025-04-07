@@ -32,29 +32,6 @@ class SettingController extends Controller implements HasMiddleware
     {
         return Setting::all();
     }
-
-    /**
-     * Create a new setting
-     * 
-     * @OA\Post(
-     *     path="/api/setting",
-     *     summary="Create a new user",
-     *     tags={"Setting"},
-     *     @OA\RequestBody(
-     *         required=true,
-     *         @OA\JsonContent(
-     *             required={"name", "email"},
-     *             required={"address", "email"},
-     *             required={"contact", "email"},
-     *             @OA\Property(property="name", type="string", example="BTC Power Cebu Inc."),
-     *             @OA\Property(property="address", type="string", example="MEPZ1 Main Rd, MEPZ 1, Lapu-Lapu City, Cebu"),
-     *             @OA\Property(property="contact", type="string", example="(032) 383 9299"),
-     *             @OA\Property(property="logo_link", type="string", example="john@example.com")
-     *         )
-     *     ),
-     *     @OA\Response(response=201, description="User created"),
-     * )
-     */
     public function store(Request $request)
     {
         $fields = $request->validate([

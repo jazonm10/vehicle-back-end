@@ -18,8 +18,30 @@ class KitListController extends Controller implements HasMiddleware
             new Middleware('auth:sanctum', except: ['index', 'show', 'store'])
         ];
     }
+
     /**
-     * Display a listing of the resource.
+     * Get all kit list
+     * 
+     * @OA\Get(
+     *     path="/api/kit-list",
+     *     summary="",
+     *     tags={"Kit List"},
+     *     @OA\Parameter(
+     *         name="mo_id",
+     *         in="query",
+     *         required=false,
+     *         description="The mo_id of the kit list",
+     *         @OA\Schema(type="integer")
+     *     ),
+     *     @OA\Parameter(
+     *         name="with_items",
+     *         in="query",
+     *         required=false,
+     *         description="The with_items of the kit item list",
+     *         @OA\Schema(type="integer", example=0)
+     *     ),
+     *     @OA\Response(response=200, description="Successful operation"),
+     * )
      */
     public function index(Request $request)
     {
@@ -68,10 +90,6 @@ class KitListController extends Controller implements HasMiddleware
     {
         //
     }
-
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
         $exist = KitList::where('mo_id', $request->input('mo_id'))
@@ -172,7 +190,20 @@ class KitListController extends Controller implements HasMiddleware
     }
 
     /**
-     * Display the specified resource.
+     * Get a specific kit list
+     * 
+     * @OA\Get(
+     *     path="/api/kit-list/{id}",
+     *     summary="",
+     *     tags={"Kit List"},
+     *     @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         required=true,
+     *         @OA\Schema(type="integer")
+     *     ),
+     *     @OA\Response(response=200, description="Kit List found"),
+     * )
      */
     public function show($id)
     {
@@ -192,10 +223,6 @@ class KitListController extends Controller implements HasMiddleware
     {
         //
     }
-
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, KitList $kitList)
     {
         $result = KitList::find($kitList->id);

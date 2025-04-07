@@ -19,7 +19,28 @@ class KitListItemController extends Controller implements HasMiddleware
         ];
     }
     /**
-     * Display a listing of the resource.
+     * Get all kit list item
+     * 
+     * @OA\Get(
+     *     path="/api/kit-list-item",
+     *     summary="",
+     *     tags={"Kit List Item"},
+     *     @OA\Parameter(
+     *         name="mo_id",
+     *         in="query",
+     *         required=false,
+     *         description="The mo_id of the kit item list",
+     *         @OA\Schema(type="string")
+     *     ),
+     *     @OA\Parameter(
+     *         name="ipn",
+     *         in="query",
+     *         required=false,
+     *         description="The ipn of the kit item list",
+     *         @OA\Schema(type="string")
+     *     ),
+     *     @OA\Response(response=200, description="Successful operation"),
+     * )
      */
     public function index(Request $request)
     {
@@ -67,7 +88,20 @@ class KitListItemController extends Controller implements HasMiddleware
     }
 
     /**
-     * Display the specified resource.
+     * Get a specific kit list
+     * 
+     * @OA\Get(
+     *     path="/api/kit-list-item/{id}",
+     *     summary="",
+     *     tags={"Kit List Item"},
+     *     @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         required=true,
+     *         @OA\Schema(type="integer")
+     *     ),
+     *     @OA\Response(response=200, description="Kit List Item Found"),
+     * )
      */
     public function show($id)
     {
@@ -87,7 +121,28 @@ class KitListItemController extends Controller implements HasMiddleware
     }
 
     /**
-     * Update the specified resource in storage.
+     * Update a kit list item
+     * 
+     * @OA\Put(
+     *     path="/api/kit-list-item/{id}",
+     *     summary="",
+     *     tags={"Kit List Item"},
+     *     @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         required=true,
+     *         @OA\Schema(type="integer")
+     *     ),
+     *     @OA\RequestBody(
+     *         @OA\JsonContent(
+     *             @OA\Property(property="kit_quatity", type="string", example="0"),
+     *             @OA\Property(property="received_quantity", type="string", example="0"),
+     *             @OA\Property(property="used_quantity", type="string", example="0"),
+     *             @OA\Property(property="reject_quantity", type="string", example="0")
+     *         )
+     *     ),
+     *     @OA\Response(response=200, description="Kit List Item Updated"),
+     * )
      */
     public function update(Request $request, KitListItem $kitListItem)
     {

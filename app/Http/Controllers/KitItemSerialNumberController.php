@@ -18,36 +18,57 @@ class KitItemSerialNumberController extends Controller
         ];
     }
     /**
-     * Display a listing of the resource.
+     * Get all kit list item
+     * 
+     * @OA\Get(
+     *     path="/api/kit-list-item-serial",
+     *     summary="",
+     *     tags={"Kit List Item Serial"},
+     *     @OA\Response(response=200, description="Successful operation"),
+     * )
      */
     public function index(Request $request)
     {
-        // $relation = [];
+        $filter = $request->input('filter');
 
+        $respond = KitItemSerialNumber::where(function ($query) use ($filter) {
+            $query->where('kit_list_part_serial_number', 'like', '%'.$filter.'%');
+        });
 
-        // $filter = $request->input('filter');
-
-        // $mo_id = $request->input('mo_id');
-        // $ipn = $request->input('ipn');
-
-        // $respond = KitItemSerialNumber::where(function ($query) use ($filter) {
-        //     $query->where('mo_id', 'like', '%'.$filter.'%')
-        //     ->orWhere('ipn', 'like', '%'.$filter.'%')
-        //     ->orWhere('description', 'like', '%'.$filter.'%')
-        //     ->orWhere('type', 'like', '%'.$filter.'%');
-        // });
-
-        // if ($mo_id) {
-        //     $respond->where('mo_id', $mo_id);
-        // }
-
-        // if ($ipn) {
-        //     $respond->where('ipn', $ipn);
-        // }
-
-        // return $respond->with(['serial', 'status'])->paginate($request->input('per_row'));
+        return $respond->with(['kit_list_item', 'status', 'history'])->paginate($request->input('per_row'));
     }
 
+    /**
+     * Get all kit item serial list
+     * 
+     * @OA\Post(
+     *     path="/api/kit-list-item-serial/view-serial",
+     *     summary="",
+     *     tags={"Kit List Item Serial"},
+     *     @OA\Parameter(
+     *         name="mo_id",
+     *         in="path",
+     *         required=false,
+     *         description="The mo_id of the kit list",
+     *         @OA\Schema(type="string")
+     *     ),
+     *     @OA\Parameter(
+     *         name="ipn",
+     *         in="path",
+     *         required=false,
+     *         description="The ipn of the kit item list",
+     *         @OA\Schema(type="string")
+     *     ),
+     *     @OA\Parameter(
+     *         name="kit_list_item_id",
+     *         in="path",
+     *         required=false,
+     *         description="The kit_list_item_id of the kit item list",
+     *         @OA\Schema(type="string")
+     *     ),
+     *     @OA\Response(response=201, description="Successful operation"),
+     * )
+     */
     public function view(Request $request)
     {
         $mo_id = $request->input('mo_id');
@@ -91,11 +112,28 @@ class KitItemSerialNumberController extends Controller
     }
 
     /**
-     * Display the specified resource.
+     * Get a specific kit list item serial
+     * 
+     * @OA\Get(
+     *     path="/api/kit-list-item-serial/{id}",
+     *     summary="",
+     *     tags={"Kit List Item Serial"},
+     *     @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         required=true,
+     *         @OA\Schema(type="integer")
+     *     ),
+     *     @OA\Response(response=200, description="Kit List Item Serial Found"),
+     * )
      */
-    public function show(KitItemSerialNumber $kitItemSerialNumber)
+    public function show($id)
     {
-        //
+        $result = KitItemSerialNumber::find($id);
+        if (!$result) {
+            return response()->json(['message' => 'Data not found'], 404);
+        }
+        return response()->json($result, 200);
     }
 
     /**
@@ -113,7 +151,29 @@ class KitItemSerialNumberController extends Controller
     {
         //
     }
-
+    
+    /**
+     * Create a new setting
+     * 
+     * @OA\Post(
+     *     path="/api/setting",
+     *     summary="Create a new user",
+     *     tags={"Setting"},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\JsonContent(
+     *             required={"name", "email"},
+     *             required={"address", "email"},
+     *             required={"contact", "email"},
+     *             @OA\Property(property="name", type="string", example="BTC Power Cebu Inc."),
+     *             @OA\Property(property="address", type="string", example="MEPZ1 Main Rd, MEPZ 1, Lapu-Lapu City, Cebu"),
+     *             @OA\Property(property="contact", type="string", example="(032) 383 9299"),
+     *             @OA\Property(property="logo_link", type="string", example="john@example.com")
+     *         )
+     *     ),
+     *     @OA\Response(response=201, description="User created"),
+     * )
+     */
     public function save_serial(Request $request)
     {
         $kit_list_item_serial = $request->input('kit_list_item_serial');

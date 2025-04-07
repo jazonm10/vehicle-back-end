@@ -5,170 +5,86 @@
         "version": "1.0.0"
     },
     "paths": {
-        "/api/manufacturing-order": {
+        "/api/kit-list-item-serial": {
             "get": {
                 "tags": [
-                    "Manufacturing Order"
+                    "Kit List Item Serial"
                 ],
-                "summary": "Get list of manufacturing order",
-                "description": "Get all manufacturing",
-                "operationId": "fca03835e4a6137cd166f11d29e20460",
+                "summary": "",
+                "description": "Get all kit list item",
+                "operationId": "df4dca8b89105b5e2059747772d1e64c",
                 "responses": {
                     "200": {
                         "description": "Successful operation"
                     }
                 }
-            },
+            }
+        },
+        "/api/kit-list-item-serial/view-serial": {
             "post": {
                 "tags": [
-                    "Manufacturing Order"
+                    "Kit List Item Serial"
                 ],
-                "summary": "Create a new MO",
-                "description": "Create a new setting",
-                "operationId": "5acb66be6ea196d66a27050fad017669",
-                "requestBody": {
-                    "required": true,
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "required": [
-                                    "order_quantity",
-                                    "order_quantity"
-                                ],
-                                "properties": {
-                                    "mo_id": {
-                                        "type": "string",
-                                        "example": "CE0000000035804"
-                                    },
-                                    "pcn_numberss": {
-                                        "type": "string",
-                                        "example": "PCN-0001"
-                                    },
-                                    "description": {
-                                        "type": "string",
-                                        "example": "TEST MO"
-                                    },
-                                    "location": {
-                                        "type": "string",
-                                        "example": "CEBU"
-                                    },
-                                    "bom_item": {
-                                        "type": "string",
-                                        "example": "TEST BOM ITEM"
-                                    },
-                                    "bom_revision_number": {
-                                        "type": "string",
-                                        "example": "TEST REVISION NUMBER"
-                                    },
-                                    "order_quantity": {
-                                        "type": "string",
-                                        "example": "ORDER QUANTITY"
-                                    },
-                                    "order_date": {
-                                        "type": "string",
-                                        "example": "2025-01-01"
-                                    },
-                                    "manufacturing_order_items": {
-                                        "type": "array",
-                                        "items": {
-                                            "properties": {
-                                                "mo_id": {
-                                                    "type": "string",
-                                                    "example": "CE0000000035804"
-                                                },
-                                                "item_number": {
-                                                    "type": "string",
-                                                    "example": "4"
-                                                },
-                                                "group": {
-                                                    "type": "string",
-                                                    "example": "PCBA"
-                                                },
-                                                "ipn": {
-                                                    "type": "string",
-                                                    "example": "110-0085-01"
-                                                },
-                                                "description": {
-                                                    "type": "string",
-                                                    "example": "SECC Board"
-                                                },
-                                                "type": {
-                                                    "type": "string",
-                                                    "example": "Assembled"
-                                                },
-                                                "manufacturing": {
-                                                    "type": "string",
-                                                    "example": "BTCPower, Cebu Inc."
-                                                },
-                                                "manufacturing_product_code": {
-                                                    "type": "string",
-                                                    "example": "110-0085-01"
-                                                },
-                                                "source_location": {
-                                                    "type": "string",
-                                                    "example": "CEBU2"
-                                                },
-                                                "stock": {
-                                                    "type": "string",
-                                                    "example": "null"
-                                                },
-                                                "mo_quantity": {
-                                                    "type": "string",
-                                                    "example": "70"
-                                                },
-                                                "wip_quantity": {
-                                                    "type": "string",
-                                                    "example": "0"
-                                                },
-                                                "pick_quantity": {
-                                                    "type": "string",
-                                                    "example": "70"
-                                                },
-                                                "short_quantity": {
-                                                    "type": "string",
-                                                    "example": "null"
-                                                },
-                                                "unit": {
-                                                    "type": "string",
-                                                    "example": "PC"
-                                                },
-                                                "invoice_number": {
-                                                    "type": "string",
-                                                    "example": "null"
-                                                },
-                                                "kitted": {
-                                                    "type": "string",
-                                                    "example": "null"
-                                                },
-                                                "individual_kitting": {
-                                                    "type": "string",
-                                                    "example": "null"
-                                                },
-                                                "track": {
-                                                    "type": "string",
-                                                    "example": "Serialized"
-                                                },
-                                                "rack": {
-                                                    "type": "string",
-                                                    "example": "null"
-                                                },
-                                                "comment": {
-                                                    "type": "string",
-                                                    "example": "null"
-                                                }
-                                            },
-                                            "type": "object"
-                                        }
-                                    }
-                                },
-                                "type": "object"
-                            }
+                "summary": "",
+                "description": "Get all kit item serial list",
+                "operationId": "a210097a5a3d75ac1f3586fa926c6265",
+                "parameters": [
+                    {
+                        "name": "mo_id",
+                        "in": "path",
+                        "description": "The mo_id of the kit list",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "ipn",
+                        "in": "path",
+                        "description": "The ipn of the kit item list",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "kit_list_item_id",
+                        "in": "path",
+                        "description": "The kit_list_item_id of the kit item list",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
                         }
                     }
-                },
+                ],
                 "responses": {
                     "201": {
-                        "description": "User created"
+                        "description": "Successful operation"
+                    }
+                }
+            }
+        },
+        "/api/kit-list-item-serial/{id}": {
+            "get": {
+                "tags": [
+                    "Kit List Item Serial"
+                ],
+                "summary": "",
+                "description": "Get a specific kit list item serial",
+                "operationId": "6d90603c46ce8dd23dd7429d1661f25e",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Kit List Item Serial Found"
                     }
                 }
             }
@@ -193,7 +109,7 @@
                 ],
                 "summary": "Create a new user",
                 "description": "Create a new setting",
-                "operationId": "73e029d0273bbeb45ef7aac868663356",
+                "operationId": "7cef424adc43fd686e0f0e6d7642c39c",
                 "requestBody": {
                     "required": true,
                     "content": {
@@ -229,6 +145,177 @@
                 "responses": {
                     "201": {
                         "description": "User created"
+                    }
+                }
+            }
+        },
+        "/api/kit-list": {
+            "get": {
+                "tags": [
+                    "Kit List"
+                ],
+                "summary": "",
+                "description": "Get all kit list",
+                "operationId": "f579f89be03a42dd6b6e19cf381af834",
+                "parameters": [
+                    {
+                        "name": "mo_id",
+                        "in": "query",
+                        "description": "The mo_id of the kit list",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "with_items",
+                        "in": "query",
+                        "description": "The with_items of the kit item list",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "example": 0
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation"
+                    }
+                }
+            }
+        },
+        "/api/kit-list/{id}": {
+            "get": {
+                "tags": [
+                    "Kit List"
+                ],
+                "summary": "",
+                "description": "Get a specific kit list",
+                "operationId": "8029649740d0a62fc8febc80947d8498",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Kit List found"
+                    }
+                }
+            }
+        },
+        "/api/kit-list-item": {
+            "get": {
+                "tags": [
+                    "Kit List Item"
+                ],
+                "summary": "",
+                "description": "Get all kit list item",
+                "operationId": "a0d7d029d88314b87d8b3d9bed77eada",
+                "parameters": [
+                    {
+                        "name": "mo_id",
+                        "in": "query",
+                        "description": "The mo_id of the kit item list",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "ipn",
+                        "in": "query",
+                        "description": "The ipn of the kit item list",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation"
+                    }
+                }
+            }
+        },
+        "/api/kit-list-item/{id}": {
+            "get": {
+                "tags": [
+                    "Kit List Item"
+                ],
+                "summary": "",
+                "description": "Get a specific kit list",
+                "operationId": "a4c305745f4ab796904b7e11803f2c56",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Kit List Item Found"
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Kit List Item"
+                ],
+                "summary": "",
+                "description": "Update a kit list item",
+                "operationId": "cf7e8cc3fd21c804c9541ef6b307a0cf",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "kit_quatity": {
+                                        "type": "string",
+                                        "example": "0"
+                                    },
+                                    "received_quantity": {
+                                        "type": "string",
+                                        "example": "0"
+                                    },
+                                    "used_quantity": {
+                                        "type": "string",
+                                        "example": "0"
+                                    },
+                                    "reject_quantity": {
+                                        "type": "string",
+                                        "example": "0"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Kit List Item Updated"
                     }
                 }
             }
@@ -339,12 +426,20 @@
     },
     "tags": [
         {
-            "name": "Manufacturing Order",
-            "description": "Manufacturing Order"
+            "name": "Kit List Item Serial",
+            "description": "Kit List Item Serial"
         },
         {
             "name": "Setting",
             "description": "Setting"
+        },
+        {
+            "name": "Kit List",
+            "description": "Kit List"
+        },
+        {
+            "name": "Kit List Item",
+            "description": "Kit List Item"
         }
     ]
 }
