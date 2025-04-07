@@ -13,7 +13,7 @@ class KitItemSerialNumberController extends Controller
     public static function middleware () 
     {
         return [
-            new Middleware('auth:sanctum', except: ['index', 'show', 'store', 'scan', 'scan_bulk'])
+            new Middleware('auth:sanctum', except: ['index', 'show', 'store', 'save_serial'])
         ];
     }
     /**
