@@ -30,6 +30,7 @@ class KitListItemController extends Controller implements HasMiddleware
         $filter = $request->input('filter');
 
         $mo_id = $request->input('mo_id');
+        $ipn = $request->input('ipn');
 
         $respond = KitListItem::where(function ($query) use ($filter) {
             $query->where('mo_id', 'like', '%'.$filter.'%')
