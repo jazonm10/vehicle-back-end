@@ -62,13 +62,13 @@ class KitItemSerialNumberController extends Controller
                 $query->where('ipn', '=', $ipn);
             }
         });
-        
+
         if ($kit_list_item_id) {
             $response->where('kit_list_item_id', '=', $kit_list_item_id);
         }
 
         return $response->with(['kit_list_item' => function ($query) {
-            $query->select('ipn', 'mo_id');
+            // $query->select('ipn', 'mo_id');
         }])
         ->get();
 
