@@ -42,6 +42,10 @@ class KitListItemController extends Controller implements HasMiddleware
             $respond->where('mo_id', $mo_id);
         }
 
+        if ($ipn) {
+            $respond->where('ipn', $ipn);
+        }
+
         return $respond->with(['serial', 'status'])->paginate($request->input('per_row'));
     }
 
@@ -184,7 +188,7 @@ class KitListItemController extends Controller implements HasMiddleware
         if ($mo_id) {
             $respond->where('mo_id', $mo_id);
         }
-        
+
         if (!empty($relation)) {
             $respond->with($relation);
         }
