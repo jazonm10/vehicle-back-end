@@ -184,11 +184,6 @@ class KitListItemController extends Controller implements HasMiddleware
         if ($mo_id) {
             $respond->where('mo_id', $mo_id);
         }
-
-        $part_serial = $request->input('part_serial');
-        if ($part_serial) {
-            $respond->where('part_serial', $part_serial);
-        }
         
         if (!empty($relation)) {
             $respond->with($relation);

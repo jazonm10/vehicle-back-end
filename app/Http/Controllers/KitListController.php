@@ -136,7 +136,6 @@ class KitListController extends Controller implements HasMiddleware
                         "received_quantity" => 0,
                         "used_quantity" => 0,
                         "reject_quantity" => 0,
-                        "part_serial" => $value["part_serial"],
                         
                         "unit" => $value["unit"],
                         "invoice_number" => $value["invoice_number"],
