@@ -30,7 +30,7 @@ class KitItemSerialNumber extends Model
 
     public function history()
     {
-        return $this->hasMany('App\Models\KitItemSerialNumberLog', 'kit_list_item_id', 'id')
+        return $this->hasMany('App\Models\KitItemSerialNumberLog', 'kit_list_item_serial_number_id', 'id')
         ->with(['status', 'manage_user']);
     }
 }
