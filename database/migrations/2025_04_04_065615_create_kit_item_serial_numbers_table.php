@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->integer('kit_list_item_id');
             $table->integer('kit_list_item_serial_number_status_id')->nullable();
-            $table->integer('kit_list_part_serial_number')->nullable();
+            $table->string('kit_list_part_serial_number')->nullable();
             $table->boolean('is_scan')->nullable();
             $table->timestamps();
         });

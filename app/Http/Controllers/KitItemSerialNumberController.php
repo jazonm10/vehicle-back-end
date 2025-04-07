@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\KitItemSerialNumber;
+use App\Models\KitItemSerialNumberLog;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
 

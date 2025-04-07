@@ -54,6 +54,12 @@ class KitListItem extends Model
         return $this->hasOne('App\Models\KitListItemType', 'id', 'kit_list_item_type_id');
     }
 
+    public function serial()
+    {
+        return $this->hasMany('App\Models\KitItemSerialNumber', 'kit_list_item_id', 'id')
+        ->with(['status', 'history']);
+    }
+
     public function history()
     {
         return $this->hasMany('App\Models\KitListItemLog', 'kit_list_item_id', 'id')
