@@ -159,16 +159,19 @@ class KitItemSerialNumberController extends Controller
      * 
      * @OA\Post(
      *     path="/api/kit-list-item-serial/save-serial",
-     *     summary="",
+     *     summary="add serial",
      *     tags={"Kit List Item Serial"},
      *     @OA\RequestBody(
      *         required=true,
      *         @OA\JsonContent(
-     *             type="array",
-     *             @OA\Items(
-     *                  type="object",
-     *                     @OA\Property(property="kit_list_item_id", type="number"),
+     *             type="object",
+     *             @OA\Property(
+     *                  property="kit_list_item_serial",
+     *                  type="array",
+     *                   @OA\Items(
+     *                     @OA\Property(property="kit_list_item_id", type="number",),
      *                     @OA\Property(property="kit_list_part_serial_number", type="string")
+     *                   )  
      *             )
      *         )
      *     ),
@@ -210,20 +213,23 @@ class KitItemSerialNumberController extends Controller
      * 
      * @OA\Post(
      *     path="/api/kit-list-item-serial/scan-serial",
-     *     summary="",
+     *     summary="scan serial and update",
      *     tags={"Kit List Item Serial"},
      *     @OA\RequestBody(
      *         required=true,
      *         @OA\JsonContent(
-     *             type="array",
-     *             @OA\Items(
-     *                  type="object",
-     *                     @OA\Property(property="id", type="number"),
+     *             type="object",
+     *             @OA\Property(
+     *                  property="kit_list_item_serial",
+     *                  type="array",
+     *                   @OA\Items(
+     *                     @OA\Property(property="id", type="number",),
      *                     @OA\Property(property="is_scan", type="number", example=1)
+     *                   )  
      *             )
      *         )
      *     ),
-     *     @OA\Response(response=201, description="Serial updated"),
+     *     @OA\Response(response=201, description="Serial created"),
      * )
      */
     public function scan_serial(Request $request)

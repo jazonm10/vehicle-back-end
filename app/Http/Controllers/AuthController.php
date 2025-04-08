@@ -52,32 +52,26 @@ class AuthController extends Controller
     /**
      * Athenticate user
      * 
-     * @OA\Get(
+     * @OA\Post(
      *     path="/api/login",
-     *     summary="",
+     *     summary="Authenticate user and return token",
      *     tags={"Auth"},
+     *     description="Logs in a user and returns an auth token",
      *     @OA\Parameter(
-     *         name="mo_id",
+     *         name="email",
      *         in="path",
-     *         required=false,
-     *         description="The mo_id of the kit list",
-     *         @OA\Schema(type="string")
+     *         required=true,
+     *         description="Email Address",
+     *         @OA\Schema(type="string"), example="user@example.com"
      *     ),
      *     @OA\Parameter(
-     *         name="ipn",
+     *         name="password",
      *         in="path",
-     *         required=false,
-     *         description="The ipn of the kit item list",
-     *         @OA\Schema(type="string")
+     *         required=true,
+     *         description="Your Password",
+     *         @OA\Schema(type="string"), example="secret123"
      *     ),
-     *     @OA\Parameter(
-     *         name="kit_list_item_id",
-     *         in="path",
-     *         required=false,
-     *         description="The kit_list_item_id of the kit item list",
-     *         @OA\Schema(type="string")
-     *     ),
-     *     @OA\Response(response=201, description="Successful operation"),
+     *     @OA\Response(response=200, description="Successful operation"),
      * )
      */
     public function login(Request $request)

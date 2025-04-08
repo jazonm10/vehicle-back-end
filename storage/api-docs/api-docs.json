@@ -6,44 +6,37 @@
     },
     "paths": {
         "/api/login": {
-            "get": {
+            "post": {
                 "tags": [
                     "Auth"
                 ],
-                "summary": "",
-                "description": "Athenticate user",
-                "operationId": "e3ed30977b8fa50dd9c2f2a132ed09e9",
+                "summary": "Authenticate user and return token",
+                "description": "Logs in a user and returns an auth token",
+                "operationId": "a3b306d14572d1f4bd6c064b3233e7b8",
                 "parameters": [
                     {
-                        "name": "mo_id",
+                        "name": "email",
                         "in": "path",
-                        "description": "The mo_id of the kit list",
-                        "required": false,
+                        "description": "Email Address",
+                        "required": true,
                         "schema": {
                             "type": "string"
-                        }
+                        },
+                        "example": "user@example.com"
                     },
                     {
-                        "name": "ipn",
+                        "name": "password",
                         "in": "path",
-                        "description": "The ipn of the kit item list",
-                        "required": false,
+                        "description": "Your Password",
+                        "required": true,
                         "schema": {
                             "type": "string"
-                        }
-                    },
-                    {
-                        "name": "kit_list_item_id",
-                        "in": "path",
-                        "description": "The kit_list_item_id of the kit item list",
-                        "required": false,
-                        "schema": {
-                            "type": "string"
-                        }
+                        },
+                        "example": "secret123"
                     }
                 ],
                 "responses": {
-                    "201": {
+                    "200": {
                         "description": "Successful operation"
                     }
                 }
@@ -138,7 +131,7 @@
                 "tags": [
                     "Kit List Item Serial"
                 ],
-                "summary": "",
+                "summary": "add serial",
                 "description": "Create Serial",
                 "operationId": "d4b403bc234d19de10b717c8cc493ea3",
                 "requestBody": {
@@ -146,18 +139,23 @@
                     "content": {
                         "application/json": {
                             "schema": {
-                                "type": "array",
-                                "items": {
-                                    "properties": {
-                                        "kit_list_item_id": {
-                                            "type": "number"
-                                        },
-                                        "kit_list_part_serial_number": {
-                                            "type": "string"
+                                "properties": {
+                                    "kit_list_item_serial": {
+                                        "type": "array",
+                                        "items": {
+                                            "properties": {
+                                                "kit_list_item_id": {
+                                                    "type": "number"
+                                                },
+                                                "kit_list_part_serial_number": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "type": "object"
                                         }
-                                    },
-                                    "type": "object"
-                                }
+                                    }
+                                },
+                                "type": "object"
                             }
                         }
                     }
@@ -174,7 +172,7 @@
                 "tags": [
                     "Kit List Item Serial"
                 ],
-                "summary": "",
+                "summary": "scan serial and update",
                 "description": "Update Serial",
                 "operationId": "cf091f3c7d3aa978305b9713021f7024",
                 "requestBody": {
@@ -182,26 +180,31 @@
                     "content": {
                         "application/json": {
                             "schema": {
-                                "type": "array",
-                                "items": {
-                                    "properties": {
-                                        "id": {
-                                            "type": "number"
-                                        },
-                                        "is_scan": {
-                                            "type": "number",
-                                            "example": 1
+                                "properties": {
+                                    "kit_list_item_serial": {
+                                        "type": "array",
+                                        "items": {
+                                            "properties": {
+                                                "id": {
+                                                    "type": "number"
+                                                },
+                                                "is_scan": {
+                                                    "type": "number",
+                                                    "example": 1
+                                                }
+                                            },
+                                            "type": "object"
                                         }
-                                    },
-                                    "type": "object"
-                                }
+                                    }
+                                },
+                                "type": "object"
                             }
                         }
                     }
                 },
                 "responses": {
                     "201": {
-                        "description": "Serial updated"
+                        "description": "Serial created"
                     }
                 }
             }
