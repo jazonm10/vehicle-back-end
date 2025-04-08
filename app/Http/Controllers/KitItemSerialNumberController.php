@@ -95,31 +95,7 @@ class KitItemSerialNumberController extends Controller
 
     }
 
-    public function scan_serial(Request $request)
-    {
-        $mo_id = $request->input('mo_id');
-        $ipn = $request->input('ipn');
-        $kit_list_item_id = $request->input('kit_list_item_id');
-
-        $response = KitItemSerialNumber::whereHas('kit_list_item', function ($query) use ($ipn, $mo_id) {
-            if ($mo_id) {
-                $query->where('mo_d', '=', $mo_id);
-            }
-            if ($ipn) {
-                $query->where('ipn', '=', $ipn);
-            }
-        });
-
-        if ($kit_list_item_id) {
-            $response->where('kit_list_item_id', '=', $kit_list_item_id);
-        }
-
-        return $response->with(['kit_list_item' => function ($query) {
-            // $query->select('ipn', 'mo_id');
-        }])
-        ->get();
-
-    }
+    
 
     /**
      * Show the form for creating a new resource.
@@ -211,7 +187,7 @@ class KitItemSerialNumberController extends Controller
                     'kit_list_part_serial_number' => $value['kit_list_part_serial_number'],
                     'kit_list_item_serial_number_status_id' => 1,
                     'kit_list_item_serial_number_status_id' => 1,
-                    'is_scan' => 1
+                    'is_scan' => 0
                 ]);
 
                 KitItemSerialNumberLog::create([
@@ -229,6 +205,36 @@ class KitItemSerialNumberController extends Controller
         } else {
             return response('Their seems to be a problem, with the request.', 500);
         }
+    }
+
+    public function scan_serial(Request $request)
+    {
+        $kit_list_item_serial = $request->input('kit_list_item_serial');
+
+        if (!empty($kit_list_item_serial)) {
+            foreach ($kit_list_item_serial as $key=>$value) {
+
+                $kit_list_item_serial_number = KitItemSerialNumber::find($value['id']);
+                $kit_list_item_serial_number->update([
+                    'is_scan' => $value['is_scan'] ?? 0
+                ]);
+
+                KitItemSerialNumberLog::create([
+                    'kit_list_item_serial_number_id' => $kit_list_item_serial_number->id,
+                    'kit_list_item_serial_number_status_id' => 2,
+                    'remarks' => 'Scan',
+                    'job' => '[]',
+                    'manage_user' => 1
+                ]);
+            }
+        }
+
+        if ($kit_list_item_serial) {
+            return response($kit_list_item_serial, 201);
+        } else {
+            return response('Their seems to be a problem, with the request.', 500);
+        }
+
     }
 
     /**

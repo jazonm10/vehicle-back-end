@@ -67,9 +67,5 @@ Route::prefix('kit-list-item')->group(function () {
 Route::prefix('kit-list-item-serial')->group(function () {
     Route::post('/save-serial', [KitItemSerialNumberController::class, 'save_serial']);
     Route::get('/view-serial', [KitItemSerialNumberController::class, 'view_serial']);
-    Route::get('/scan-serial', [KitItemSerialNumberController::class, 'scan_serial']);
+    Route::post('/scan-serial', [KitItemSerialNumberController::class, 'scan_serial']);
 });
-
-
-
-
