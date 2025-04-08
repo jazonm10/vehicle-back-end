@@ -48,7 +48,38 @@ class AuthController extends Controller
             'token' => $token->plainTextToken
         ];
     }
-    
+
+    /**
+     * Athenticate user
+     * 
+     * @OA\Get(
+     *     path="/api/login",
+     *     summary="",
+     *     tags={"Auth"},
+     *     @OA\Parameter(
+     *         name="mo_id",
+     *         in="path",
+     *         required=false,
+     *         description="The mo_id of the kit list",
+     *         @OA\Schema(type="string")
+     *     ),
+     *     @OA\Parameter(
+     *         name="ipn",
+     *         in="path",
+     *         required=false,
+     *         description="The ipn of the kit item list",
+     *         @OA\Schema(type="string")
+     *     ),
+     *     @OA\Parameter(
+     *         name="kit_list_item_id",
+     *         in="path",
+     *         required=false,
+     *         description="The kit_list_item_id of the kit item list",
+     *         @OA\Schema(type="string")
+     *     ),
+     *     @OA\Response(response=201, description="Successful operation"),
+     * )
+     */
     public function login(Request $request)
     {
 

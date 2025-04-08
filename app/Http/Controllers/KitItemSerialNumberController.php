@@ -41,7 +41,7 @@ class KitItemSerialNumberController extends Controller
     /**
      * Get all kit item serial list
      * 
-     * @OA\Post(
+     * @OA\Get(
      *     path="/api/kit-list-item-serial/view-serial",
      *     summary="",
      *     tags={"Kit List Item Serial"},
@@ -69,7 +69,33 @@ class KitItemSerialNumberController extends Controller
      *     @OA\Response(response=201, description="Successful operation"),
      * )
      */
-    public function view(Request $request)
+    public function view_serial(Request $request)
+    {
+        $mo_id = $request->input('mo_id');
+        $ipn = $request->input('ipn');
+        $kit_list_item_id = $request->input('kit_list_item_id');
+
+        $response = KitItemSerialNumber::whereHas('kit_list_item', function ($query) use ($ipn, $mo_id) {
+            if ($mo_id) {
+                $query->where('mo_d', '=', $mo_id);
+            }
+            if ($ipn) {
+                $query->where('ipn', '=', $ipn);
+            }
+        });
+
+        if ($kit_list_item_id) {
+            $response->where('kit_list_item_id', '=', $kit_list_item_id);
+        }
+
+        return $response->with(['kit_list_item' => function ($query) {
+            // $query->select('ipn', 'mo_id');
+        }])
+        ->get();
+
+    }
+
+    public function scan_serial(Request $request)
     {
         $mo_id = $request->input('mo_id');
         $ipn = $request->input('ipn');
@@ -156,9 +182,9 @@ class KitItemSerialNumberController extends Controller
      * Create a new setting
      * 
      * @OA\Post(
-     *     path="/api/setting",
-     *     summary="Create a new user",
-     *     tags={"Setting"},
+     *     path="/api/kit-list-item-serial/save-serial",
+     *     summary="",
+     *     tags={"Kit List Item Serial"},
      *     @OA\RequestBody(
      *         required=true,
      *         @OA\JsonContent(

@@ -21,13 +21,13 @@
             }
         },
         "/api/kit-list-item-serial/view-serial": {
-            "post": {
+            "get": {
                 "tags": [
                     "Kit List Item Serial"
                 ],
                 "summary": "",
                 "description": "Get all kit item serial list",
-                "operationId": "a210097a5a3d75ac1f3586fa926c6265",
+                "operationId": "23698aae0d859cfcd4b112672b060b31",
                 "parameters": [
                     {
                         "name": "mo_id",
@@ -89,27 +89,14 @@
                 }
             }
         },
-        "/api/setting": {
-            "get": {
-                "tags": [
-                    "Setting"
-                ],
-                "summary": "Get list of setting",
-                "description": "Get all setting",
-                "operationId": "ae7d87d76fada074ea883f2e1e23ea62",
-                "responses": {
-                    "200": {
-                        "description": "Successful operation"
-                    }
-                }
-            },
+        "/api/kit-list-item-serial/save-serial": {
             "post": {
                 "tags": [
-                    "Setting"
+                    "Kit List Item Serial"
                 ],
-                "summary": "Create a new user",
+                "summary": "",
                 "description": "Create a new setting",
-                "operationId": "7cef424adc43fd686e0f0e6d7642c39c",
+                "operationId": "d4b403bc234d19de10b717c8cc493ea3",
                 "requestBody": {
                     "required": true,
                     "content": {
@@ -320,6 +307,21 @@
                 }
             }
         },
+        "/api/setting": {
+            "get": {
+                "tags": [
+                    "Setting"
+                ],
+                "summary": "Get list of setting",
+                "description": "Get all setting",
+                "operationId": "ae7d87d76fada074ea883f2e1e23ea62",
+                "responses": {
+                    "200": {
+                        "description": "Successful operation"
+                    }
+                }
+            }
+        },
         "/api/setting/{id}": {
             "get": {
                 "tags": [
@@ -430,16 +432,16 @@
             "description": "Kit List Item Serial"
         },
         {
-            "name": "Setting",
-            "description": "Setting"
-        },
-        {
             "name": "Kit List",
             "description": "Kit List"
         },
         {
             "name": "Kit List Item",
             "description": "Kit List Item"
+        },
+        {
+            "name": "Setting",
+            "description": "Setting"
         }
     ]
 }

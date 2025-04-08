@@ -64,11 +64,12 @@ Route::prefix('kit-list-item')->group(function () {
     Route::post('/scan-bulk', [KitListItemController::class, 'scan_bulk']);
 });
 
-
 Route::prefix('kit-list-item-serial')->group(function () {
     Route::post('/save-serial', [KitItemSerialNumberController::class, 'save_serial']);
-    Route::post('/view-serial', [KitItemSerialNumberController::class, 'view']);
+    Route::get('/view-serial', [KitItemSerialNumberController::class, 'view_serial']);
+    Route::get('/scan-serial', [KitItemSerialNumberController::class, 'scan_serial']);
 });
+
 
 
 
