@@ -5,6 +5,50 @@
         "version": "1.0.0"
     },
     "paths": {
+        "/api/login": {
+            "get": {
+                "tags": [
+                    "Auth"
+                ],
+                "summary": "",
+                "description": "Athenticate user",
+                "operationId": "e3ed30977b8fa50dd9c2f2a132ed09e9",
+                "parameters": [
+                    {
+                        "name": "mo_id",
+                        "in": "path",
+                        "description": "The mo_id of the kit list",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "ipn",
+                        "in": "path",
+                        "description": "The ipn of the kit item list",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "kit_list_item_id",
+                        "in": "path",
+                        "description": "The kit_list_item_id of the kit item list",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Successful operation"
+                    }
+                }
+            }
+        },
         "/api/kit-list-item-serial": {
             "get": {
                 "tags": [
@@ -95,43 +139,69 @@
                     "Kit List Item Serial"
                 ],
                 "summary": "",
-                "description": "Create a new setting",
+                "description": "Create Serial",
                 "operationId": "d4b403bc234d19de10b717c8cc493ea3",
                 "requestBody": {
                     "required": true,
                     "content": {
                         "application/json": {
                             "schema": {
-                                "required": [
-                                    "contact",
-                                    "email"
-                                ],
-                                "properties": {
-                                    "name": {
-                                        "type": "string",
-                                        "example": "BTC Power Cebu Inc."
+                                "type": "array",
+                                "items": {
+                                    "properties": {
+                                        "kit_list_item_id": {
+                                            "type": "number"
+                                        },
+                                        "kit_list_part_serial_number": {
+                                            "type": "string"
+                                        }
                                     },
-                                    "address": {
-                                        "type": "string",
-                                        "example": "MEPZ1 Main Rd, MEPZ 1, Lapu-Lapu City, Cebu"
-                                    },
-                                    "contact": {
-                                        "type": "string",
-                                        "example": "(032) 383 9299"
-                                    },
-                                    "logo_link": {
-                                        "type": "string",
-                                        "example": "john@example.com"
-                                    }
-                                },
-                                "type": "object"
+                                    "type": "object"
+                                }
                             }
                         }
                     }
                 },
                 "responses": {
                     "201": {
-                        "description": "User created"
+                        "description": "Serial created"
+                    }
+                }
+            }
+        },
+        "/api/kit-list-item-serial/scan-serial": {
+            "post": {
+                "tags": [
+                    "Kit List Item Serial"
+                ],
+                "summary": "",
+                "description": "Update Serial",
+                "operationId": "cf091f3c7d3aa978305b9713021f7024",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "array",
+                                "items": {
+                                    "properties": {
+                                        "id": {
+                                            "type": "number"
+                                        },
+                                        "is_scan": {
+                                            "type": "number",
+                                            "example": 1
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Serial updated"
                     }
                 }
             }
@@ -427,6 +497,10 @@
         }
     },
     "tags": [
+        {
+            "name": "Auth",
+            "description": "Auth"
+        },
         {
             "name": "Kit List Item Serial",
             "description": "Kit List Item Serial"

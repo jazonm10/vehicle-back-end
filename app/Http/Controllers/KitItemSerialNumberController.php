@@ -155,7 +155,7 @@ class KitItemSerialNumberController extends Controller
     }
     
     /**
-     * Create a new setting
+     * Create Serial
      * 
      * @OA\Post(
      *     path="/api/kit-list-item-serial/save-serial",
@@ -164,16 +164,15 @@ class KitItemSerialNumberController extends Controller
      *     @OA\RequestBody(
      *         required=true,
      *         @OA\JsonContent(
-     *             required={"name", "email"},
-     *             required={"address", "email"},
-     *             required={"contact", "email"},
-     *             @OA\Property(property="name", type="string", example="BTC Power Cebu Inc."),
-     *             @OA\Property(property="address", type="string", example="MEPZ1 Main Rd, MEPZ 1, Lapu-Lapu City, Cebu"),
-     *             @OA\Property(property="contact", type="string", example="(032) 383 9299"),
-     *             @OA\Property(property="logo_link", type="string", example="john@example.com")
+     *             type="array",
+     *             @OA\Items(
+     *                  type="object",
+     *                     @OA\Property(property="kit_list_item_id", type="number"),
+     *                     @OA\Property(property="kit_list_part_serial_number", type="string")
+     *             )
      *         )
      *     ),
-     *     @OA\Response(response=201, description="User created"),
+     *     @OA\Response(response=201, description="Serial created"),
      * )
      */
     public function save_serial(Request $request)
@@ -185,7 +184,6 @@ class KitItemSerialNumberController extends Controller
                 $kit_list_item_serial_number = KitItemSerialNumber::create([
                     'kit_list_item_id' => $value['kit_list_item_id'],
                     'kit_list_part_serial_number' => $value['kit_list_part_serial_number'],
-                    'kit_list_item_serial_number_status_id' => 1,
                     'kit_list_item_serial_number_status_id' => 1,
                     'is_scan' => 0
                 ]);
@@ -207,6 +205,27 @@ class KitItemSerialNumberController extends Controller
         }
     }
 
+    /**
+     * Update Serial
+     * 
+     * @OA\Post(
+     *     path="/api/kit-list-item-serial/scan-serial",
+     *     summary="",
+     *     tags={"Kit List Item Serial"},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\JsonContent(
+     *             type="array",
+     *             @OA\Items(
+     *                  type="object",
+     *                     @OA\Property(property="id", type="number"),
+     *                     @OA\Property(property="is_scan", type="number", example=1)
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(response=201, description="Serial updated"),
+     * )
+     */
     public function scan_serial(Request $request)
     {
         $kit_list_item_serial = $request->input('kit_list_item_serial');
