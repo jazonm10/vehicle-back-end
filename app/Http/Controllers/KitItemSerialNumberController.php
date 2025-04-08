@@ -182,8 +182,17 @@ class KitItemSerialNumberController extends Controller
     {
         $kit_list_item_serial = $request->input('kit_list_item_serial');
 
+        $exist = $this->validate_serial($kit_list_item_serial);
+        if (!empty($exist)) {
+            return response($exist, 422);
+        }
+
         if (!empty($kit_list_item_serial)) {
             foreach ($kit_list_item_serial as $key=>$value) {
+
+                if (KitItemSerialNumber::where('kit_list_part_serial_number', $value['kit_list_part_serial_number'])) {
+                    
+                }
                 $kit_list_item_serial_number = KitItemSerialNumber::create([
                     'kit_list_item_id' => $value['kit_list_item_id'],
                     'kit_list_part_serial_number' => $value['kit_list_part_serial_number'],
@@ -206,6 +215,28 @@ class KitItemSerialNumberController extends Controller
         } else {
             return response('Their seems to be a problem, with the request.', 500);
         }
+    }
+
+    public function validate_serial($kit_list_item_serial)
+    {
+        $exist = [];
+        if (!empty($kit_list_item_serial)) {
+            foreach ($kit_list_item_serial as $key=>$value) {
+                $kit_list_item_serial = KitItemSerialNumber::where('kit_list_part_serial_number', $value['kit_list_part_serial_number'])->first();
+                if ($kit_list_item_serial) {
+                    $exist[] = [
+                        "errors" => [
+                        "kit_list_part_serial_number" => [
+                                $kit_list_item_serial['kit_list_part_serial_number'] . " already exist"
+                            ]
+                        ],
+                        "message" => 'Serial already exist'
+                    ];
+                }
+            }
+            return $exist;
+        }
+        return $exist;
     }
 
     /**
