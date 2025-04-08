@@ -39,7 +39,7 @@ class KitItemSerialNumberController extends Controller
     }
 
     /**
-     * Get all kit item serial list
+     * View Serial List By mo_id, ipn, kit_list_item_id
      * 
      * @OA\Get(
      *     path="/api/kit-list-item-serial/view-serial",

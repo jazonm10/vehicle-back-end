@@ -70,7 +70,7 @@
                     "Kit List Item Serial"
                 ],
                 "summary": "",
-                "description": "Get all kit item serial list",
+                "description": "View Serial List By mo_id, ipn, kit_list_item_id",
                 "operationId": "23698aae0d859cfcd4b112672b060b31",
                 "parameters": [
                     {
