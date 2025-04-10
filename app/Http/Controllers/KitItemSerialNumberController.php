@@ -35,7 +35,8 @@ class KitItemSerialNumberController extends Controller
             $query->where('kit_list_part_serial_number', 'like', '%'.$filter.'%');
         });
 
-        return $respond->with(['kit_list_item', 'status', 'history'])->paginate($request->input('per_row'));
+        return $respond->with(['kit_list_item', 'status', 'history'])
+        ->paginate($request->input('per_row'));
     }
 
     /**

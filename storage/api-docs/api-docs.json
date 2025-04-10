@@ -380,6 +380,41 @@
                 }
             }
         },
+        "/api/production-segment": {
+            "get": {
+                "tags": [
+                    "Production Segment"
+                ],
+                "summary": "",
+                "description": "Get all production segment with process",
+                "operationId": "f720050f51cd9f061fbb3871688775e8",
+                "parameters": [
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "description": "Search name of the production segment",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "id",
+                        "in": "query",
+                        "description": "The id of the production segment",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation"
+                    }
+                }
+            }
+        },
         "/api/setting": {
             "get": {
                 "tags": [
@@ -515,6 +550,10 @@
         {
             "name": "Kit List Item",
             "description": "Kit List Item"
+        },
+        {
+            "name": "Production Segment",
+            "description": "Production Segment"
         },
         {
             "name": "Setting",
