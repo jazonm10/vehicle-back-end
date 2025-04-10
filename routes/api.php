@@ -69,3 +69,5 @@ Route::prefix('kit-list-item-serial')->group(function () {
     Route::get('/view-serial', [KitItemSerialNumberController::class, 'view_serial']);
     Route::post('/scan-serial', [KitItemSerialNumberController::class, 'scan_serial']);
 });
+
+Route::apiResource('production-segment', KitItemSerialNumberController::class);
