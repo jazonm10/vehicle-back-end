@@ -15,6 +15,8 @@ use App\Http\Controllers\KitListController;
 use App\Http\Controllers\KitListItemController;
 use App\Http\Controllers\KitItemSerialNumberController;
 
+use App\Http\Controllers\ProductionSegmentController;
+
 // Route::get('/user', function (Request $request) {
 //     return $request->user();
 // })->middleware('auth:sanctum');
@@ -70,4 +72,4 @@ Route::prefix('kit-list-item-serial')->group(function () {
     Route::post('/scan-serial', [KitItemSerialNumberController::class, 'scan_serial']);
 });
 
-Route::apiResource('production-segment', KitItemSerialNumberController::class);
+Route::apiResource('production-segment', ProductionSegmentController::class);
