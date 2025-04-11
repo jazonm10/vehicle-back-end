@@ -57,14 +57,14 @@
                 }
             }
         },
-        "/api/kit-list-item-serial/view-serial": {
+        "/api/serial/view-serial": {
             "get": {
                 "tags": [
                     "Kit List Item Serial"
                 ],
                 "summary": "",
                 "description": "View Serial List By mo_id, ipn, kit_list_item_id",
-                "operationId": "23698aae0d859cfcd4b112672b060b31",
+                "operationId": "e502e8cc8440cd445bfe7acee4cd2c39",
                 "parameters": [
                     {
                         "name": "mo_id",
@@ -126,14 +126,14 @@
                 }
             }
         },
-        "/api/kit-list-item-serial/save-serial": {
+        "/api/serial/save-serial": {
             "post": {
                 "tags": [
                     "Kit List Item Serial"
                 ],
                 "summary": "add serial",
                 "description": "Create Serial",
-                "operationId": "d4b403bc234d19de10b717c8cc493ea3",
+                "operationId": "1882279ec7b22b7ccea943c075a44079",
                 "requestBody": {
                     "required": true,
                     "content": {
@@ -167,14 +167,14 @@
                 }
             }
         },
-        "/api/kit-list-item-serial/scan-serial": {
+        "/api/serial/scan-serial": {
             "post": {
                 "tags": [
                     "Kit List Item Serial"
                 ],
                 "summary": "scan serial and update",
                 "description": "Update Serial",
-                "operationId": "cf091f3c7d3aa978305b9713021f7024",
+                "operationId": "1debebba579196197789a5985dbfa1e7",
                 "requestBody": {
                     "required": true,
                     "content": {

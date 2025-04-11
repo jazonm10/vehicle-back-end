@@ -43,7 +43,7 @@ class KitItemSerialNumberController extends Controller
      * View Serial List By mo_id, ipn, kit_list_item_id
      * 
      * @OA\Get(
-     *     path="/api/kit-list-item-serial/view-serial",
+     *     path="/api/serial/view-serial",
      *     summary="",
      *     tags={"Kit List Item Serial"},
      *     @OA\Parameter(
@@ -159,7 +159,7 @@ class KitItemSerialNumberController extends Controller
      * Create Serial
      * 
      * @OA\Post(
-     *     path="/api/kit-list-item-serial/save-serial",
+     *     path="/api/serial/save-serial",
      *     summary="add serial",
      *     tags={"Kit List Item Serial"},
      *     @OA\RequestBody(
@@ -244,7 +244,7 @@ class KitItemSerialNumberController extends Controller
      * Update Serial
      * 
      * @OA\Post(
-     *     path="/api/kit-list-item-serial/scan-serial",
+     *     path="/api/serial/scan-serial",
      *     summary="scan serial and update",
      *     tags={"Kit List Item Serial"},
      *     @OA\RequestBody(

@@ -66,7 +66,8 @@ Route::prefix('kit-list-item')->group(function () {
     Route::post('/scan-bulk', [KitListItemController::class, 'scan_bulk']);
 });
 Route::apiResource('kit-list-item-serial', KitItemSerialNumberController::class);
-Route::prefix('kit-list-item-serial')->group(function () {
+
+Route::prefix('serial')->group(function () {
     Route::post('/save-serial', [KitItemSerialNumberController::class, 'save_serial']);
     Route::get('/view-serial', [KitItemSerialNumberController::class, 'view_serial']);
     Route::post('/scan-serial', [KitItemSerialNumberController::class, 'scan_serial']);
