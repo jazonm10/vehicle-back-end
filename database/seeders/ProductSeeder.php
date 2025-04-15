@@ -4,19 +4,27 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-use App\Models\ProductionSegment;
-use App\Models\ProductionSegmentProcess;
-use App\Models\ProductionSegmentProcessItem;
+use App\Models\Product;
+use App\Models\ProductSegment;
+use App\Models\ProductSegmentProcess;
 
-class ProductionSegmentSeeder extends Seeder
+class ProductSeeder extends Seeder
 {
     /**
      * Run the database seeds.
      */
     public function run(): void
     {
-        ProductionSegment::truncate();
-        ProductionSegmentProcess::truncate();
+        Product::truncate();
+        ProductSegment::truncate();
+        ProductSegmentProcess::truncate();
+
+        $product = Product::create([
+            'description' => '50kW,Gen2, POWER MODULE,PWMJ11 TO AFEPFC/J1 Harness',
+            'bom_item' => '123-321321',
+            'bom_revision_number' => '00'
+        ]);
+
         $status = [
             [
                 'name' => 'SUB-ASSEMBLY',
@@ -80,12 +88,13 @@ class ProductionSegmentSeeder extends Seeder
         ];
         foreach ($status as $key=>$value) {
             // dd($value['name']);
-            $segment = ProductionSegment::create([
+            $segment = ProductSegment::create([
+                'product_id' => $product->id,
                 'name' => $value['name']
             ]);
             foreach ($value['item'] as $key1=>$value1) {
-                $process = ProductionSegmentProcess::create([
-                    'production_segment_id' => $segment->id,
+                $process = ProductSegmentProcess::create([
+                    'product_segment_id' => $segment->id,
                     'name' => $value1
                 ]);
             }

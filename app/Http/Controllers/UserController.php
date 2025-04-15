@@ -93,11 +93,18 @@ class UserController extends Controller implements HasMiddleware
         $user_setting = UserSetting::create([
             'user_id' => $user->id,
             'is_dark' => 0,
-            'theme_header' => 'background: #002855',
-            'theme_background' => 'background: #ffffff',
-            'theme_button' => 'background: #002855',
-            'theme_menu' => 'background: linear-gradient(172deg, rgba(0,40,85,1) 56%, rgba(98,187,70,1) 100%);',
-            'theme_input' => '#002855'
+            'theme_header' => '#ffffff',
+            'theme_header_text' => '#002855',
+            'theme_background' => '#ffffff',
+            'theme_button' => '#002855',
+            'theme_button_text' => '#ffffff',
+            'theme_menu' => '#002855',
+            'theme_menu_text' => '#ffffff',
+            'theme_input' => '#002855',
+            'theme_color' => '#ffffff',
+            'theme_background_color' => '#002855',
+            'theme_component_header' => '#002855',
+            'theme_component_header_text' => '#ffffff'
         ]);
 
         // Attach image using Spatie MediaLibrary

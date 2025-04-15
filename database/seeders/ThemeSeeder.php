@@ -16,66 +16,98 @@ class ThemeSeeder extends Seeder
     {
         Theme::truncate();
         $theme = [
-            'Main Theme' => [
-                'properties' => 'background: linear-gradient(172deg, rgba(0,40,85,1) 56%, rgba(98,187,70,1) 100%);',
-                'color' => '#002855'
+            '#aa336a' => [
+                'properties' => '#aa336a',
+                'color' => '#000000'
             ],
-            'Main Theme II' => [
-                'properties' => 'background: rgba(0,40,85,1);',
-                'color' => '#002855'
+            'WATERMELON' => [
+                'properties' => '#fc6c85',
+                'color' => '#000000'
             ],
-            'White' => [
-                'properties' => 'background: #ffffff;',
+            'FLAMINGO' => [
+                'properties' => '#fc8eac',
+                'color' => '#000000'
+            ],
+            'CORAL' => [
+                'properties' => '#f88379',
+                'color' => '#000000'
+            ],
+            'SALMON' => [
+                'properties' => '#ff9999',
+                'color' => '#000000'
+            ],
+            'PASTEL PINK' => [
+                'properties' => '#ffd1dc',
+                'color' => '#000000'
+            ],
+            'BUBBLEGUM' => [
+                'properties' => '#ffc1cc',
+                'color' => '#000000'
+            ],
+            'DARk PINK' => [
+                'properties' => '#e75480',
+                'color' => '#000000'
+            ],
+            'BRIGHT PINK' => [
+                'properties' => '#ff007f',
+                'color' => '#000000'
+            ],
+            'ROUGE' => [
+                'properties' => '#a94064',
+                'color' => '#000000'
+            ],
+            'NEON PINK' => [
+                'properties' => '#ff6ec7',
+                'color' => '#000000'
+            ],
+            'BLUSH' => [
+                'properties' => '#de5d83',
+                'color' => '#000000'
+            ],
+            'FUCHSIA' => [
+                'properties' => '#c154c1',
+                'color' => '#000000'
+            ],
+            '#363d9c' => [
+                'properties' => '#363d9c',
+                'color' => '#363d9c'
+            ],
+            '#F4C2C2' => [
+                'properties' => '#F4C2C2',
+                'color' => '#000000'
+            ],
+            '#002855' => [
+                'properties' => '#002855',
                 'color' => '#ffffff'
             ],
-            'Joomla' => [
-                'properties' => 'background: linear-gradient(to right, #1e3c72, #2a5298);',
-                'color' => '#1e3c72'
+            '#cdb4db' => [
+                'properties' => '#cdb4db',
+                'color' => '#000000'
             ],
-            'DeepPurple' => [
-                'properties' => 'background: linear-gradient(to right, #673ab7, #512da8);',
-                'color' => '#673ab7'
+            '#ffc8dd' => [
+                'properties' => '#ffc8dd',
+                'color' => '#000000'
             ],
-            'Amethyst' => [
-                'properties' => 'background: linear-gradient(to right, #9d50bb, #6e48aa);',
-                'color' => '#9d50bb'
+            '#ffafcc' => [
+                'properties' => '#ffafcc',
+                'color' => '#000000'
             ],
-            'ElectricViolet' => [
-                'properties' => 'background: linear-gradient(to right, #4776e6, #8e54e9);',
-                'color' => '#4776e6'
+            '#bde0fe' => [
+                'properties' => '#bde0fe',
+                'color' => '#000000'
             ],
-            'Skyline' => [
-                'properties' => 'background: linear-gradient(to right, #1488cc, #2b32b2);',
-                'color' => '#1488cc'
+            'White' => [
+                'properties' => '#ffffff',
+                'color' => '#ffffff'
             ],
-            'Lawrencium' => [
-                'properties' => 'background: linear-gradient(to right, #0f0c29, #302b63, #24243e);',
-                'color' => '#0f0c29'
-            ],
-            'SublimeVivid' => [
-                'properties' => 'background: linear-gradient(to right, #fc466b, #3f5efb);',
-                'color' => '#fc466b'
-            ],
-            'CanYouFeelTheLoveTonight' => [
-                'properties' => 'background: linear-gradient(to right, #4568dc, #b06ab3);',
-                'color' => '#4568dc'
-            ],
-            'Quepal' => [
-                'properties' => 'background: linear-gradient(to right, #11998e, #38ef7d);',
-                'color' => '#11998e'
-            ],
-            'Meridian' => [
-                'properties' => 'background: linear-gradient(to right, #283c86, #45a247);',
-                'color' => '#283c86'
-            ],
-            'Mojito' => [
-                'properties' => 'background: linear-gradient(to right, #1d976c, #93f9b9);',
-                'color' => '#1d976c'
+            'Black' => [
+                'properties' => '#000000',
+                'color' => '#000000'
             ]
         ];
 
         foreach ($theme as $key=>$value) {
-            // var_dump('create user based on role ' . $key . ' name - ' . $value);
+            var_dump('create user based on role ' . $key . ' name - ' . $value['properties']);
             Theme::create([
                 'name' => $key,
                 'color' => $value['color'],

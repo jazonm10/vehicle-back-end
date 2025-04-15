@@ -11,11 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('production_segment_processes', function (Blueprint $table) {
+        Schema::create('products', function (Blueprint $table) {
             $table->id();
-            $table->integer('production_segment_id');
-            $table->string('name')->nullable();
-            $table->longtext('descripion')->nullable();
+            $table->string('bom_item');
+            $table->string('description')->nullable();
+            $table->string('bom_revision_number')->nullable();
             $table->timestamps();
         });
     }
@@ -25,6 +25,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('production_segment_processes');
+        Schema::dropIfExists('products');
     }
 };

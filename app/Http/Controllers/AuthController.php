@@ -83,7 +83,7 @@ class AuthController extends Controller
         ]);
 
         $user = User::where('email', $request->email)
-        ->with(['permissions', 'settings'])
+        ->with(['permissions', 'settings', 'profile'])
         ->first();
 
         if (!$user || !Hash::check($request->password, $user->password)) {
@@ -93,6 +93,8 @@ class AuthController extends Controller
         }
 
         $token = $user->createToken($user->name);
+        $token->accessToken->expires_at = now()->addDays(7);
+        $token->accessToken->save();
 
         return [
             'user' => $user,

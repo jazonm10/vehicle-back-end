@@ -5,7 +5,7 @@ namespace Database\Seeders;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
-class ProductionSegmentProcessItemSeeder extends Seeder
+class ProductSegmentSeeder extends Seeder
 {
     /**
      * Run the database seeds.

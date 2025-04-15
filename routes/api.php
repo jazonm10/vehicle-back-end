@@ -15,7 +15,7 @@ use App\Http\Controllers\KitListController;
 use App\Http\Controllers\KitListItemController;
 use App\Http\Controllers\KitItemSerialNumberController;
 
-use App\Http\Controllers\ProductionSegmentController;
+use App\Http\Controllers\ProductController;
 
 // Route::get('/user', function (Request $request) {
 //     return $request->user();
@@ -73,4 +73,4 @@ Route::prefix('serial')->group(function () {
     Route::post('/scan-serial', [KitItemSerialNumberController::class, 'scan_serial']);
 });
 
-Route::apiResource('production-segment', ProductionSegmentController::class);
+Route::apiResource('product', ProductController::class);

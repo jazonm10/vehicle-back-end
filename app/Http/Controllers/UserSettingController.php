@@ -4,8 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Models\UserSetting;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\StoreUserSettingRequest;
-use App\Http\Requests\UpdateUserSettingRequest;
+use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
+
+use Illuminate\Http\Request;
 
 class UserSettingController extends Controller
 {
@@ -52,9 +54,15 @@ class UserSettingController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateUserSettingRequest $request, UserSetting $userSetting)
+    public function update(Request $request, UserSetting $userSetting)
     {
-        //
+        $result = UserSetting::find($userSetting->id);
+        $result->update($request->all());
+        if ($result) {
+            return response($result, 201);
+        } else {
+            return response('Their seems to be a problem, with the request.', 500);
+        }
     }
 
     /**

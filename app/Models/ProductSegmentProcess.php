@@ -5,14 +5,15 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class ProductionSegmentProcess extends Model
+class ProductSegmentProcess extends Model
 {
-    /** @use HasFactory<\Database\Factories\ProductionSegmentProcessFactory> */
+    /** @use HasFactory<\Database\Factories\ProductSegmentProcessFactory> */
     use HasFactory;
 
     protected $fillable = [
-        'production_segment_id',
+        'product_segment_id',
         'name',
-        'descripion'
+        'descripion',
+        'is_active'
     ];
 }

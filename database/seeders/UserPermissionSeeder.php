@@ -26,11 +26,34 @@ class UserPermissionSeeder extends Seeder
         $user = ['menu user', 'create user', 'edit user', 'view user', 'manage user password', 'manage user permission'];
 
         $kit = ['menu kit', 'create kit', 'edit kit', 'view kit'];
+        $kit_item = ['menu kit item', 'create kit item', 'edit kit item', 'view kit item'];
+        $kit_item_serial = ['menu kit item serial', 'create kit item serial', 'edit kit item serial', 'view kit item serial'];
+
+        $product = ['menu product', 'create product', 'edit product', 'view product'];
+        $product_segment = ['menu product segment', 'create product segment', 'edit product segment', 'view product segment'];
+        $product_segment_process = ['menu product segment process', 'create product segment process', 'edit product segment process', 'view product segment process'];
+
+        $manufacture_order = ['menu manufacture order', 'create manufacture order', 'edit manufacture order', 'view manufacture order'];
+        $manufacture_order_segment = ['menu manufacture order segment', 'create manufacture order segment', 'edit manufacture order segment', 'view manufacture order segment'];
+
 
         $setting = ['menu setting', 'create setting', 'edit setting', 'view setting'];
 
         $permissions = array_merge(
-            $user, $kit, $setting
+            $user,
+
+            $kit,
+            $kit_item,
+            $kit_item_serial,
+
+            $product,
+            $product_segment,
+            $product_segment_process,
+
+            $manufacture_order,
+            $manufacture_order_segment,
+
+            $setting
         );
 
         foreach ($permissions as $key=>$value) {
@@ -77,15 +100,21 @@ class UserPermissionSeeder extends Seeder
                 'present_address' => ''
             ]);
 
-            
             $user_setting = UserSetting::create([
                 'user_id' => $user->id,
                 'is_dark' => 0,
-                'theme_header' => 'background: #002855',
-                'theme_background' => 'background: #ffffff',
-                'theme_button' => 'background: #002855',
-                'theme_menu' => 'background: linear-gradient(172deg, rgba(0,40,85,1) 56%, rgba(98,187,70,1) 100%);',
-                'theme_input' => '#002855'
+                'theme_header' => '#ffffff',
+                'theme_header_text' => '#002855',
+                'theme_background' => '#ffffff',
+                'theme_button' => '#002855',
+                'theme_button_text' => '#ffffff',
+                'theme_menu' => '#002855',
+                'theme_menu_text' => '#ffffff',
+                'theme_input' => '#002855',
+                'theme_color' => '#ffffff',
+                'theme_background_color' => '#002855',
+                'theme_component_header' => '#002855',
+                'theme_component_header_text' => '#ffffff'
             ]);
 
         }
