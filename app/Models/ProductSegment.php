@@ -15,7 +15,8 @@ class ProductSegment extends Model
         'name',
         'descripion',
         'is_serial',
-        'is_active'
+        'is_active',
+        'format'
     ];
 
     public function process()

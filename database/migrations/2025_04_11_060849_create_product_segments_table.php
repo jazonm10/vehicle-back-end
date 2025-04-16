@@ -18,6 +18,7 @@ return new class extends Migration
             $table->longtext('descripion')->nullable();
             $table->boolean('is_serial')->default(true);
             $table->boolean('is_active')->default(true);
+            $table->string('format')->nullable();
             $table->timestamps();
         });
     }

@@ -1,0 +1,368 @@
+[
+    {
+        "description": "500A Dispenser Sub-Assemblies Description",
+        "segment": [
+            {
+                "name": "Sub-Assembly",
+                "process": [
+                    "LCD Display Sub-Assembly",
+                    "Display Fan Sub-Assembly",
+                    "Payment System Sub-Assembly",
+                    "Board Panel Sub-Assembly",
+                    "Left Panel Sub-Assembly",
+                    "Right Panel Sub-Assembly",
+                    "Door Panel Sub-Assembly",
+                    "Busbar Bracket Sub-Assembly",
+                    "Stifener Bracket Sub-Assembly",
+                    "Holster Sub-Assembly",
+                    "Cooling Unit and Motor Pump Sub-Assembly"
+                ]
+            },
+            {
+                "name": "Pre-Assembly",
+                "process": []
+            },
+            {
+                "name": "Rain Test",
+                "process": []
+            },
+            {
+                "name": "Main Assembly",
+                "process": []
+            },
+            {
+                "name": "In-Process QC",
+                "process": []
+            },
+            {
+                "name": "EOL Test",
+                "process": []
+            },
+            {
+                "name": "Final Assembly",
+                "process": []
+            },
+            {
+                "name": "Final QC",
+                "process": []
+            },
+            {
+                "name": "Packing",
+                "process": []
+            }
+        ]
+    },
+    {
+        "description": "Gen 4.1 Tower Sub-Assemblies Description",
+        "segment": [
+            {
+                "name": "Sub-Assembly",
+                "process": [
+                    "PSU Front Door",
+                    "DC 12 Fans",
+                    "DC 3 Fans",
+                    "Input Bustbar",
+                    "CB1 Tower",
+                    "Output Bustbar",
+                    "DC Output Lugs",
+                    "AC-DC Bracket",
+                    "PSU Cabinet",
+                    "Control Box",
+                    "EMI Filter"
+                ]
+            },
+            {
+                "name": "Pre-Assembly",
+                "process": []
+            },
+            {
+                "name": "Rain Test",
+                "process": []
+            },
+            {
+                "name": "Main Assembly",
+                "process": []
+            },
+            {
+                "name": "In-Process QC",
+                "process": []
+            },
+            {
+                "name": "EOL Test",
+                "process": []
+            },
+            {
+                "name": "Final Assembly",
+                "process": []
+            },
+            {
+                "name": "Final QC",
+                "process": []
+            },
+            {
+                "name": "Packing",
+                "process": []
+            }
+        ]
+    },
+    {
+        "description": "Gen 4.0 Tower Sub-Assemblies Description",
+        "segment": [
+            {
+                "name": "Sub-Assembly",
+                "process": [
+                    "PSU Front Door",
+                    "DC 12 Fans",
+                    "DC 3 Fans",
+                    "Input Bustbar",
+                    "CB1 Tower",
+                    "Output Bustbar",
+                    "DC Output Lugs",
+                    "AC-DC Bracket",
+                    "PSU Cabinet",
+                    "Control Box",
+                    "EMI Filter"
+                ]
+            },
+            {
+                "name": "Pre-Assembly",
+                "process": []
+            },
+            {
+                "name": "Rain Test",
+                "process": []
+            },
+            {
+                "name": "Main Assembly",
+                "process": []
+            },
+            {
+                "name": "In-Process QC",
+                "process": []
+            },
+            {
+                "name": "EOL Test",
+                "process": []
+            },
+            {
+                "name": "Final Assembly",
+                "process": []
+            },
+            {
+                "name": "Final QC",
+                "process": []
+            },
+            {
+                "name": "Packing",
+                "process": []
+            }
+        ]
+    },
+    {
+        "description": "Gen 4.1.4-Ch Tower Sub-Assemblies Description",
+        "segment": [
+            {
+                "name": "Sub-Assembly",
+                "process": [
+                    "PSU Front Door",
+                    "DC 12 Fans",
+                    "DC 3 Fans",
+                    "Input Bustbar",
+                    "CB1 Tower",
+                    "Output Bustbar",
+                    "DC Output Lugs",
+                    "AC-DC Bracket",
+                    "PSU Cabinet",
+                    "Control Box",
+                    "EMI Filter"
+                ]
+            },
+            {
+                "name": "Pre-Assembly",
+                "process": []
+            },
+            {
+                "name": "Rain Test",
+                "process": []
+            },
+            {
+                "name": "Main Assembly",
+                "process": []
+            },
+            {
+                "name": "In-Process QC",
+                "process": []
+            },
+            {
+                "name": "EOL Test",
+                "process": []
+            },
+            {
+                "name": "Final Assembly",
+                "process": []
+            },
+            {
+                "name": "Final QC",
+                "process": []
+            },
+            {
+                "name": "Packing",
+                "process": []
+            }
+        ]
+    },
+    {
+        "description": "L2 Charger",
+        "segment": [
+            {
+                "name": "Sub-Assembly",
+                "process": [
+                    "Left Bracket Sub-assembly",
+                    "Right Bracket Sub-assembly",
+                    "Display Sub-Assembly",
+                    "Payment Sub-Assembly",
+                    "Breaker Sub-Assembly",
+                    "PC Plate System (RFID)"
+                ]
+            },
+            {
+                "name": "Pre-Assembly",
+                "process": []
+            },
+            {
+                "name": "Rain Test",
+                "process": []
+            },
+            {
+                "name": "Main Assembly",
+                "process": []
+            },
+            {
+                "name": "In-Process QC",
+                "process": []
+            },
+            {
+                "name": "EOL Test",
+                "process": []
+            },
+            {
+                "name": "Final Assembly",
+                "process": []
+            },
+            {
+                "name": "Final QC",
+                "process": []
+            },
+            {
+                "name": "Packing",
+                "process": []
+            }
+        ]
+    },
+    {
+        "description": "Gen 4 AIO",
+        "segment": [
+            {
+                "name": "Sub-Assembly",
+                "process": [
+                    "Power Module Fan Sub-Assembly",
+                    "Contractor Matrix Sub-Assembly",
+                    "Power Module Shelf Sub-Assembly",
+                    "Meter Sub-Assembly",
+                    "Door Bottom Bracket Sub-Assembly",
+                    "HVG Power Supply Sub-Assembly",
+                    "Middle Hinge Bracket Sub-Assembly",
+                    "Upper Hinge Bracket Sub-Assembly",
+                    "AC Input Devices Sub-Assembly",
+                    "15\" Display Sub-Assembly"
+                ]
+            },
+            {
+                "name": "Pre-Assembly",
+                "process": []
+            },
+            {
+                "name": "Rain Test",
+                "process": []
+            },
+            {
+                "name": "Main Assembly",
+                "process": []
+            },
+            {
+                "name": "In-Process QC",
+                "process": []
+            },
+            {
+                "name": "EOL Test",
+                "process": []
+            },
+            {
+                "name": "Final Assembly",
+                "process": []
+            },
+            {
+                "name": "Final QC",
+                "process": []
+            },
+            {
+                "name": "Packing",
+                "process": []
+            }
+        ]
+    },
+    {
+        "description": "Gen 4 Public Dispenser",
+        "segment": [
+            {
+                "name": "Sub-Assembly",
+                "process": [
+                    "Display Sub-Assembly",
+                    "RFID Sub-Assembly",
+                    "Exhaust Fan Sub-Assembly",
+                    "Busbar Matrix Sub-Assembly",
+                    "Step Down Sub-Assembly",
+                    "MCU Panel Mount Sub-Assembly",
+                    "Left Side Panel Sub-Assembly",
+                    "Right Side Panel Sub-Assembly",
+                    "MID Shift Sub-Assembly",
+                    "Swing Door Sub-Assembly",
+                    "DC Meter Sub-Assembly"
+                ]
+            },
+            {
+                "name": "Pre-Assembly",
+                "process": []
+            },
+            {
+                "name": "Rain Test",
+                "process": []
+            },
+            {
+                "name": "Main Assembly",
+                "process": []
+            },
+            {
+                "name": "In-Process QC",
+                "process": []
+            },
+            {
+                "name": "EOL Test",
+                "process": []
+            },
+            {
+                "name": "Final Assembly",
+                "process": []
+            },
+            {
+                "name": "Final QC",
+                "process": []
+            },
+            {
+                "name": "Packing",
+                "process": []
+            }
+        ]
+    }
+]
+    

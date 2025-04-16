@@ -89,7 +89,19 @@ class ProductController extends Controller implements HasMiddleware
      */
     public function store(Request $request)
     {
-        //
+        $fields = $request->validate([
+            'description' => 'required',
+            'bom_item' => 'required',
+            'bom_revision_number' => 'required'
+        ]);
+
+        $result = Product::create($fields);
+
+        if ($result) {
+            return response($result, 201);
+        } else {
+            return response('Their seems to be a problem, with the request.', 500);
+        }
     }
 
     /**

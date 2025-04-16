@@ -12,7 +12,7 @@ class Product extends Model
 
     protected $fillable = [
         'bom_item',
-        'descripion',
+        'description',
         'bom_revision_number'
     ];
 
