@@ -105,29 +105,12 @@ class KitListItemController extends Controller implements HasMiddleware
      */
     public function show($id, Request $request)
     {
-
-        $serial = $request->input('serial');
-        $status = $request->input('status');
-        $history = $request->input('history');
-
         $result = KitListItem::find($id);
         if (!$result) {
             return response()->json(['message' => 'Data not found'], 404);
         }
 
-        $with = [];
-
-        if ($serial) {
-            $with[] = 'serial';
-        }
-        if ($status) {
-            $with[] = 'status';
-        }
-        if ($history) {
-            $with[] = 'history';
-        }
-
-        $result->with($with);
+        $result = $result->with(['serial', 'status', 'history'])->get();
 
         return response()->json($result, 200);
     }

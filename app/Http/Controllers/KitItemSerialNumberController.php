@@ -130,30 +130,14 @@ class KitItemSerialNumberController extends Controller
      *     @OA\Response(response=200, description="Kit List Item Serial Found"),
      * )
      */
-    public function show($id, Request $request)
+    public function show($idt)
     {
-        $item = $request->input('item');
-        $status = $request->input('status');
-        $history = $request->input('history');
-
         $result = KitItemSerialNumber::find($id);
         if (!$result) {
             return response()->json(['message' => 'Data not found'], 404);
         }
 
-        $with = [];
-
-        if ($item) {
-            $with[] = 'kit_list_item';
-        }
-        if ($status) {
-            $with[] = 'status';
-        }
-        if ($history) {
-            $with[] = 'history';
-        }
-
-        $result = $result->with($with)->get();
+        $result = $result->with(['kit_list_item', 'status', 'history'])->get();
 
         return response()->json($result, 200);
     }
