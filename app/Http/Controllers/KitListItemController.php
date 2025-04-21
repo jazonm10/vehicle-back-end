@@ -127,7 +127,7 @@ class KitListItemController extends Controller implements HasMiddleware
             $with[] = 'history';
         }
 
-        $respond->with($with);
+        $result->with($with);
 
         return response()->json($result, 200);
     }
