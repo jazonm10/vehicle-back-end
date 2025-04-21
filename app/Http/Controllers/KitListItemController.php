@@ -103,7 +103,7 @@ class KitListItemController extends Controller implements HasMiddleware
      *     @OA\Response(response=200, description="Kit List Item Found"),
      * )
      */
-    public function show($id, Request $request)
+    public function show($id)
     {
         $result = KitListItem::find($id);
         if (!$result) {

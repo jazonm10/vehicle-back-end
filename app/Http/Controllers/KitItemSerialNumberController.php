@@ -130,7 +130,7 @@ class KitItemSerialNumberController extends Controller
      *     @OA\Response(response=200, description="Kit List Item Serial Found"),
      * )
      */
-    public function show($idt)
+    public function show($id)
     {
         $result = KitItemSerialNumber::find($id);
         if (!$result) {
