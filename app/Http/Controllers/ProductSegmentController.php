@@ -70,7 +70,13 @@ class ProductSegmentController extends Controller
      */
     public function update(Request $request, ProductSegment $productSegment)
     {
-        //
+        $result = ProductSegment::find($productSegment->id);
+        $result->update($request->all());
+        if ($result) {
+            return response($result, 201);
+        } else {
+            return response('Their seems to be a problem, with the request.', 500);
+        }
     }
 
     /**
