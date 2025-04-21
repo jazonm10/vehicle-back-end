@@ -103,7 +103,7 @@ class KitListItemController extends Controller implements HasMiddleware
      *     @OA\Response(response=200, description="Kit List Item Found"),
      * )
      */
-    public function show($id)
+    public function show($id, Request $request)
     {
 
         $serial = $request->input('serial');
