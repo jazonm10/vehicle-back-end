@@ -132,7 +132,7 @@ class KitItemSerialNumberController extends Controller
      */
     public function show($id, Request $request)
     {
-        $item = $request->input('item');
+        return $item = $request->input('item');
         $status = $request->input('status');
         $history = $request->input('history');
 
@@ -153,8 +153,8 @@ class KitItemSerialNumberController extends Controller
             $with[] = 'history';
         }
 
-        $respond->with($with);
-        
+        $result->with($with);
+
         return response()->json($result, 200);
     }
 

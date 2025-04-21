@@ -106,7 +106,7 @@ class KitListItemController extends Controller implements HasMiddleware
     public function show($id, Request $request)
     {
 
-        $serial = $request->input('serial');
+        return $serial = $request->input('serial');
         $status = $request->input('status');
         $history = $request->input('history');
 
