@@ -3,17 +3,34 @@
 namespace App\Http\Controllers;
 
 use App\Models\ProductSegment;
-use App\Http\Requests\StoreProductSegmentRequest;
-use App\Http\Requests\UpdateProductSegmentRequest;
+
+use Illuminate\Http\Request;
 
 class ProductSegmentController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        //
+        $filter = $request->input('filter');
+        $id = $request->input('id');
+        $product_id = $request->input('product_id');
+
+        $respond = ProductSegment::where(function ($query) use ($filter) {
+            $query->where('name', 'like', '%'.$filter.'%');
+        });
+
+        if ($id) {
+            $respond->where('id', $id);
+        }
+
+        if ($product_id) {
+            $respond->where('product_id', $product_id);
+        }
+
+        return $respond->with(['process'])
+        ->get();
     }
 
     /**
@@ -27,7 +44,7 @@ class ProductSegmentController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StoreProductSegmentRequest $request)
+    public function store(Request $request)
     {
         //
     }
@@ -51,7 +68,7 @@ class ProductSegmentController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateProductSegmentRequest $request, ProductSegment $productSegment)
+    public function update(Request $request, ProductSegment $productSegment)
     {
         //
     }

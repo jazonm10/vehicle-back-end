@@ -46,6 +46,7 @@ class ProductionSegmentController extends Controller implements HasMiddleware
     {
         $filter = $request->input('filter');
         $id = $request->input('id');
+        $product_id = $request->input('product_id');
 
         $respond = ProductionSegment::where(function ($query) use ($filter) {
             $query->where('name', 'like', '%'.$filter.'%');
@@ -53,6 +54,10 @@ class ProductionSegmentController extends Controller implements HasMiddleware
 
         if ($id) {
             $respond->where('id', $id);
+        }
+
+        if ($product_id) {
+            $respond->where('product_id', $product_id);
         }
 
         return $respond->with(['process'])
