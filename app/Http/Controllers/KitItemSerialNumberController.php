@@ -153,9 +153,7 @@ class KitItemSerialNumberController extends Controller
             $with[] = 'history';
         }
 
-        return $with;
-
-        $result->with($with);
+        $result->with($with)->get();
 
         return response()->json($result, 200);
     }
