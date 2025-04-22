@@ -42,7 +42,7 @@ class ProductSeeder extends Seeder
                     $product = ProductSegmentProcess::create([
                         'product_segment_id' => $product_segment->id,
                         'name' => $v,
-                        'descripion' => '',
+                        'description' => '',
                         'is_active' => 0
                     ]);
                 }

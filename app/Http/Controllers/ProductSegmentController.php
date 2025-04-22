@@ -30,6 +30,7 @@ class ProductSegmentController extends Controller
         }
 
         return $respond->with(['process'])
+        ->orderBy('id', 'desc')
         ->get();
     }
 
@@ -46,7 +47,18 @@ class ProductSegmentController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $fields = $request->validate([
+            'product_id' => 'required',
+            'name' => 'required'
+        ]);
+
+        $result = ProductSegment::create($fields);
+
+        if ($result) {
+            return response($result, 201);
+        } else {
+            return response('Their seems to be a problem, with the request.', 500);
+        }
     }
 
     /**

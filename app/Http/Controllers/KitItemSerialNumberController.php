@@ -138,12 +138,10 @@ class KitItemSerialNumberController extends Controller
      */
     public function show($id)
     {
-        $result = KitItemSerialNumber::find($id);
+        $result = KitItemSerialNumber::with(['kit_list_item', 'status', 'history'])->find($id);
         if (!$result) {
             return response()->json(['message' => 'Data not found'], 404);
         }
-
-        $result = $result->with(['kit_list_item', 'status', 'history'])->first();
 
         return response()->json($result, 200);
     }

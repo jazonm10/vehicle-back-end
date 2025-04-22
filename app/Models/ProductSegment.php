@@ -13,7 +13,7 @@ class ProductSegment extends Model
     protected $fillable = [
         'product_id',
         'name',
-        'descripion',
+        'description',
         'is_serial',
         'is_active',
         'format'

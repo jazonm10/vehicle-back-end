@@ -15,9 +15,10 @@ return new class extends Migration
             $table->id();
             $table->integer('product_segment_id');
             $table->string('name')->nullable();
-            $table->longtext('descripion')->nullable();
+            $table->longtext('description')->nullable();
             $table->boolean('is_serial')->default(false);
             $table->boolean('is_active')->default(true);
+            $table->string('format')->nullable();
             $table->timestamps();
         });
     }
