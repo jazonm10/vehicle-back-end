@@ -26,7 +26,7 @@ class ProductSeeder extends Seeder
         foreach ($product as $key=>$value) {
             $product_template = Product::create([
                 'description' => $value['description'],
-                'bom_item' => '',
+                'bom_item' => ' 201-0246-01 ',
                 'bom_revision_number' => ''
             ]);
 
@@ -41,7 +41,9 @@ class ProductSeeder extends Seeder
                 foreach ($process as $key=>$v) {
                     $product = ProductSegmentProcess::create([
                         'product_segment_id' => $product_segment->id,
-                        'name' => $v
+                        'name' => $v,
+                        'descripion' => '',
+                        'is_active' => 0
                     ]);
                 }
             }

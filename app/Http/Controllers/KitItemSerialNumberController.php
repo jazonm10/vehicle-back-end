@@ -143,7 +143,7 @@ class KitItemSerialNumberController extends Controller
             return response()->json(['message' => 'Data not found'], 404);
         }
 
-        $result = $result->with(['kit_list_item', 'status', 'history'])->get();
+        $result = $result->with(['kit_list_item', 'status', 'history'])->first();
 
         return response()->json($result, 200);
     }

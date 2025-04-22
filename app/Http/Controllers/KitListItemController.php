@@ -116,7 +116,7 @@ class KitListItemController extends Controller implements HasMiddleware
             return response()->json(['message' => 'Data not found'], 404);
         }
 
-        $result = $result->with(['serial', 'status', 'history'])->get();
+        $result = $result->with(['serial', 'status', 'history'])->first();
 
         return response()->json($result, 200);
     }
