@@ -32,7 +32,7 @@ return new class extends Migration
             $table->integer('pick_quantity')->nullable();
             $table->integer('short_quantity')->nullable();
             
-            $table->integer('kit_quatity')->nullable();
+            $table->integer('kit_quantity')->nullable();
             $table->integer('received_quantity')->nullable();
             $table->integer('used_quantity')->nullable();
             $table->integer('reject_quantity')->nullable();

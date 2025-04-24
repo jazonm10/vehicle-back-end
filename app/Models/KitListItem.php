@@ -30,7 +30,7 @@ class KitListItem extends Model
         'short_quantity',
         'pick_quantity',
         
-        'kit_quatity',
+        'kit_quantity',
         'received_quantity',
         'used_quantity',
         'reject_quantity',
