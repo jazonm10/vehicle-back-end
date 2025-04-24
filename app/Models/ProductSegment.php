@@ -19,8 +19,8 @@ class ProductSegment extends Model
         'format'
     ];
 
-    public function process()
+    public function station()
     {
-        return $this->hasMany('App\Models\ProductSegmentProcess', 'product_segment_id', 'id');
+        return $this->hasMany('App\Models\ProductSegmentStation', 'product_segment_id', 'id');
     }
 }

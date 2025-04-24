@@ -4,51 +4,114 @@
         "segment": [
             {
                 "name": "Sub-Assembly",
-                "process": [
-                    "LCD Display Sub-Assembly",
-                    "Display Fan Sub-Assembly",
-                    "Payment System Sub-Assembly",
-                    "Board Panel Sub-Assembly",
-                    "Left Panel Sub-Assembly",
-                    "Right Panel Sub-Assembly",
-                    "Door Panel Sub-Assembly",
-                    "Busbar Bracket Sub-Assembly",
-                    "Stifener Bracket Sub-Assembly",
-                    "Holster Sub-Assembly",
-                    "Cooling Unit and Motor Pump Sub-Assembly"
+                "station": [
+                    {
+                        "name": "LCD Display",
+                        "process": [
+                            "Display Holder Attachment & fixing of touch panel cable"
+                        ]
+                    },
+                    {
+                        "name": "Holster",
+                        "process": []
+                    },
+                    {
+                        "name": "Cooling Unit and Motor Pump",
+                        "process": [
+                            "Cooling Unit Assembly"
+                        ]
+                    },
+                    {
+                        "name": "Stiffener Bracket",
+                        "process": [
+                            "Sensor Board Assembly with cover Attachment"
+                        ]
+                    },
+                    {
+                        "name": "Right Panel",
+                        "process": [
+                            "PS3 & PS4 Attachment",
+                            "PS3 & PS4 Attachment",
+                            "SECC Board Attachment"
+                        ]
+                    },
+                    {
+                        "name": "Left Panel",
+                        "process": [
+                            "PS1 & PS2 Attachment",
+                            "PS1 & PS2 Attachment",
+                            "Fiber Optic Attachment"
+                        ]
+                    },
+                    {
+                        "name": "Payment System Sub-Assy",
+                        "process": [
+                            "RFID Plate Attachment",
+                            "Speaker Attachment",
+                            "Nayax Attachment",
+                            "Button Attachment"
+                        ]
+                    },
+                    {
+                        "name": "Door Panel Sub-Assembly",
+                        "process": [
+                            "PC Board Attachment",
+                            "MODEM Attachment",
+                            "SSD Attachment"
+                        ]
+                    },
+                    {
+                        "name": "Display Fan",
+                        "process": [
+                            "Fan Attachment"
+                        ]
+                    },
+                    {
+                        "name": "Busbar Bracket",
+                        "process": [
+                            "DC High Voltage Relay Attachment"
+                        ]
+                    },
+                    {
+                        "name": "Board Panel",
+                        "process": [
+                            "Reset Board Attachment",
+                            "MCU Board Attachment"
+                        ]
+                    }
                 ]
             },
             {
                 "name": "Pre-Assembly",
-                "process": []
+                "station": []
             },
             {
                 "name": "Rain Test",
-                "process": []
+                "station": []
             },
             {
                 "name": "Main Assembly",
-                "process": []
+                "station": []
             },
             {
-                "name": "In-Process QC",
-                "process": []
+                "name": "In-station QC",
+                "station": []
             },
             {
                 "name": "EOL Test",
-                "process": []
+                "station": []
             },
             {
                 "name": "Final Assembly",
-                "process": []
+                "station": []
             },
             {
                 "name": "Final QC",
-                "process": []
+                "station": []
             },
             {
                 "name": "Packing",
-                "process": []
+                "station": []
             }
         ]
     },
@@ -57,51 +120,114 @@
         "segment": [
             {
                 "name": "Sub-Assembly",
-                "process": [
-                    "PSU Front Door",
-                    "DC 12 Fans",
-                    "DC 3 Fans",
-                    "Input Bustbar",
-                    "CB1 Tower",
-                    "Output Bustbar",
-                    "DC Output Lugs",
-                    "AC-DC Bracket",
-                    "PSU Cabinet",
-                    "Control Box",
-                    "EMI Filter"
+                "station": [
+                    {
+                        "name": "LCD Display",
+                        "process": [
+                            "Display Holder Attachment & fixing of touch panel cable"
+                        ]
+                    },
+                    {
+                        "name": "Holster",
+                        "process": []
+                    },
+                    {
+                        "name": "Cooling Unit and Motor Pump",
+                        "process": [
+                            "Cooling Unit Assembly"
+                        ]
+                    },
+                    {
+                        "name": "Stiffener Bracket",
+                        "process": [
+                            "Sensor Board Assembly with cover Attachment"
+                        ]
+                    },
+                    {
+                        "name": "Right Panel",
+                        "process": [
+                            "PS3 & PS4 Attachment",
+                            "PS3 & PS4 Attachment",
+                            "SECC Board Attachment"
+                        ]
+                    },
+                    {
+                        "name": "Left Panel",
+                        "process": [
+                            "PS1 & PS2 Attachment",
+                            "PS1 & PS2 Attachment",
+                            "Fiber Optic Attachment"
+                        ]
+                    },
+                    {
+                        "name": "Payment System Sub-Assy",
+                        "process": [
+                            "RFID Plate Attachment",
+                            "Speaker Attachment",
+                            "Nayax Attachment",
+                            "Button Attachment"
+                        ]
+                    },
+                    {
+                        "name": "Door Panel Sub-Assembly",
+                        "process": [
+                            "PC Board Attachment",
+                            "MODEM Attachment",
+                            "SSD Attachment"
+                        ]
+                    },
+                    {
+                        "name": "Display Fan",
+                        "process": [
+                            "Fan Attachment"
+                        ]
+                    },
+                    {
+                        "name": "Busbar Bracket",
+                        "process": [
+                            "DC High Voltage Relay Attachment"
+                        ]
+                    },
+                    {
+                        "name": "Board Panel",
+                        "process": [
+                            "Reset Board Attachment",
+                            "MCU Board Attachment"
+                        ]
+                    }
                 ]
             },
             {
                 "name": "Pre-Assembly",
-                "process": []
+                "station": []
             },
             {
                 "name": "Rain Test",
-                "process": []
+                "station": []
             },
             {
                 "name": "Main Assembly",
-                "process": []
+                "station": []
             },
             {
-                "name": "In-Process QC",
-                "process": []
+                "name": "In-station QC",
+                "station": []
             },
             {
                 "name": "EOL Test",
-                "process": []
+                "station": []
             },
             {
                 "name": "Final Assembly",
-                "process": []
+                "station": []
             },
             {
                 "name": "Final QC",
-                "process": []
+                "station": []
             },
             {
                 "name": "Packing",
-                "process": []
+                "station": []
             }
         ]
     },
@@ -110,51 +236,114 @@
         "segment": [
             {
                 "name": "Sub-Assembly",
-                "process": [
-                    "PSU Front Door",
-                    "DC 12 Fans",
-                    "DC 3 Fans",
-                    "Input Bustbar",
-                    "CB1 Tower",
-                    "Output Bustbar",
-                    "DC Output Lugs",
-                    "AC-DC Bracket",
-                    "PSU Cabinet",
-                    "Control Box",
-                    "EMI Filter"
+                "station": [
+                    {
+                        "name": "LCD Display",
+                        "process": [
+                            "Display Holder Attachment & fixing of touch panel cable"
+                        ]
+                    },
+                    {
+                        "name": "Holster",
+                        "process": []
+                    },
+                    {
+                        "name": "Cooling Unit and Motor Pump",
+                        "process": [
+                            "Cooling Unit Assembly"
+                        ]
+                    },
+                    {
+                        "name": "Stiffener Bracket",
+                        "process": [
+                            "Sensor Board Assembly with cover Attachment"
+                        ]
+                    },
+                    {
+                        "name": "Right Panel",
+                        "process": [
+                            "PS3 & PS4 Attachment",
+                            "PS3 & PS4 Attachment",
+                            "SECC Board Attachment"
+                        ]
+                    },
+                    {
+                        "name": "Left Panel",
+                        "process": [
+                            "PS1 & PS2 Attachment",
+                            "PS1 & PS2 Attachment",
+                            "Fiber Optic Attachment"
+                        ]
+                    },
+                    {
+                        "name": "Payment System Sub-Assy",
+                        "process": [
+                            "RFID Plate Attachment",
+                            "Speaker Attachment",
+                            "Nayax Attachment",
+                            "Button Attachment"
+                        ]
+                    },
+                    {
+                        "name": "Door Panel Sub-Assembly",
+                        "process": [
+                            "PC Board Attachment",
+                            "MODEM Attachment",
+                            "SSD Attachment"
+                        ]
+                    },
+                    {
+                        "name": "Display Fan",
+                        "process": [
+                            "Fan Attachment"
+                        ]
+                    },
+                    {
+                        "name": "Busbar Bracket",
+                        "process": [
+                            "DC High Voltage Relay Attachment"
+                        ]
+                    },
+                    {
+                        "name": "Board Panel",
+                        "process": [
+                            "Reset Board Attachment",
+                            "MCU Board Attachment"
+                        ]
+                    }
                 ]
             },
             {
                 "name": "Pre-Assembly",
-                "process": []
+                "station": []
             },
             {
                 "name": "Rain Test",
-                "process": []
+                "station": []
             },
             {
                 "name": "Main Assembly",
-                "process": []
+                "station": []
             },
             {
-                "name": "In-Process QC",
-                "process": []
+                "name": "In-station QC",
+                "station": []
             },
             {
                 "name": "EOL Test",
-                "process": []
+                "station": []
             },
             {
                 "name": "Final Assembly",
-                "process": []
+                "station": []
             },
             {
                 "name": "Final QC",
-                "process": []
+                "station": []
             },
             {
                 "name": "Packing",
-                "process": []
+                "station": []
             }
         ]
     },
@@ -163,51 +352,114 @@
         "segment": [
             {
                 "name": "Sub-Assembly",
-                "process": [
-                    "PSU Front Door",
-                    "DC 12 Fans",
-                    "DC 3 Fans",
-                    "Input Bustbar",
-                    "CB1 Tower",
-                    "Output Bustbar",
-                    "DC Output Lugs",
-                    "AC-DC Bracket",
-                    "PSU Cabinet",
-                    "Control Box",
-                    "EMI Filter"
+                "station": [
+                    {
+                        "name": "LCD Display",
+                        "process": [
+                            "Display Holder Attachment & fixing of touch panel cable"
+                        ]
+                    },
+                    {
+                        "name": "Holster",
+                        "process": []
+                    },
+                    {
+                        "name": "Cooling Unit and Motor Pump",
+                        "process": [
+                            "Cooling Unit Assembly"
+                        ]
+                    },
+                    {
+                        "name": "Stiffener Bracket",
+                        "process": [
+                            "Sensor Board Assembly with cover Attachment"
+                        ]
+                    },
+                    {
+                        "name": "Right Panel",
+                        "process": [
+                            "PS3 & PS4 Attachment",
+                            "PS3 & PS4 Attachment",
+                            "SECC Board Attachment"
+                        ]
+                    },
+                    {
+                        "name": "Left Panel",
+                        "process": [
+                            "PS1 & PS2 Attachment",
+                            "PS1 & PS2 Attachment",
+                            "Fiber Optic Attachment"
+                        ]
+                    },
+                    {
+                        "name": "Payment System Sub-Assy",
+                        "process": [
+                            "RFID Plate Attachment",
+                            "Speaker Attachment",
+                            "Nayax Attachment",
+                            "Button Attachment"
+                        ]
+                    },
+                    {
+                        "name": "Door Panel Sub-Assembly",
+                        "process": [
+                            "PC Board Attachment",
+                            "MODEM Attachment",
+                            "SSD Attachment"
+                        ]
+                    },
+                    {
+                        "name": "Display Fan",
+                        "process": [
+                            "Fan Attachment"
+                        ]
+                    },
+                    {
+                        "name": "Busbar Bracket",
+                        "process": [
+                            "DC High Voltage Relay Attachment"
+                        ]
+                    },
+                    {
+                        "name": "Board Panel",
+                        "process": [
+                            "Reset Board Attachment",
+                            "MCU Board Attachment"
+                        ]
+                    }
                 ]
             },
             {
                 "name": "Pre-Assembly",
-                "process": []
+                "station": []
             },
             {
                 "name": "Rain Test",
-                "process": []
+                "station": []
             },
             {
                 "name": "Main Assembly",
-                "process": []
+                "station": []
             },
             {
-                "name": "In-Process QC",
-                "process": []
+                "name": "In-station QC",
+                "station": []
             },
             {
                 "name": "EOL Test",
-                "process": []
+                "station": []
             },
             {
                 "name": "Final Assembly",
-                "process": []
+                "station": []
             },
             {
                 "name": "Final QC",
-                "process": []
+                "station": []
             },
             {
                 "name": "Packing",
-                "process": []
+                "station": []
             }
         ]
     },
@@ -216,46 +468,114 @@
         "segment": [
             {
                 "name": "Sub-Assembly",
-                "process": [
-                    "Left Bracket Sub-assembly",
-                    "Right Bracket Sub-assembly",
-                    "Display Sub-Assembly",
-                    "Payment Sub-Assembly",
-                    "Breaker Sub-Assembly",
-                    "PC Plate System (RFID)"
+                "station": [
+                    {
+                        "name": "LCD Display",
+                        "process": [
+                            "Display Holder Attachment & fixing of touch panel cable"
+                        ]
+                    },
+                    {
+                        "name": "Holster",
+                        "process": []
+                    },
+                    {
+                        "name": "Cooling Unit and Motor Pump",
+                        "process": [
+                            "Cooling Unit Assembly"
+                        ]
+                    },
+                    {
+                        "name": "Stiffener Bracket",
+                        "process": [
+                            "Sensor Board Assembly with cover Attachment"
+                        ]
+                    },
+                    {
+                        "name": "Right Panel",
+                        "process": [
+                            "PS3 & PS4 Attachment",
+                            "PS3 & PS4 Attachment",
+                            "SECC Board Attachment"
+                        ]
+                    },
+                    {
+                        "name": "Left Panel",
+                        "process": [
+                            "PS1 & PS2 Attachment",
+                            "PS1 & PS2 Attachment",
+                            "Fiber Optic Attachment"
+                        ]
+                    },
+                    {
+                        "name": "Payment System Sub-Assy",
+                        "process": [
+                            "RFID Plate Attachment",
+                            "Speaker Attachment",
+                            "Nayax Attachment",
+                            "Button Attachment"
+                        ]
+                    },
+                    {
+                        "name": "Door Panel Sub-Assembly",
+                        "process": [
+                            "PC Board Attachment",
+                            "MODEM Attachment",
+                            "SSD Attachment"
+                        ]
+                    },
+                    {
+                        "name": "Display Fan",
+                        "process": [
+                            "Fan Attachment"
+                        ]
+                    },
+                    {
+                        "name": "Busbar Bracket",
+                        "process": [
+                            "DC High Voltage Relay Attachment"
+                        ]
+                    },
+                    {
+                        "name": "Board Panel",
+                        "process": [
+                            "Reset Board Attachment",
+                            "MCU Board Attachment"
+                        ]
+                    }
                 ]
             },
             {
                 "name": "Pre-Assembly",
-                "process": []
+                "station": []
             },
             {
                 "name": "Rain Test",
-                "process": []
+                "station": []
             },
             {
                 "name": "Main Assembly",
-                "process": []
+                "station": []
             },
             {
-                "name": "In-Process QC",
-                "process": []
+                "name": "In-station QC",
+                "station": []
             },
             {
                 "name": "EOL Test",
-                "process": []
+                "station": []
             },
             {
                 "name": "Final Assembly",
-                "process": []
+                "station": []
             },
             {
                 "name": "Final QC",
-                "process": []
+                "station": []
             },
             {
                 "name": "Packing",
-                "process": []
+                "station": []
             }
         ]
     },
@@ -264,50 +584,114 @@
         "segment": [
             {
                 "name": "Sub-Assembly",
-                "process": [
-                    "Power Module Fan Sub-Assembly",
-                    "Contractor Matrix Sub-Assembly",
-                    "Power Module Shelf Sub-Assembly",
-                    "Meter Sub-Assembly",
-                    "Door Bottom Bracket Sub-Assembly",
-                    "HVG Power Supply Sub-Assembly",
-                    "Middle Hinge Bracket Sub-Assembly",
-                    "Upper Hinge Bracket Sub-Assembly",
-                    "AC Input Devices Sub-Assembly",
-                    "15\" Display Sub-Assembly"
+                "station": [
+                    {
+                        "name": "LCD Display",
+                        "process": [
+                            "Display Holder Attachment & fixing of touch panel cable"
+                        ]
+                    },
+                    {
+                        "name": "Holster",
+                        "process": []
+                    },
+                    {
+                        "name": "Cooling Unit and Motor Pump",
+                        "process": [
+                            "Cooling Unit Assembly"
+                        ]
+                    },
+                    {
+                        "name": "Stiffener Bracket",
+                        "process": [
+                            "Sensor Board Assembly with cover Attachment"
+                        ]
+                    },
+                    {
+                        "name": "Right Panel",
+                        "process": [
+                            "PS3 & PS4 Attachment",
+                            "PS3 & PS4 Attachment",
+                            "SECC Board Attachment"
+                        ]
+                    },
+                    {
+                        "name": "Left Panel",
+                        "process": [
+                            "PS1 & PS2 Attachment",
+                            "PS1 & PS2 Attachment",
+                            "Fiber Optic Attachment"
+                        ]
+                    },
+                    {
+                        "name": "Payment System Sub-Assy",
+                        "process": [
+                            "RFID Plate Attachment",
+                            "Speaker Attachment",
+                            "Nayax Attachment",
+                            "Button Attachment"
+                        ]
+                    },
+                    {
+                        "name": "Door Panel Sub-Assembly",
+                        "process": [
+                            "PC Board Attachment",
+                            "MODEM Attachment",
+                            "SSD Attachment"
+                        ]
+                    },
+                    {
+                        "name": "Display Fan",
+                        "process": [
+                            "Fan Attachment"
+                        ]
+                    },
+                    {
+                        "name": "Busbar Bracket",
+                        "process": [
+                            "DC High Voltage Relay Attachment"
+                        ]
+                    },
+                    {
+                        "name": "Board Panel",
+                        "process": [
+                            "Reset Board Attachment",
+                            "MCU Board Attachment"
+                        ]
+                    }
                 ]
             },
             {
                 "name": "Pre-Assembly",
-                "process": []
+                "station": []
             },
             {
                 "name": "Rain Test",
-                "process": []
+                "station": []
             },
             {
                 "name": "Main Assembly",
-                "process": []
+                "station": []
             },
             {
-                "name": "In-Process QC",
-                "process": []
+                "name": "In-station QC",
+                "station": []
             },
             {
                 "name": "EOL Test",
-                "process": []
+                "station": []
             },
             {
                 "name": "Final Assembly",
-                "process": []
+                "station": []
             },
             {
                 "name": "Final QC",
-                "process": []
+                "station": []
             },
             {
                 "name": "Packing",
-                "process": []
+                "station": []
             }
         ]
     },
@@ -316,51 +700,114 @@
         "segment": [
             {
                 "name": "Sub-Assembly",
-                "process": [
-                    "Display Sub-Assembly",
-                    "RFID Sub-Assembly",
-                    "Exhaust Fan Sub-Assembly",
-                    "Busbar Matrix Sub-Assembly",
-                    "Step Down Sub-Assembly",
-                    "MCU Panel Mount Sub-Assembly",
-                    "Left Side Panel Sub-Assembly",
-                    "Right Side Panel Sub-Assembly",
-                    "MID Shift Sub-Assembly",
-                    "Swing Door Sub-Assembly",
-                    "DC Meter Sub-Assembly"
+                "station": [
+                    {
+                        "name": "LCD Display",
+                        "process": [
+                            "Display Holder Attachment & fixing of touch panel cable"
+                        ]
+                    },
+                    {
+                        "name": "Holster",
+                        "process": []
+                    },
+                    {
+                        "name": "Cooling Unit and Motor Pump",
+                        "process": [
+                            "Cooling Unit Assembly"
+                        ]
+                    },
+                    {
+                        "name": "Stiffener Bracket",
+                        "process": [
+                            "Sensor Board Assembly with cover Attachment"
+                        ]
+                    },
+                    {
+                        "name": "Right Panel",
+                        "process": [
+                            "PS3 & PS4 Attachment",
+                            "PS3 & PS4 Attachment",
+                            "SECC Board Attachment"
+                        ]
+                    },
+                    {
+                        "name": "Left Panel",
+                        "process": [
+                            "PS1 & PS2 Attachment",
+                            "PS1 & PS2 Attachment",
+                            "Fiber Optic Attachment"
+                        ]
+                    },
+                    {
+                        "name": "Payment System Sub-Assy",
+                        "process": [
+                            "RFID Plate Attachment",
+                            "Speaker Attachment",
+                            "Nayax Attachment",
+                            "Button Attachment"
+                        ]
+                    },
+                    {
+                        "name": "Door Panel Sub-Assembly",
+                        "process": [
+                            "PC Board Attachment",
+                            "MODEM Attachment",
+                            "SSD Attachment"
+                        ]
+                    },
+                    {
+                        "name": "Display Fan",
+                        "process": [
+                            "Fan Attachment"
+                        ]
+                    },
+                    {
+                        "name": "Busbar Bracket",
+                        "process": [
+                            "DC High Voltage Relay Attachment"
+                        ]
+                    },
+                    {
+                        "name": "Board Panel",
+                        "process": [
+                            "Reset Board Attachment",
+                            "MCU Board Attachment"
+                        ]
+                    }
                 ]
             },
             {
                 "name": "Pre-Assembly",
-                "process": []
+                "station": []
             },
             {
                 "name": "Rain Test",
-                "process": []
+                "station": []
             },
             {
                 "name": "Main Assembly",
-                "process": []
+                "station": []
             },
             {
-                "name": "In-Process QC",
-                "process": []
+                "name": "In-station QC",
+                "station": []
             },
             {
                 "name": "EOL Test",
-                "process": []
+                "station": []
             },
             {
                 "name": "Final Assembly",
-                "process": []
+                "station": []
             },
             {
                 "name": "Final QC",
-                "process": []
+                "station": []
             },
             {
                 "name": "Packing",
-                "process": []
+                "station": []
             }
         ]
     }

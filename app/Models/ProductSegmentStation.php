@@ -1,0 +1,23 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class ProductSegmentStation extends Model
+{
+    /** @use HasFactory<\Database\Factories\ProductSegmentStationFactory> */
+    use HasFactory;
+
+    protected $fillable = [
+        'product_segment_id',
+        'name',
+        'description'
+    ];
+
+    public function process()
+    {
+        return $this->hasMany('App\Models\ProductSegmentProcess', 'product_segment_station_id', 'id');
+    }
+}

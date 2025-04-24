@@ -11,7 +11,7 @@ class ProductSegmentProcess extends Model
     use HasFactory;
 
     protected $fillable = [
-        'product_segment_id',
+        'product_segment_station_id',
         'name',
         'description',
         'is_serial',

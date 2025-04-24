@@ -53,6 +53,7 @@ class ProductController extends Controller implements HasMiddleware
         $bom_item = $request->input('bom_item');
         
         $with_segment = $request->input('with_segment');
+        $with_station = $request->input('with_station');
         $with_process = $request->input('with_process');
 
         $respond = Product::where(function ($query) use ($filter) {
@@ -66,9 +67,13 @@ class ProductController extends Controller implements HasMiddleware
         }
 
         if ($with_segment) {
-            $respond->with(['segment' => function ($q) use ($with_process) {
-                if ($with_process) {
-                    $q->with(['process']);
+            $respond->with(['segment' => function ($station) use ($with_station, $with_process) {
+                if ($with_station) {
+                    $station->with(['station' => function ($process) use ($with_process) {
+                        if ($with_process) {
+                            $process->with(['process']);
+                        }
+                    }]);
                 }
             }]);
         }

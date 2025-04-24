@@ -6,6 +6,7 @@ use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use App\Models\Product;
 use App\Models\ProductSegment;
+use App\Models\ProductSegmentStation;
 use App\Models\ProductSegmentProcess;
 
 class ProductSeeder extends Seeder
@@ -37,15 +38,26 @@ class ProductSeeder extends Seeder
                     'product_id' => $product_template->id,
                     'name' => $val['name']
                 ]);
-                $process = $val['process'];
-                foreach ($process as $key=>$v) {
-                    $product = ProductSegmentProcess::create([
+
+                $station = $val['station'];
+                foreach ($station as $key=>$valStation) {
+                    $product_station = ProductSegmentStation::create([
                         'product_segment_id' => $product_segment->id,
-                        'name' => $v,
-                        'description' => '',
-                        'is_active' => 0
+                        'name' => $valStation['name'],
+                        'description' => ''
                     ]);
+                    $process = $valStation['process'];
+                    foreach ($process as $key=>$v) {
+                        $product_process = ProductSegmentProcess::create([
+                            'product_segment_station_id' => $product_station->id,
+                            'name' => $v,
+                            'description' => '',
+                            'is_active' => 0
+                        ]);
+                    }
                 }
+
+                
             }
         }
     }
