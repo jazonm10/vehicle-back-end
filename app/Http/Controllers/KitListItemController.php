@@ -161,7 +161,7 @@ class KitListItemController extends Controller implements HasMiddleware
      */
     public function update(Request $request, KitListItem $kitListItem)
     {
-        return $kitListItem;
+        // return $kitListItem;
         $result = KitListItem::find($kitListItem->id);
         $result->update($request->all());
         if ($result) {
