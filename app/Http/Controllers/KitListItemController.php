@@ -39,6 +39,13 @@ class KitListItemController extends Controller implements HasMiddleware
      *         description="The ipn of the kit item list",
      *         @OA\Schema(type="string")
      *     ),
+     *     @OA\Parameter(
+     *         name="kit-list-id",
+     *         in="query",
+     *         required=false,
+     *         description="The kit list id to get kit item list",
+     *         @OA\Schema(type="number")
+     *     ),
      *     @OA\Response(response=200, description="Successful operation"),
      * )
      */

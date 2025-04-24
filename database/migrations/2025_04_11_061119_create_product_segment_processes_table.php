@@ -18,7 +18,7 @@ return new class extends Migration
             $table->longtext('description')->nullable();
             $table->boolean('is_serial')->default(false);
             $table->boolean('is_active')->default(true);
-            $table->string('format')->nullable();
+            $table->string('product_code')->nullable();
             $table->timestamps();
         });
     }

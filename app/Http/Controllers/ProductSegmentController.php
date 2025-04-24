@@ -52,7 +52,13 @@ class ProductSegmentController extends Controller
             'name' => 'required'
         ]);
 
-        $result = ProductSegment::create($fields);
+        $result = ProductSegment::create([
+            'product_id' => $request->product_id,
+            'name' => $request->name,
+            'description' => $request->description,
+            'product_code' => $request->product_code,
+            'is_serial' => $request->is_serial
+        ]);
 
         if ($result) {
             return response($result, 201);

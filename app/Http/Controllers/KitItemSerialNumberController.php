@@ -24,6 +24,13 @@ class KitItemSerialNumberController extends Controller
      *     path="/api/kit-list-item-serial",
      *     summary="",
      *     tags={"Kit List Item Serial"},
+     *     @OA\Parameter(
+     *         name="kit-list-item-id",
+     *         in="query",
+     *         required=false,
+     *         description="The kit list item id to get kit item serial number list",
+     *         @OA\Schema(type="number")
+     *     ),
      *     @OA\Response(response=200, description="Successful operation"),
      * )
      */

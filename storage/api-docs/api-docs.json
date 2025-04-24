@@ -50,6 +50,17 @@
                 "summary": "",
                 "description": "Get all kit list item",
                 "operationId": "df4dca8b89105b5e2059747772d1e64c",
+                "parameters": [
+                    {
+                        "name": "kit-list-item-id",
+                        "in": "query",
+                        "description": "The kit list item id to get kit item serial number list",
+                        "required": false,
+                        "schema": {
+                            "type": "number"
+                        }
+                    }
+                ],
                 "responses": {
                     "200": {
                         "description": "Successful operation"
@@ -224,7 +235,7 @@
                         "description": "The mo_id of the kit list",
                         "required": false,
                         "schema": {
-                            "type": "integer"
+                            "type": "string"
                         }
                     },
                     {
@@ -295,6 +306,15 @@
                         "required": false,
                         "schema": {
                             "type": "string"
+                        }
+                    },
+                    {
+                        "name": "kit-list-id",
+                        "in": "query",
+                        "description": "The kit list id to get kit item list",
+                        "required": false,
+                        "schema": {
+                            "type": "number"
                         }
                     }
                 ],
@@ -380,14 +400,14 @@
                 }
             }
         },
-        "/api/production-segment": {
+        "/api/product": {
             "get": {
                 "tags": [
-                    "Production Segment"
+                    "Product Template"
                 ],
                 "summary": "",
-                "description": "Get all production segment with process",
-                "operationId": "f720050f51cd9f061fbb3871688775e8",
+                "description": "Get all product template",
+                "operationId": "5cc57bec35d0f2045983cc8dcd00eccd",
                 "parameters": [
                     {
                         "name": "filter",
@@ -399,10 +419,19 @@
                         }
                     },
                     {
-                        "name": "id",
+                        "name": "with_segment",
                         "in": "query",
-                        "description": "The id of the production segment",
+                        "description": "product with segment",
                         "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "with_process",
+                        "in": "query",
+                        "description": "product with process - prerequiste for with_segment",
+                        "required": true,
                         "schema": {
                             "type": "integer"
                         }
@@ -411,6 +440,160 @@
                 "responses": {
                     "200": {
                         "description": "Successful operation"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Product Template"
+                ],
+                "summary": "Create a product template",
+                "description": "Creates a user and returns the user data.",
+                "operationId": "storeUser",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "bom_item",
+                                    "description",
+                                    "bom_revision_number"
+                                ],
+                                "properties": {
+                                    "bom_item": {
+                                        "type": "string",
+                                        "example": "201-0246-01"
+                                    },
+                                    "description": {
+                                        "type": "string",
+                                        "example": "500A Dispenser Sub-Assemblies Description"
+                                    },
+                                    "bom_revision_number": {
+                                        "type": "string",
+                                        "example": "0000"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Product template successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "bom_item": {
+                                            "type": "string",
+                                            "example": "201-0246-01"
+                                        },
+                                        "description": {
+                                            "type": "string",
+                                            "example": "500A Dispenser Sub-Assemblies Description"
+                                        },
+                                        "bom_revision_number": {
+                                            "type": "string",
+                                            "example": "0000"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation error"
+                    }
+                }
+            }
+        },
+        "/api/product/{id}": {
+            "put": {
+                "tags": [
+                    "Product Template"
+                ],
+                "summary": "Update an existing product template",
+                "description": "Updates product template details by ID.",
+                "operationId": "updateProductTemplate",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Product Template ID",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "bom_item",
+                                    "description",
+                                    "bom_revision_number"
+                                ],
+                                "properties": {
+                                    "bom_item": {
+                                        "type": "string",
+                                        "example": "201-0246-01"
+                                    },
+                                    "description": {
+                                        "type": "string",
+                                        "example": "500A Dispenser Sub-Assemblies Description"
+                                    },
+                                    "bom_revision_number": {
+                                        "type": "string",
+                                        "example": "0000"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Product Template updated successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "required": [
+                                        "bom_item",
+                                        "description",
+                                        "bom_revision_number"
+                                    ],
+                                    "properties": {
+                                        "bom_item": {
+                                            "type": "string",
+                                            "example": "201-0246-01"
+                                        },
+                                        "description": {
+                                            "type": "string",
+                                            "example": "500A Dispenser Sub-Assemblies Description"
+                                        },
+                                        "bom_revision_number": {
+                                            "type": "string",
+                                            "example": "0000"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Product Template not found"
+                    },
+                    "422": {
+                        "description": "Validation error"
                     }
                 }
             }
@@ -552,8 +735,8 @@
             "description": "Kit List Item"
         },
         {
-            "name": "Production Segment",
-            "description": "Production Segment"
+            "name": "Product Template",
+            "description": "Product Template"
         },
         {
             "name": "Setting",

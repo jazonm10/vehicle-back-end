@@ -31,7 +31,7 @@ class KitListController extends Controller implements HasMiddleware
      *         in="query",
      *         required=false,
      *         description="The mo_id of the kit list",
-     *         @OA\Schema(type="integer")
+     *         @OA\Schema(type="string")
      *     ),
      *     @OA\Parameter(
      *         name="with_items",

@@ -17,12 +17,12 @@ class ProductController extends Controller implements HasMiddleware
         ];
     }
     /**
-     * Get all production segment with process
+     * Get all product template
      * 
      * @OA\Get(
-     *     path="/api/production-segment",
+     *     path="/api/product",
      *     summary="",
-     *     tags={"Production Segment"},
+     *     tags={"Product Template"},
      *     @OA\Parameter(
      *         name="filter",
      *         in="query",
@@ -85,7 +85,35 @@ class ProductController extends Controller implements HasMiddleware
     }
 
     /**
-     * Store a newly created resource in storage.
+     * @OA\Post(
+     *     path="/api/product",
+     *     summary="Create a product template",
+     *     description="Creates a user and returns the user data.",
+     *     operationId="storeUser",
+     *     tags={"Product Template"},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\JsonContent(
+     *             required={"bom_item", "description", "bom_revision_number"},
+     *             @OA\Property(property="bom_item", type="string", example="201-0246-01"),
+     *             @OA\Property(property="description", type="string", example="500A Dispenser Sub-Assemblies Description"),
+     *             @OA\Property(property="bom_revision_number", type="string", example="0000")
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=201,
+     *         description="Product template successfully",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="bom_item", type="string", example="201-0246-01"),
+     *             @OA\Property(property="description", type="string", example="500A Dispenser Sub-Assemblies Description"),
+     *             @OA\Property(property="bom_revision_number", type="string", example="0000")
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=422,
+     *         description="Validation error"
+     *     )
+     * )
      */
     public function store(Request $request)
     {
@@ -121,7 +149,47 @@ class ProductController extends Controller implements HasMiddleware
     }
 
     /**
-     * Update the specified resource in storage.
+     * @OA\Put(
+     *     path="/api/product/{id}",
+     *     summary="Update an existing product template",
+     *     description="Updates product template details by ID.",
+     *     operationId="updateProductTemplate",
+     *     tags={"Product Template"},
+     *     @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         required=true,
+     *         description="Product Template ID",
+     *         @OA\Schema(type="integer", example=1)
+     *     ),
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\JsonContent(
+     *             required={"bom_item", "description", "bom_revision_number"},
+     *             @OA\Property(property="bom_item", type="string", example="201-0246-01"),
+     *             @OA\Property(property="description", type="string", example="500A Dispenser Sub-Assemblies Description"),
+     *             @OA\Property(property="bom_revision_number", type="string", example="0000")
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="Product Template updated successfully",
+     *         @OA\JsonContent(
+     *             required={"bom_item", "description", "bom_revision_number"},
+     *             @OA\Property(property="bom_item", type="string", example="201-0246-01"),
+     *             @OA\Property(property="description", type="string", example="500A Dispenser Sub-Assemblies Description"),
+     *             @OA\Property(property="bom_revision_number", type="string", example="0000")
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=404,
+     *         description="Product Template not found"
+     *     ),
+     *     @OA\Response(
+     *         response=422,
+     *         description="Validation error"
+     *     )
+     * )
      */
     public function update(Request $request, Product $product)
     {
