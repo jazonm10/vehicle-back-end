@@ -17,6 +17,7 @@ use App\Http\Controllers\KitItemSerialNumberController;
 
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProductSegmentController;
+use App\Http\Controllers\ProductSegmentStationController;
 use App\Http\Controllers\ProductSegmentProcessController;
 
 // Route::get('/user', function (Request $request) {
@@ -77,4 +78,5 @@ Route::prefix('serial')->group(function () {
 
 Route::apiResource('product', ProductController::class);
 Route::apiResource('product-segment', ProductSegmentController::class);
+Route::apiResource('product-segment-station', ProductSegmentStationController::class);
 Route::apiResource('product-segment-process', ProductSegmentProcessController::class);

@@ -29,8 +29,8 @@ class ProductSegmentController extends Controller
             $respond->where('product_id', $product_id);
         }
 
-        return $respond->with(['process'])
-        ->orderBy('id', 'desc')
+        return $respond->with(['station'])
+        ->orderBy('id', 'asc')
         ->get();
     }
 

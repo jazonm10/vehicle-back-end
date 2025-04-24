@@ -16,6 +16,7 @@ class ProductSegmentProcess extends Model
         'description',
         'is_serial',
         'is_active',
-        'format'
+        'serial_quantity',
+        'product_code'
     ];
 }

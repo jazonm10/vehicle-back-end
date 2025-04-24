@@ -3,17 +3,33 @@
 namespace App\Http\Controllers;
 
 use App\Models\ProductSegmentStation;
-use App\Http\Requests\StoreProductSegmentStationRequest;
-use App\Http\Requests\UpdateProductSegmentStationRequest;
+
+use Illuminate\Http\Request;
 
 class ProductSegmentStationController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        //
+        $filter = $request->input('filter');
+        $id = $request->input('id');
+        $product_segment_id = $request->input('product_segment_id');
+
+        $respond = ProductSegmentStation::where(function ($query) use ($filter) {
+            $query->where('name', 'like', '%'.$filter.'%');
+        });
+
+        if ($id) {
+            $respond->where('id', $id);
+        }
+
+        if ($product_segment_id) {
+            $respond->where('product_segment_id', $product_segment_id);
+        }
+
+        return $respond->with(['process'])->orderBy('id', 'asc')->get();
     }
 
     /**
@@ -27,9 +43,26 @@ class ProductSegmentStationController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StoreProductSegmentStationRequest $request)
+    public function store(Request $request)
     {
-        //
+        $fields = $request->validate([
+            'product_segment_id' => 'required',
+            'name' => 'required'
+        ]);
+
+        $result = ProductSegmentStation::create([
+            'product_segment_id' => $request->product_segment_id,
+            'name' => $request->name,
+            'description' => $request->description,
+            'product_code' => $request->product_code,
+            'is_serial' => $request->is_serial
+        ]);
+
+        if ($result) {
+            return response($result, 201);
+        } else {
+            return response('Their seems to be a problem, with the request.', 500);
+        }
     }
 
     /**
@@ -51,9 +84,15 @@ class ProductSegmentStationController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateProductSegmentStationRequest $request, ProductSegmentStation $productSegmentStation)
+    public function update(Request $request, ProductSegmentStation $productSegmentStation)
     {
-        //
+        $result = ProductSegmentStation::find($productSegmentStation->id);
+        $result->update($request->all());
+        if ($result) {
+            return response($result, 201);
+        } else {
+            return response('Their seems to be a problem, with the request.', 500);
+        }
     }
 
     /**

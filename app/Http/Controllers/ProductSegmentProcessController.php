@@ -15,7 +15,7 @@ class ProductSegmentProcessController extends Controller
     {
         $filter = $request->input('filter');
         $id = $request->input('id');
-        $product_segment_id = $request->input('product_segment_id');
+        $product_segment_station_id = $request->input('product_segment_station_id');
 
         $respond = ProductSegmentProcess::where(function ($query) use ($filter) {
             $query->where('name', 'like', '%'.$filter.'%');
@@ -25,11 +25,11 @@ class ProductSegmentProcessController extends Controller
             $respond->where('id', $id);
         }
 
-        if ($product_segment_id) {
-            $respond->where('product_segment_id', $product_segment_id);
+        if ($product_segment_station_id) {
+            $respond->where('product_segment_station_id', $product_segment_station_id);
         }
 
-        return $respond->orderBy('id', 'desc')->get();
+        return $respond->orderBy('id', 'asc')->get();
     }
 
     /**
@@ -46,14 +46,15 @@ class ProductSegmentProcessController extends Controller
     public function store(Request $request)
     {
         $fields = $request->validate([
-            'product_segment_id' => 'required',
+            'product_segment_station_id' => 'required',
             'name' => 'required'
         ]);
 
         $result = ProductSegmentProcess::create([
-            'product_segment_id' => $request->product_segment_id,
+            'product_segment_station_id' => $request->product_segment_station_id,
             'name' => $request->name,
             'description' => $request->description,
+            'serial_quantity' => $request->serial_quantity,
             'product_code' => $request->product_code,
             'is_serial' => $request->is_serial
         ]);

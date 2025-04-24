@@ -16,7 +16,7 @@ class ProductSegment extends Model
         'description',
         'is_serial',
         'is_active',
-        'format'
+        'product_code'
     ];
 
     public function station()
