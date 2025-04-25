@@ -58,7 +58,7 @@ class ProductController extends Controller implements HasMiddleware
 
         $respond = Product::where(function ($query) use ($filter) {
             if ($filter) {
-                $query->where('descripion', 'like', '%'.$filter.'%');
+                $query->where('description', 'like', '%'.$filter.'%');
             }
         });
 
