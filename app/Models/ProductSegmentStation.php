@@ -13,7 +13,9 @@ class ProductSegmentStation extends Model
     protected $fillable = [
         'product_segment_id',
         'name',
-        'description'
+        'product_code',
+        'description',
+        'is_serial'
     ];
 
     public function process()

@@ -9,4 +9,12 @@ class ManufacturingOrder extends Model
 {
     /** @use HasFactory<\Database\Factories\ManufacturingOrderFactory> */
     use HasFactory;
+
+    protected $fillable = [
+        'manufacturing_order_status_id',
+        'product_id',
+        'mo_id',
+        'bom_item',
+        'bom_revision_number'
+    ];
 }

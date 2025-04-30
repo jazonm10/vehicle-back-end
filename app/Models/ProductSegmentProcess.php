@@ -17,6 +17,6 @@ class ProductSegmentProcess extends Model
         'is_serial',
         'is_active',
         'serial_quantity',
-        'product_code'
+        'ipn_number'
     ];
 }

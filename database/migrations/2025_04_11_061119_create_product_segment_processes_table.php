@@ -18,8 +18,8 @@ return new class extends Migration
             $table->longtext('description')->nullable();
             $table->boolean('is_serial')->default(false);
             $table->boolean('is_active')->default(true);
-            $table->string('product_code')->nullable();
-            $table->string('serial_quantity')->nullable();
+            $table->string('ipn_number')->nullable();
+            $table->integer('serial_quantity')->nullable();
             $table->timestamps();
         });
     }

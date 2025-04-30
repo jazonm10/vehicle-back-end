@@ -9,4 +9,14 @@ class ManufacturingOrderStation extends Model
 {
     /** @use HasFactory<\Database\Factories\ManufacturingOrderStationFactory> */
     use HasFactory;
+
+    protected $fillable = [
+        'manufacturing_order_id',
+        'manufacturing_order_segment_status_id',
+        'name',
+        'product_ref_code',
+        'product_ref_count',
+        'is_serial',
+        'serial_number'
+    ];
 }

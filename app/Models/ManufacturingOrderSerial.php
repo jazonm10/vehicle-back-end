@@ -9,4 +9,9 @@ class ManufacturingOrderSerial extends Model
 {
     /** @use HasFactory<\Database\Factories\ManufacturingOrderSerialFactory> */
     use HasFactory;
+
+    protected $fillable = [
+        'manufacturing_order_process_id',
+        'serial_number'
+    ];
 }

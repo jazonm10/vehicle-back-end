@@ -13,6 +13,9 @@ return new class extends Migration
     {
         Schema::create('manufacturing_order_segments', function (Blueprint $table) {
             $table->id();
+            $table->integer('manufacturing_order_id');
+            $table->integer('manufacturing_order_segment_status_id');
+            $table->string('name')->nullable();
             $table->timestamps();
         });
     }

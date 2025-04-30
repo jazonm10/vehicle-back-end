@@ -9,4 +9,12 @@ class ManufacturingOrderProcess extends Model
 {
     /** @use HasFactory<\Database\Factories\ManufacturingOrderProcessFactory> */
     use HasFactory;
+
+    protected $fillable = [
+        'manufacturing_order_station_id',
+        'manufacturing_order_process_status_id',
+        'name',
+        'ipn_number',
+        'serial_quantity'
+    ];
 }

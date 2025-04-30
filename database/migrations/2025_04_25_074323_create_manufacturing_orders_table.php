@@ -13,12 +13,11 @@ return new class extends Migration
     {
         Schema::create('manufacturing_orders', function (Blueprint $table) {
             $table->id();
-            $table->string('manufacturing_order_status_id')->nullable();
+            $table->integer('manufacturing_order_status_id')->nullable();
             $table->integer('product_id');
             $table->string('mo_id')->nullable();
             $table->string('bom_item')->nullable();
             $table->string('bom_revision_number')->nullable();
-            $table->longtext('description')->nullable();
             $table->timestamps();
         });
     }
