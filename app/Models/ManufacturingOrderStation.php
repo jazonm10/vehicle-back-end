@@ -11,7 +11,7 @@ class ManufacturingOrderStation extends Model
     use HasFactory;
 
     protected $fillable = [
-        'manufacturing_order_id',
+        'manufacturing_order_segment_id',
         'manufacturing_order_segment_status_id',
         'name',
         'product_ref_code',
@@ -19,4 +19,9 @@ class ManufacturingOrderStation extends Model
         'is_serial',
         'serial_number'
     ];
+
+    public function process()
+    {
+        return $this->hasMany('App\Models\ManufacturingOrderProcess', 'manufacturing_order_station_id', 'id');
+    }
 }

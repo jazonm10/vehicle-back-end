@@ -15,6 +15,7 @@ class ManufacturingOrderProcess extends Model
         'manufacturing_order_process_status_id',
         'name',
         'ipn_number',
-        'serial_quantity'
+        'serial_quantity',
+        'serial_count'
     ];
 }

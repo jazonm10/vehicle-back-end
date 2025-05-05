@@ -7,7 +7,6 @@ use App\Http\Controllers\SettingController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\ThemeController;
 use App\Http\Controllers\ItemController;
-use App\Http\Controllers\ManufacturingOrderController;
 use App\Http\Controllers\ManufacturingOrderItemController;
 
 
@@ -19,6 +18,9 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProductSegmentController;
 use App\Http\Controllers\ProductSegmentStationController;
 use App\Http\Controllers\ProductSegmentProcessController;
+
+use App\Http\Controllers\ManufacturingOrderController;
+use App\Http\Controllers\ManufacturingOrderStationController;
 
 // Route::get('/user', function (Request $request) {
 //     return $request->user();
@@ -80,3 +82,10 @@ Route::apiResource('product', ProductController::class);
 Route::apiResource('product-segment', ProductSegmentController::class);
 Route::apiResource('product-segment-station', ProductSegmentStationController::class);
 Route::apiResource('product-segment-process', ProductSegmentProcessController::class);
+
+Route::apiResource('manufacuring-order', ManufacturingOrderController::class);
+
+Route::get('/mo-clean', [ManufacturingOrderController::class, 'clean']);
+
+Route::post('/scan-mo', [ManufacturingOrderController::class, 'scan']);
+Route::post('/scan-serial', [ManufacturingOrderStationController::class, 'scan']);

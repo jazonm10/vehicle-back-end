@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('name')->nullable();
             $table->string('ipn_number')->nullable();
             $table->integer('serial_quantity')->nullable();
+            $table->integer('serial_count')->nullable();
             $table->timestamps();
         });
     }

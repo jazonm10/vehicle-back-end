@@ -13,13 +13,14 @@ return new class extends Migration
     {
         Schema::create('manufacturing_order_stations', function (Blueprint $table) {
             $table->id();
-            $table->integer('manufacturing_order_id');
+            $table->integer('manufacturing_order_segment_id');
             $table->integer('manufacturing_order_segment_status_id');
             $table->string('name')->nullable();
             $table->string('product_ref_code')->nullable();
             $table->string('product_ref_count')->nullable();
             $table->boolean('is_serial')->default(true);
             $table->string('serial_number')->nullable();
+            $table->timestamps();
         });
     }
 

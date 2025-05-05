@@ -47,7 +47,8 @@ class ProductSegmentStationController extends Controller
     {
         $fields = $request->validate([
             'product_segment_id' => 'required',
-            'name' => 'required'
+            'name' => 'required',
+            'product_code' => 'required'
         ]);
 
         $result = ProductSegmentStation::create([
