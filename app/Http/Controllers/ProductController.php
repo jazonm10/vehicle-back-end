@@ -38,10 +38,17 @@ class ProductController extends Controller implements HasMiddleware
      *         @OA\Schema(type="integer")
      *     ),
      *     @OA\Parameter(
+     *         name="with_station",
+     *         in="query",
+     *         required=false,
+     *         description="segment with station - prerequiste for with_segment",
+     *         @OA\Schema(type="integer")
+     *     ),
+     *     @OA\Parameter(
      *         name="with_process",
      *         in="query",
      *         required=true,
-     *         description="product with process - prerequiste for with_segment",
+     *         description="station with process - prerequiste for with_station",
      *         @OA\Schema(type="integer")
      *     ),
      *     @OA\Response(response=200, description="Successful operation"),
