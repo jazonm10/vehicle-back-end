@@ -80,12 +80,16 @@ class ManufacturingOrderStationController extends Controller
 
         if (!$latest) {
             // No record exists: insert start_time
-            DB::table('manufacturing_order_station_durations')->insert([
+            ManufacturingOrderStationDuration::create([
                 'manufacturing_order_station_id' => $exist->id,
                 'manufacturing_order_station_status_id' => 1,
                 'serial_number' => $serial_number,
                 'start_time' => $now
             ]);
+
+            return ManufacturingOrderStation::where('serial_number', $serial_number)
+            ->with(['process', 'duration'])
+            ->get();
         } elseif ($latest && !$latest->end_time) {
             // Record exists with start_time only: update end_time
             // DB::table('manufacturing_order_station_durations')
@@ -94,16 +98,20 @@ class ManufacturingOrderStationController extends Controller
             //         'end_time' => $now
             //     ]);
             return ManufacturingOrderStation::where('serial_number', $serial_number)
-            ->with(['process'])
+            ->with(['process', 'duration'])
             ->get();
         } else {
             // Record exists with both start and end time: insert new start_time
-            DB::table('manufacturing_order_station_durations')->insert([
+            ManufacturingOrderStationDuration::create([
                 'manufacturing_order_station_id' => $exist->id,
                 'manufacturing_order_station_status_id' => 1,
                 'serial_number' => $serial_number,
                 'start_time' => $now
             ]);
+
+            return ManufacturingOrderStation::where('serial_number', $serial_number)
+            ->with(['process', 'duration'])
+            ->get();
         }
     }
 
