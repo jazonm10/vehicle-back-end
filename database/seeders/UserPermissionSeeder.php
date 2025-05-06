@@ -36,6 +36,7 @@ class UserPermissionSeeder extends Seeder
         $manufacture_order = ['menu manufacture order', 'create manufacture order', 'edit manufacture order', 'view manufacture order'];
         $manufacture_order_segment = ['menu manufacture order segment', 'create manufacture order segment', 'edit manufacture order segment', 'view manufacture order segment'];
 
+        $torque_tools = ['menu torque tools', 'create torque tools', 'edit torque tools', 'view torque tools'];
 
         $setting = ['menu setting', 'create setting', 'edit setting', 'view setting'];
 
@@ -52,6 +53,8 @@ class UserPermissionSeeder extends Seeder
 
             $manufacture_order,
             $manufacture_order_segment,
+            
+            $torque_tools,
 
             $setting
         );
