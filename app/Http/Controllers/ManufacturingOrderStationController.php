@@ -36,6 +36,25 @@ class ManufacturingOrderStationController extends Controller
         //
     }
 
+    /**
+     * @OA\Post(
+     *     path="/api/scan-serial",
+     *     summary="Start time and return details",
+     *     description="",
+     *     tags={"Manufacture Order Segment Station"},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\JsonContent(
+     *             required={"serial_number"},
+     *             @OA\Property(property="serial_number", type="string", example="300KWG25E0006")
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=422,
+     *         description="Validation error"
+     *     )
+     * )
+     */
     public function scan(Request $request)
     {
         $serial_number = $request->input('serial_number');

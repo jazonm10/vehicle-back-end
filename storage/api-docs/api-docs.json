@@ -400,6 +400,74 @@
                 }
             }
         },
+        "/api/scan-mo": {
+            "post": {
+                "tags": [
+                    "Manufacture Order"
+                ],
+                "summary": "Create a Manufacture Order",
+                "description": "Create mo base on template and return details.",
+                "operationId": "116e1cac671478aacf334253ab3a2d6b",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "mo_id"
+                                ],
+                                "properties": {
+                                    "mo_id": {
+                                        "type": "string",
+                                        "example": "CE0000000035855"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "422": {
+                        "description": "Validation error"
+                    }
+                }
+            }
+        },
+        "/api/scan-serial": {
+            "post": {
+                "tags": [
+                    "Manufacture Order Segment Station"
+                ],
+                "summary": "Start time and return details",
+                "description": "",
+                "operationId": "0ea5bb249004cf11c97a0dec8542ee16",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "serial_number"
+                                ],
+                                "properties": {
+                                    "serial_number": {
+                                        "type": "string",
+                                        "example": "300KWG25E0006"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "422": {
+                        "description": "Validation error"
+                    }
+                }
+            }
+        },
         "/api/product": {
             "get": {
                 "tags": [
@@ -715,6 +783,186 @@
                     }
                 }
             }
+        },
+        "/api/torque-tools": {
+            "get": {
+                "tags": [
+                    "Torque Tools"
+                ],
+                "summary": "",
+                "description": "Get all torque tools",
+                "operationId": "07f97b0254c82ab591a6a446ec7845f5",
+                "parameters": [
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "description": "Search name of the torque tools",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Torque Tools"
+                ],
+                "summary": "Create a torque tool",
+                "description": "Creates a user and returns the user data.",
+                "operationId": "6734634dc42b0f47e247c7d4f9a0f16c",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "name",
+                                    "min",
+                                    "max"
+                                ],
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "example": "BTCPC21-Pr-PT007"
+                                    },
+                                    "min": {
+                                        "type": "decimal",
+                                        "example": "2"
+                                    },
+                                    "max": {
+                                        "type": "decimal",
+                                        "example": "2.2"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Product template successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "name": {
+                                            "type": "string",
+                                            "example": "BTCPC21-Pr-PT007"
+                                        },
+                                        "min": {
+                                            "type": "decimal",
+                                            "example": "2"
+                                        },
+                                        "max": {
+                                            "type": "decimal",
+                                            "example": "2.2"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation error"
+                    }
+                }
+            }
+        },
+        "/api/torque-tools/{id}": {
+            "put": {
+                "tags": [
+                    "Torque Tools"
+                ],
+                "summary": "Update an existing torque tools",
+                "description": "Updates torque tools details by ID.",
+                "operationId": "8b2aa8199423708f2a8082970ef43f36",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Torque Tools ID",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "bom_item",
+                                    "description",
+                                    "bom_revision_number"
+                                ],
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "example": "BTCPC21-Pr-PT007"
+                                    },
+                                    "min": {
+                                        "type": "decimal",
+                                        "example": "2"
+                                    },
+                                    "max": {
+                                        "type": "decimal",
+                                        "example": "2.2"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Torque Tools updated successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "required": [
+                                        "bom_item",
+                                        "description",
+                                        "bom_revision_number"
+                                    ],
+                                    "properties": {
+                                        "name": {
+                                            "type": "string",
+                                            "example": "BTCPC21-Pr-PT007"
+                                        },
+                                        "min": {
+                                            "type": "decimal",
+                                            "example": "2"
+                                        },
+                                        "max": {
+                                            "type": "decimal",
+                                            "example": "2.2"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Torque Tools not found"
+                    },
+                    "422": {
+                        "description": "Validation error"
+                    }
+                }
+            }
         }
     },
     "tags": [
@@ -735,12 +983,24 @@
             "description": "Kit List Item"
         },
         {
+            "name": "Manufacture Order",
+            "description": "Manufacture Order"
+        },
+        {
+            "name": "Manufacture Order Segment Station",
+            "description": "Manufacture Order Segment Station"
+        },
+        {
             "name": "Product Template",
             "description": "Product Template"
         },
         {
             "name": "Setting",
             "description": "Setting"
+        },
+        {
+            "name": "Torque Tools",
+            "description": "Torque Tools"
         }
     ]
 }

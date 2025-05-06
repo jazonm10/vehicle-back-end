@@ -15,4 +15,9 @@ class ManufacturingOrderSegment extends Model
         'manufacturing_order_segment_status_id',
         'name'
     ];
+
+    public function station()
+    {
+        return $this->hasMany('App\Models\ManufacturingOrderStation', 'manufacturing_order_segment_id', 'id');
+    }
 }

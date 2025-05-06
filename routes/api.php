@@ -22,6 +22,9 @@ use App\Http\Controllers\ProductSegmentProcessController;
 use App\Http\Controllers\ManufacturingOrderController;
 use App\Http\Controllers\ManufacturingOrderStationController;
 
+
+use App\Http\Controllers\TorqueToolController;
+
 // Route::get('/user', function (Request $request) {
 //     return $request->user();
 // })->middleware('auth:sanctum');
@@ -89,3 +92,8 @@ Route::get('/mo-clean', [ManufacturingOrderController::class, 'clean']);
 
 Route::post('/scan-mo', [ManufacturingOrderController::class, 'scan']);
 Route::post('/scan-serial', [ManufacturingOrderStationController::class, 'scan']);
+
+
+Route::apiResource('torque-tools', TorqueToolController::class);
+
+

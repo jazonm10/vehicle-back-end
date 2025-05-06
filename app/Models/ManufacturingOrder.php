@@ -17,4 +17,9 @@ class ManufacturingOrder extends Model
         'bom_item',
         'bom_revision_number'
     ];
+
+    public function segment()
+    {
+        return $this->hasMany('App\Models\ManufacturingOrderSegment', 'manufacturing_order_id', 'id');
+    }
 }

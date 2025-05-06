@@ -139,6 +139,25 @@ class ManufacturingOrderController extends Controller
         ];
     }
 
+    /**
+     * @OA\Post(
+     *     path="/api/scan-mo",
+     *     summary="Create a Manufacture Order",
+     *     description="Create mo base on template and return details.",
+     *     tags={"Manufacture Order"},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\JsonContent(
+     *             required={"mo_id"},
+     *             @OA\Property(property="mo_id", type="string", example="CE0000000035855")
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=422,
+     *         description="Validation error"
+     *     )
+     * )
+     */
     public function scan(Request $request)
     {
         $mo_id = $request->input('mo_id');
@@ -150,13 +169,13 @@ class ManufacturingOrderController extends Controller
             ]; 
         }
 
-        $mo = ManufacturingOrder::where('mo_id', $mo_id)->first();
+        // $mo = ManufacturingOrder::where('mo_id', $mo_id)->first();
 
-        if ($mo) {
-            return [
-                'message' => 'manufacturing order already exist!'
-            ]; 
-        }
+        // if ($mo) {
+        //     return [
+        //         'message' => 'manufacturing order already exist!'
+        //     ]; 
+        // }
         
         $product = Product::where('bom_item', $kit_list->bom_item)
         ->with(['segment' => function ($query) {
@@ -170,6 +189,18 @@ class ManufacturingOrderController extends Controller
             return [
                 'message' => 'product template not found!'
             ]; 
+        }
+
+        $exist = ManufacturingOrder::where('mo_id', $mo_id)
+        ->with(['segment' => function ($query) {
+            $query->with(['station' => function ($query) {
+                $query->with(['process']);
+            }]);
+        }])
+        ->first();
+
+        if ($exist) {
+            return $exist; 
         }
 
         $manufacture_order = ManufacturingOrder::create([
@@ -239,9 +270,17 @@ class ManufacturingOrderController extends Controller
             }
         }
 
-        return [
-            'message' => 'manufacturing order created!'
-        ];
+        return ManufacturingOrder::where('mo_id', $mo_id)
+        ->with(['segment' => function ($query) {
+            $query->with(['station' => function ($query) {
+                $query->with(['process']);
+            }]);
+        }])
+        ->first();
+
+        // return [
+        //     'message' => 'manufacturing order created!'
+        // ];
     }
 
     public function clean()
