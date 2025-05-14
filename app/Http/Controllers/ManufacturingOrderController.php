@@ -11,6 +11,9 @@ use App\Models\ManufacturingOrderProcess;
 use App\Models\ManufacturingOrderStationDuration;
 use Illuminate\Http\Request;
 
+use App\Models\KitListItem;
+use App\Models\KitListItemLog;
+
 use Carbon\Carbon;
 
 class ManufacturingOrderController extends Controller
@@ -290,8 +293,12 @@ class ManufacturingOrderController extends Controller
         ManufacturingOrderStation::truncate();
         ManufacturingOrderProcess::truncate();
         ManufacturingOrderStationDuration::truncate();
-    }
 
+        
+        KitList::truncate();
+        KitListItem::truncate();
+        KitListItemLog::truncate();
+    }
     /**
      * Display the specified resource.
      */

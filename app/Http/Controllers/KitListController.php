@@ -5,8 +5,18 @@ namespace App\Http\Controllers;
 use App\Models\KitList;
 use App\Models\KitListItem;
 use App\Models\KitListItemLog;
+
+use App\Models\ManufacturingOrder;
+use App\Models\Product;
+use App\Models\ManufacturingOrderSegment;
+use App\Models\ManufacturingOrderStation;
+use App\Models\ManufacturingOrderProcess;
+use App\Models\ManufacturingOrderStationDuration;
+
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
+
+use Carbon\Carbon;
 
 use Illuminate\Http\Request;
 
@@ -92,6 +102,8 @@ class KitListController extends Controller implements HasMiddleware
     }
     public function store(Request $request)
     {
+        return $this->generate_serial_key($request);
+
         $exist = KitList::where('mo_id', $request->input('mo_id'))
         ->first();
 
@@ -105,6 +117,25 @@ class KitListController extends Controller implements HasMiddleware
                 "message" => 'Manufacturing Order already exist',
                 "kit_list_status_id" => $exist->kit_list_status_id,
                 "id" => $exist->id
+            ], 422);
+        }
+
+        $product = Product::where('bom_item', $request->input('bom_item'))
+        ->with(['segment' => function ($query) {
+            $query->with(['station' => function ($query) {
+                $query->with(['process']);
+            }]);
+        }])
+        ->first();
+
+        if (!$product) {
+            return response([
+                "errors" => [
+                    "product_template_id" => [
+                        "product template not found!"
+                    ]
+                ],
+                "message" => 'Product Template Not Found!'
             ], 422);
         }
 
@@ -123,6 +154,8 @@ class KitListController extends Controller implements HasMiddleware
             "order_date" => $data["order_date"]
         ]);
         $result->save();
+
+        $this->generate_serial_key($request);
 
         $kit_list_items = $request->input('kit_list_items');
         
@@ -186,6 +219,94 @@ class KitListController extends Controller implements HasMiddleware
             return response($result, 201);
         } else {
             return response('Their seems to be a problem, with the request.', 500);
+        }
+    }
+
+    public function generate_serial_key($request)
+    {
+        $mo_id = $request->input('mo_id');
+        $bom_item = $request->input('bom_item');
+        $bom_revision_number = $request->input('bom_revision_number');
+        $order_quantity = (int) $request->input('order_quantity');
+        
+        $product = Product::where('bom_item', $bom_item)
+        ->with(['segment' => function ($query) {
+            $query->with(['station' => function ($query) {
+                $query->with(['process']);
+            }]);
+        }])
+        ->first();
+
+        for ($i = 0; $i < $order_quantity; $i++) {
+            $manufacture_order = ManufacturingOrder::create([
+                'manufacturing_order_status_id' => 1,
+                'product_id' => $product->id,
+                'mo_id' => $mo_id,
+                'bom_item' => $bom_item,
+                'bom_revision_number' => $bom_revision_number,
+            ]);
+    
+            $segment = $product->segment;
+    
+            foreach ($segment as $segment_key=>$segment_value) {
+                $segment_result = ManufacturingOrderSegment::create([
+                    'manufacturing_order_id' => $manufacture_order->id,
+                    'manufacturing_order_segment_status_id' => 1,
+                    'name' => $segment_value['name']
+                ]);
+                $station = $segment_value['station'];
+                foreach ($station as $station_key=>$station_value) {
+    
+                    $ref_code = ManufacturingOrderStation::whereYear('created_at', Carbon::now())
+                    ->where('is_serial', 1)
+                    ->where('product_ref_code', $station_value['product_code'])
+                    ->orderBy('id', 'desc')
+                    ->first();
+    
+                    $count = 1;
+                    if (!$ref_code) {
+                        $count = 1;
+                    } else {
+                        $count = $ref_code->product_ref_count + 1;
+                    }
+    
+                    $date = Carbon::now();
+                    
+                    $product_code = '';
+                    $product_ref_code = '';
+                    
+                    $is_serial = $station_value['is_serial'];
+                    if ($is_serial) {
+                        $product_code = $station_value['product_code'];
+                        $product_ref_code = $product_code . $date->format('y') . chr(64 + $date->format('n')).sprintf("%04s", $count);
+                    }
+    
+                    $station_result = ManufacturingOrderStation::create([
+                        'manufacturing_order_segment_id' => $segment_result->id,
+                        'manufacturing_order_segment_status_id' => 1,
+                        'mo_id' => $mo_id,
+                        'name' => $station_value['name'],
+                        'product_ref_code' => $product_code,
+                        'product_ref_count' => $count, // 1
+                        'is_serial' => $station_value['is_serial'] ?? 0,
+                        'serial_number' => $product_ref_code
+                    ]);
+    
+                    $process = $station_value['process'];
+                    foreach ($process as $process_key=>$process_value) {
+                        ManufacturingOrderProcess::create([
+                            'manufacturing_order_station_id' => $station_result->id,
+                            'manufacturing_order_process_status_id' => 1,
+                            'name' => $process_value['name'],
+                            'ipn_number' => $process_value['ipn_number'],
+                            'serial_quantity' => $process_value['serial_quantity'],
+                            'serial_count' => $process_value['serial_quantity']
+                        ]);
+                    }
+                    
+                }
+            }
+            
         }
     }
 

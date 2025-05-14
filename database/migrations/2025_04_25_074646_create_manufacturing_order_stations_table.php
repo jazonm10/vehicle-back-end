@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('product_ref_code')->nullable();
             $table->string('product_ref_count')->nullable();
             $table->boolean('is_serial')->default(true);
+            $table->string('mo_id')->nullable();
             $table->string('serial_number')->nullable();
             $table->timestamps();
         });

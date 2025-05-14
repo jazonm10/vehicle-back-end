@@ -17,6 +17,7 @@ class ManufacturingOrderStation extends Model
         'product_ref_code',
         'product_ref_count',
         'is_serial',
+        'mo_id',
         'serial_number'
     ];
 
