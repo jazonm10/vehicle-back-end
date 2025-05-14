@@ -96,7 +96,7 @@ class TorqueToolController extends Controller
     }
 
     /**
-     * Get a specific kit list
+     * Get a specific torque tools list
      * 
      * @OA\Get(
      *     path="/api/torque-tools/{id}",
@@ -113,7 +113,7 @@ class TorqueToolController extends Controller
      */
     public function show(TorqueTool $torqueTool)
     {
-        $result = KitList::find($torqueTool->id);
+        $result = TorqueTool::find($torqueTool->id);
         
         if (!$result) {
             return response()->json(['message' => 'Data not found'], 404);
