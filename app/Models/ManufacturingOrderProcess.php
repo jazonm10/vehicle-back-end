@@ -18,4 +18,9 @@ class ManufacturingOrderProcess extends Model
         'serial_quantity',
         'serial_count'
     ];
+
+    public function serial()
+    {
+        return $this->hasMany('App\Models\ManufacturingOrderSerial', 'manufacturing_order_process_id', 'id');
+    }
 }

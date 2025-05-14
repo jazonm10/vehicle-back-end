@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\ManufacturingOrderStation;
 use App\Models\ManufacturingOrderStationDuration;
 use App\Models\ManufacturingOrderSerial;
+use App\Models\KitItemSerialNumber;
+use App\Models\ManufacturingOrderProcess;
 use Illuminate\Http\Request;
 
 use Carbon\Carbon;
@@ -97,6 +99,50 @@ class ManufacturingOrderStationController extends Controller
             //     ->update([
             //         'end_time' => $now
             //     ]);
+
+            $process_id = $request->input('process_id');
+
+            if ($process_id) {
+
+                $kit_serial = $request->input('kit_serial');
+
+                if ($kit_serial) {
+
+                    $kit_serial_result = KitItemSerialNumber::where('kit_list_part_serial_number', $kit_serial)
+                    ->where('kit_list_item_serial_number_status_id', 1)
+                    ->first();
+    
+                    if ($kit_serial_result) {
+                        $kit_serial_result->update([
+                            'kit_list_item_serial_number_status_id' => 2,
+                        ]);
+                        
+                        ManufacturingOrderSerial::create([
+                            'manufacturing_order_process_id' => $process_id,
+                            'serial_number' => $kit_serial
+                        ]);
+
+                        // $mo_process = DB::table('manufacturing_order_processes')
+                        // ->where('id', $process_id)
+                        // ->update([
+                        //     'serial_count' => $mo_process->serial_count--;
+                        // ]);
+
+                        $kit_serial_result = KitItemSerialNumber::where('kit_list_part_serial_number', $kit_serial)
+                        ->where('kit_list_item_serial_number_status_id', 1)
+                        ->first();
+                    } else {
+                        DB::table('kit_item_serial_numbers')
+                        ->where('id', $latest->id)
+                        ->update([
+                            'end_time' => $now
+                        ]);
+                    }
+                }
+            }
+
+            // KitItemSerialNumber
+
             return ManufacturingOrderStation::where('serial_number', $serial_number)
             ->with(['process', 'duration'])
             ->get();

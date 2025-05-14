@@ -100,7 +100,12 @@ class TorqueToolController extends Controller
      */
     public function show(TorqueTool $torqueTool)
     {
-        //
+        $result = KitList::find($torqueTool->id);
+        
+        if (!$result) {
+            return response()->json(['message' => 'Data not found'], 404);
+        }
+        return response()->json($result, 200);
     }
     public function edit(TorqueTool $torqueTool)
     {
