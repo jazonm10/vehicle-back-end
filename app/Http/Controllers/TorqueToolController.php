@@ -96,7 +96,20 @@ class TorqueToolController extends Controller
     }
 
     /**
-     * Display the specified resource.
+     * Get a specific kit list
+     * 
+     * @OA\Get(
+     *     path="/api/torque-tools/{id}",
+     *     summary="",
+     *     tags={"Torque Tools"},
+     *     @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         required=true,
+     *         @OA\Schema(type="integer")
+     *     ),
+     *     @OA\Response(response=200, description="Torque Tools found"),
+     * )
      */
     public function show(TorqueTool $torqueTool)
     {
