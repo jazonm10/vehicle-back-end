@@ -13,6 +13,7 @@ use Illuminate\Http\Request;
 
 use App\Models\KitListItem;
 use App\Models\KitListItemLog;
+use App\Models\KitItemSerialNumber;
 
 use Carbon\Carbon;
 
@@ -298,6 +299,7 @@ class ManufacturingOrderController extends Controller
         KitList::truncate();
         KitListItem::truncate();
         KitListItemLog::truncate();
+        KitItemSerialNumber::truncate();
     }
     /**
      * Display the specified resource.

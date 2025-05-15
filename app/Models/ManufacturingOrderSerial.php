@@ -14,4 +14,10 @@ class ManufacturingOrderSerial extends Model
         'manufacturing_order_process_id',
         'serial_number'
     ];
+
+    public function process()
+    {
+        return $this->belongsTo('App\Models\ManufacturingOrderProcess', 'manufacturing_order_process_id', 'id')
+        ->with(['station']);
+    }
 }

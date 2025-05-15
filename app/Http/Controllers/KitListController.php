@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\KitList;
 use App\Models\KitListItem;
+use App\Models\KitItemSerialNumber;
 use App\Models\KitListItemLog;
 
 use App\Models\ManufacturingOrder;
@@ -102,7 +103,8 @@ class KitListController extends Controller implements HasMiddleware
     }
     public function store(Request $request)
     {
-        return $this->generate_serial_key($request);
+
+        set_time_limit(0);
 
         $exist = KitList::where('mo_id', $request->input('mo_id'))
         ->first();
@@ -197,6 +199,19 @@ class KitListController extends Controller implements HasMiddleware
                         "comment" => $value["comment"]
                     ]);
 
+
+                    $mo_quantity = (int) $value["mo_quantity"];
+
+                    for ($i = 0; $i < $mo_quantity; $i++) {
+                        
+                        KitItemSerialNumber::create([
+                            'kit_list_item_id' => $res_item->id,
+                            'kit_list_item_serial_number_status_id' => 1,
+                            'kit_list_part_serial_number' => $this->generateSerial(),
+                            'is_scan' => 1
+                        ]);
+                    }
+
                     KitListItemLog::create([
                         'kit_list_item_id' => $result['id'],
                         'kit_list_item_status_id' => 1,
@@ -208,7 +223,6 @@ class KitListController extends Controller implements HasMiddleware
             }
         }
 
-        
         
         $deserialized = $request->input('deserialized');
         if ($deserialized) {
@@ -308,6 +322,13 @@ class KitListController extends Controller implements HasMiddleware
             }
             
         }
+    }
+
+    
+
+    public function generateSerial($length = 8) {
+        $characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+        return substr(str_shuffle(str_repeat($characters, $length)), 0, $length);
     }
 
     /**

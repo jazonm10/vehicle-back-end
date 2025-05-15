@@ -23,4 +23,9 @@ class ManufacturingOrderProcess extends Model
     {
         return $this->hasMany('App\Models\ManufacturingOrderSerial', 'manufacturing_order_process_id', 'id');
     }
+
+    public function station()
+    {
+        return $this->belongsTo('App\Models\ManufacturingOrderStation', 'manufacturing_order_station_id', 'id');
+    }
 }

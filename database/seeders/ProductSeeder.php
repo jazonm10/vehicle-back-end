@@ -52,7 +52,8 @@ class ProductSeeder extends Seeder
                             'product_segment_station_id' => $product_station->id,
                             'name' => $v,
                             'description' => '',
-                            'is_active' => 0
+                            'is_active' => 0,
+                            'serial_quantity' => 0
                         ]);
                     }
                 }

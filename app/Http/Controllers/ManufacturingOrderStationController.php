@@ -109,10 +109,10 @@ class ManufacturingOrderStationController extends Controller
                 if ($kit_serial) {
 
                     $kit_serial_result = KitItemSerialNumber::where('kit_list_part_serial_number', $kit_serial)
-                    ->where('kit_list_item_serial_number_status_id', 1)
+                    ->whereIn('kit_list_item_serial_number_status_id', [1, 2])
                     ->first();
     
-                    if ($kit_serial_result) {
+                    if ($kit_serial_result->kit_list_item_serial_number_status_id === 1) {
                         $kit_serial_result->update([
                             'kit_list_item_serial_number_status_id' => 2,
                         ]);
@@ -122,22 +122,37 @@ class ManufacturingOrderStationController extends Controller
                             'serial_number' => $kit_serial
                         ]);
 
-                        // $mo_process = DB::table('manufacturing_order_processes')
-                        // ->where('id', $process_id)
-                        // ->update([
-                        //     'serial_count' => $mo_process->serial_count--;
-                        // ]);
-
-                        $kit_serial_result = KitItemSerialNumber::where('kit_list_part_serial_number', $kit_serial)
-                        ->where('kit_list_item_serial_number_status_id', 1)
-                        ->first();
-                    } else {
-                        DB::table('kit_item_serial_numbers')
-                        ->where('id', $latest->id)
+                        DB::table('manufacturing_order_processes')
+                        ->where('id', $process_id)
+                        ->where('serial_count', '>', 0)
                         ->update([
-                            'end_time' => $now
+                            'serial_count' => DB::raw('serial_count - 1')
                         ]);
+
+                        return ManufacturingOrderStation::where('serial_number', $serial_number)
+                        ->with(['process', 'duration'])
+                        ->get();
+                    } elseif ($kit_serial_result->kit_list_item_serial_number_status_id === 2) {
+                        $serial = ManufacturingOrderSerial::where('serial_number', $kit_serial)
+                        ->with(['process'])
+                        ->first();
+
+                        return response([
+                            "errors" => [
+                                "kit_serial" => [
+                                    "kit_serial already used!"
+                                ]
+                            ],
+                            "message" => 'Already used in '. $serial->process->station->mo_id
+                        ], 422);
                     }
+                    // else {
+                    //     DB::table('kit_item_serial_numbers')
+                    //     ->where('id', $latest->id)
+                    //     ->update([
+                    //         'end_time' => $now
+                    //     ]);
+                    // }
                 }
             }
 
