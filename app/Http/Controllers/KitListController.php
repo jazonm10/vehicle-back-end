@@ -104,6 +104,139 @@ class KitListController extends Controller implements HasMiddleware
     public function store(Request $request)
     {
 
+        $exist = KitList::where('mo_id', $request->input('mo_id'))
+        ->first();
+
+        if ($exist) {
+            return response([
+                "errors" => [
+                    "mo_id" => [
+                        "mo_id already exist"
+                    ]
+                ],
+                "message" => 'Manufacturing Order already exist',
+                "kit_list_status_id" => $exist->kit_list_status_id,
+                "id" => $exist->id
+            ], 422);
+        }
+
+        $product = Product::where('bom_item', $request->input('bom_item'))
+        ->with(['segment' => function ($query) {
+            $query->with(['station' => function ($query) {
+                $query->with(['process']);
+            }]);
+        }])
+        ->first();
+
+        if (!$product) {
+            return response([
+                "errors" => [
+                    "product_template_id" => [
+                        "product template not found!"
+                    ]
+                ],
+                "message" => 'Product Template Not Found!'
+            ], 422);
+        }
+
+        $data = $request->all();
+
+        $result = new KitList([
+            "kit_list_type_id" => null,
+            "kit_list_status_id" => 1,
+            "mo_id" => $data["mo_id"],
+            "pcn_number" => $data["pcn_number"],    
+            "description" => $data["description"],
+            "location" => $data["location"],
+            "bom_item" => $data["bom_item"],
+            "bom_revision_number" => $data["bom_revision_number"],
+            "order_quantity" => $data["order_quantity"],
+            "order_date" => $data["order_date"]
+        ]);
+        $result->save();
+
+        $this->generate_serial_key($request);
+
+        $kit_list_items = $request->input('kit_list_items');
+        
+        if ($kit_list_items) {
+            if (!empty($kit_list_items)) {
+                
+                foreach ($kit_list_items as $key=>$value) {
+                    $res_item = KitListItem::create([
+                        "kit_list_id" => $result->id,
+                        "kit_list_item_type_id" => null,
+                        "kit_list_item_status_id" => 1,
+                        "mo_id" => $value["mo_id"],
+                        "item_number" => $value["item_number"],
+                        "group" => $value["group"],
+                        "ipn" => $value["ipn"],
+                        "description" => $value["description"],
+                        "type" => $value["type"],  
+                        "manufacturing" => $value["manufacturing"],  
+                        "manufacturing_product_code" => $value["manufacturing_product_code"],  
+                        "source_location" => $value["source_location"],  
+                        "stock" => $value["stock"],  
+                        "unit_quantity" => $value["unit_quantity"],  
+                        "mo_quantity" => $value["mo_quantity"],               
+                        "wip_quantity" => $value["wip_quantity"],
+                        "pick_quantity" => $value["pick_quantity"],
+                        "short_quantity" => $value["short_quantity"],   
+
+                        "kit_quatity" => 0,
+                        "received_quantity" => 0,
+                        "used_quantity" => 0,
+                        "reject_quantity" => 0,
+                        
+                        "unit" => $value["unit"],
+                        "invoice_number" => $value["invoice_number"],
+                        "kitted" => $value["kitted"],
+                        "individual_kitting" => $value["individual_kitting"],
+                        "track" => $value["track"],
+                        "rack" => $value["rack"],
+                        "comment" => $value["comment"]
+                    ]);
+
+
+                    $mo_quantity = (int) $value["mo_quantity"];
+
+                    for ($i = 0; $i < $mo_quantity; $i++) {
+                        
+                        KitItemSerialNumber::create([
+                            'kit_list_item_id' => $res_item->id,
+                            'kit_list_item_serial_number_status_id' => 1,
+                            'kit_list_part_serial_number' => $this->generateSerial(),
+                            'is_scan' => 1
+                        ]);
+                    }
+
+                    KitListItemLog::create([
+                        'kit_list_item_id' => $result['id'],
+                        'kit_list_item_status_id' => 1,
+                        'remarks' => '',
+                        'job' => '[]',
+                        'manage_user' => 1
+                    ]);
+                }
+            }
+        }
+
+        
+        $deserialized = $request->input('deserialized');
+        if ($deserialized) {
+            return response(json_decode($result, true), 201);
+        }
+
+        if ($result) {
+            return response($result, 201);
+        } else {
+            return response('Their seems to be a problem, with the request.', 500);
+        }
+    }
+
+    public function scan_kit_list(Request $request)
+    {
+
         set_time_limit(0);
 
         $exist = KitList::where('mo_id', $request->input('mo_id'))
