@@ -69,10 +69,17 @@ class ManufacturingOrderStationController extends Controller
         ->first();
 
         if (!$exist) {
-            return [
-                'message' => 'serial number not found!'
-            ];
-        } 
+
+            return response([
+                "errors" => [
+                    "station_serial_number" => [
+                        "station_serial_number not found!"
+                    ]
+                ],
+                "message" => 'Serial number not found in station!'
+            ], 422);
+        }
+        
 
 
         $latest = DB::table('manufacturing_order_station_durations')
@@ -111,6 +118,17 @@ class ManufacturingOrderStationController extends Controller
                     $kit_serial_result = KitItemSerialNumber::where('kit_list_part_serial_number', $kit_serial)
                     ->whereIn('kit_list_item_serial_number_status_id', [1, 2])
                     ->first();
+
+                    if (!$kit_serial_result) {
+                        return response([
+                            "errors" => [
+                                "kit_serial" => [
+                                    "kit_serial not found!"
+                                ]
+                            ],
+                            "message" => 'Check kit_serial not found, please check kit list!'
+                        ], 422);
+                    } 
     
                     if ($kit_serial_result->kit_list_item_serial_number_status_id === 1) {
                         $kit_serial_result->update([
