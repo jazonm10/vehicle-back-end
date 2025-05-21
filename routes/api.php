@@ -24,6 +24,7 @@ use App\Http\Controllers\ManufacturingOrderStationController;
 
 
 use App\Http\Controllers\TorqueToolController;
+use App\Http\Controllers\TorqueRecordController;
 
 // Route::get('/user', function (Request $request) {
 //     return $request->user();
@@ -99,5 +100,6 @@ Route::post('/scan-serial', [ManufacturingOrderStationController::class, 'scan']
 
 
 Route::apiResource('torque-tools', TorqueToolController::class);
+Route::apiResource('torque-tools-record', TorqueToolController::class);
 
-
+Route::post('/scan-torque', [TorqueRecordController::class, 'scan']);
