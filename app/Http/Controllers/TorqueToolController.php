@@ -85,6 +85,12 @@ class TorqueToolController extends Controller
      */
     public function store(Request  $request)
     {
+        $fields = $request->validate([
+            'name' => 'required|unique:torque_tools|max:255',
+            'min' => 'required',
+            'max' => 'required'
+        ]);
+
         $result = new TorqueTool($request->all());
         $result->save();
         

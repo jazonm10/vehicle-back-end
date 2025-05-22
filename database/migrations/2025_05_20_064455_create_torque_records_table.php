@@ -15,6 +15,8 @@ return new class extends Migration
             $table->id();
             $table->integer('torque_id')->nullable();
             $table->string('torque_name')->nullable();
+            $table->decimal('min', 4, 2)->nullable();
+            $table->decimal('max', 4, 2)->nullable();
             $table->longtext('remarks')->nullable();
             $table->timestamps();
         });

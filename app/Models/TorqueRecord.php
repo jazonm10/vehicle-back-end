@@ -17,6 +17,7 @@ class TorqueRecord extends Model implements AuditableContract
     protected $fillable = [
         'torque_id',
         'torque_name',
+        'min', 'max',
         'remarks'
     ];
 

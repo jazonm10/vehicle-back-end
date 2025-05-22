@@ -16,4 +16,9 @@ class TorqueRecordItem extends Model
         'max',
         'value'
     ];
+
+    public function torque_record()
+    {
+        return $this->hasOne('App\Models\TorqueRecord', 'id', 'torque_record_id');
+    }
 }
