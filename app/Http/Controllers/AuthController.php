@@ -57,19 +57,17 @@ class AuthController extends Controller
      *     summary="Authenticate user and return token",
      *     tags={"Auth"},
      *     description="Logs in a user and returns an auth token",
-     *     @OA\Parameter(
-     *         name="email",
-     *         in="path",
+     *     @OA\RequestBody(
      *         required=true,
-     *         description="Email Address",
-     *         @OA\Schema(type="string"), example="user@example.com"
+     *         @OA\JsonContent(
+     *             required={"email", "password"},
+     *             @OA\Property(property="email", type="string", example="example@btcpower.com"),
+     *             @OA\Property(property="password", type="string", example="password")
+     *         )
      *     ),
-     *     @OA\Parameter(
-     *         name="password",
-     *         in="path",
-     *         required=true,
-     *         description="Your Password",
-     *         @OA\Schema(type="string"), example="secret123"
+     *     @OA\Response(
+     *         response=201,
+     *         description="Authenticate successfully"
      *     ),
      *     @OA\Response(response=200, description="Successful operation"),
      * )
@@ -78,18 +76,20 @@ class AuthController extends Controller
     {
 
         $request->validate([
-            'email' => ['required', 'email', 'exists:users'],
+            'email' => ['required'],
             'password' => ['required']
         ]);
 
-        $user = User::where('email', $request->email)
+        $login = $request->input('email');
+
+        $field = filter_var($login, FILTER_VALIDATE_EMAIL) ? 'email' : 'name';
+
+        $user = User::where($field, $login)
         ->with(['permissions', 'settings', 'profile'])
         ->first();
 
         if (!$user || !Hash::check($request->password, $user->password)) {
-            return [
-                'message' => 'The provide credentials are incorrect.'
-            ];
+            return response(['message' => 'The provide credentials are incorrect.'], 422);
         }
 
         $token = $user->createToken($user->name);
@@ -100,6 +100,7 @@ class AuthController extends Controller
             'user' => $user,
             'token' => $token->plainTextToken
         ];
+
 
     }
 
