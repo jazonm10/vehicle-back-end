@@ -105,7 +105,7 @@ class ManufacturingOrderStationController extends Controller
                 'manufacturing_order_station_status_id' => 1,
                 'serial_number' => $serial_number,
                 'start_time' => $now,
-                'manage_user_start' => $manager_user
+                'manage_user_start' => $manage_user
             ]);
 
             return ManufacturingOrderStation::where('serial_number', $serial_number)
@@ -119,7 +119,7 @@ class ManufacturingOrderStationController extends Controller
                     ->update([
                         'manufacturing_order_station_status_id' => $status_id,
                         'end_time' => $now,
-                        'manage_user_stop' => $manager_user
+                        'manage_user_stop' => $manage_user
                     ]);
 
                 // update closed or abi    
@@ -206,7 +206,7 @@ class ManufacturingOrderStationController extends Controller
                     'manufacturing_order_station_status_id' => 1,
                     'serial_number' => $serial_number,
                     'start_time' => $now,
-                    'manage_user_start' => $manager_user
+                    'manage_user_start' => $manage_user
                 ]);
 
                 return ManufacturingOrderStation::where('serial_number', $serial_number)
