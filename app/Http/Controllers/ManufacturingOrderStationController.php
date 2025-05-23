@@ -122,6 +122,7 @@ class ManufacturingOrderStationController extends Controller
                         'manage_user_stop' => $manager_user
                     ]);
 
+                // update closed or abi    
                 ManufacturingOrderStation::find($exist->id)->update([
                     'manufacturing_order_station_status_id' => $status_id
                 ]);
@@ -184,13 +185,6 @@ class ManufacturingOrderStationController extends Controller
                             "message" => 'Already used in '. $serial->process->station->mo_id
                         ], 422);
                     }
-                    // else {
-                    //     DB::table('kit_item_serial_numbers')
-                    //     ->where('id', $latest->id)
-                    //     ->update([
-                    //         'end_time' => $now
-                    //     ]);
-                    // }
                 }
             }
 
@@ -201,17 +195,26 @@ class ManufacturingOrderStationController extends Controller
             ->get();
         } else {
             // Record exists with both start and end time: insert new start_time
-            ManufacturingOrderStationDuration::create([
-                'manufacturing_order_station_id' => $exist->id,
-                'manufacturing_order_station_status_id' => 1,
-                'serial_number' => $serial_number,
-                'start_time' => $now,
-                'manage_user_start' => $manager_user
-            ]);
+            // back to status 1 = open
+            if ($exist->manufacturing_order_station_status_id == 2) {
+                ManufacturingOrderStation::find($exist->id)->update([
+                    'manufacturing_order_station_status_id' => 1
+                ]);
 
-            return ManufacturingOrderStation::where('serial_number', $serial_number)
-            ->with(['process', 'duration'])
-            ->get();
+                ManufacturingOrderStationDuration::create([
+                    'manufacturing_order_station_id' => $exist->id,
+                    'manufacturing_order_station_status_id' => 1,
+                    'serial_number' => $serial_number,
+                    'start_time' => $now,
+                    'manage_user_start' => $manager_user
+                ]);
+
+                return ManufacturingOrderStation::where('serial_number', $serial_number)
+                ->with(['process', 'duration'])
+                ->get();
+
+            }
+            
         }
     }
 
