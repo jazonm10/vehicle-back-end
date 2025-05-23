@@ -13,6 +13,7 @@ class ManufacturingOrderProcessDuration extends Model
     protected $fillable = [
         'manufacturing_order_process_id',
         'manufacturing_order_process_status_id',
-        'start_time', 'end_time', 'remarks'
+        'start_time', 'end_time', 'remarks', 'manage_user_start',
+        'manage_user_stop'
     ];
 }

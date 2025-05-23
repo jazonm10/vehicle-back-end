@@ -60,6 +60,8 @@ class ManufacturingOrderStationController extends Controller
     public function scan(Request $request)
     {
         $serial_number = $request->input('serial_number');
+        $status_id = $request->input('status_id');
+        $manage_user = $request->input('manage_user');
 
         $now = Carbon::now();
 
@@ -93,7 +95,8 @@ class ManufacturingOrderStationController extends Controller
                 'manufacturing_order_station_id' => $exist->id,
                 'manufacturing_order_station_status_id' => 1,
                 'serial_number' => $serial_number,
-                'start_time' => $now
+                'start_time' => $now,
+                'manage_user_start' => $manager_user
             ]);
 
             return ManufacturingOrderStation::where('serial_number', $serial_number)
@@ -101,11 +104,14 @@ class ManufacturingOrderStationController extends Controller
             ->get();
         } elseif ($latest && !$latest->end_time) {
             // Record exists with start_time only: update end_time
-            // DB::table('manufacturing_order_station_durations')
-            //     ->where('id', $latest->id)
-            //     ->update([
-            //         'end_time' => $now
-            //     ]);
+            if ($status_id) {
+                DB::table('manufacturing_order_station_durations')
+                    ->where('id', $latest->id)
+                    ->update([
+                        'end_time' => $now,
+                        'manage_user_stop' => $manager_user
+                    ]);
+            }
 
             $process_id = $request->input('process_id');
 
@@ -185,7 +191,8 @@ class ManufacturingOrderStationController extends Controller
                 'manufacturing_order_station_id' => $exist->id,
                 'manufacturing_order_station_status_id' => 1,
                 'serial_number' => $serial_number,
-                'start_time' => $now
+                'start_time' => $now,
+                'manage_user_start' => $manager_user
             ]);
 
             return ManufacturingOrderStation::where('serial_number', $serial_number)
