@@ -79,17 +79,12 @@ class ManufacturingOrderStationController extends Controller
                 ],
                 "message" => 'Serial number not found in station!'
             ], 422);
-        } else {
-            if ($exist->manufacturing_order_station_status_id == 3) {
-                return response([
-                    "errors" => [
-                        "station_serial_number" => [
-                            "station_serial_number already closed!"
-                        ]
-                    ],
-                    "message" => 'Serial number already closed!'
-                ], 422);
-            }
+        }
+
+        if ($exist->manufacturing_order_station_status_id == 3) {
+            return ManufacturingOrderStation::where('serial_number', $serial_number)
+            ->with(['process', 'duration'])
+            ->get();
         }
         
 
@@ -152,21 +147,33 @@ class ManufacturingOrderStationController extends Controller
                     } 
     
                     if ($kit_serial_result->kit_list_item_serial_number_status_id === 1) {
-                        $kit_serial_result->update([
-                            'kit_list_item_serial_number_status_id' => 2,
-                        ]);
-                        
-                        ManufacturingOrderSerial::create([
-                            'manufacturing_order_process_id' => $process_id,
-                            'serial_number' => $kit_serial
-                        ]);
 
-                        DB::table('manufacturing_order_processes')
+                        $update_quantity = DB::table('manufacturing_order_processes')
                         ->where('id', $process_id)
                         ->where('serial_count', '>', 0)
                         ->update([
                             'serial_count' => DB::raw('serial_count - 1')
                         ]);
+
+                        if ($update_quantity) {
+                            $kit_serial_result->update([
+                                'kit_list_item_serial_number_status_id' => 2,
+                            ]);
+
+                            ManufacturingOrderSerial::create([
+                                'manufacturing_order_process_id' => $process_id,
+                                'serial_number' => $kit_serial
+                            ]);
+                        } else {
+                            return response([
+                                "errors" => [
+                                    "serial_quantity" => [
+                                        "all serial_quantity already scanned!"
+                                    ]
+                                ],
+                                "message" => 'All Serial Quantity already scanned!'
+                            ], 422);
+                        }
 
                         return ManufacturingOrderStation::where('serial_number', $serial_number)
                         ->with(['process', 'duration'])

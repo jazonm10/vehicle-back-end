@@ -9,6 +9,7 @@ use App\Models\ManufacturingOrderSegment;
 use App\Models\ManufacturingOrderStation;
 use App\Models\ManufacturingOrderProcess;
 use App\Models\ManufacturingOrderStationDuration;
+use App\Models\ManufacturingOrderSerial;
 use Illuminate\Http\Request;
 
 use App\Models\KitListItem;
@@ -22,9 +23,38 @@ class ManufacturingOrderController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        //
+        $filter = $request->input('filter');
+        // $bom_item = $request->input('bom_item');
+        
+        $with_segment = $request->input('with_segment');
+        $with_station = $request->input('with_station');
+        $with_process = $request->input('with_process');
+
+        $respond = ManufacturingOrder::where(function ($query) use ($filter) {
+            if ($filter) {
+                $query->where('description', 'like', '%'.$filter.'%');
+            }
+        });
+
+        // if ($bom_item) {
+        //     $respond->where('bom_item', $bom_item);
+        // }
+
+        if ($with_segment) {
+            $respond->with(['segment' => function ($station) use ($with_station, $with_process) {
+                if ($with_station) {
+                    $station->with(['station' => function ($process) use ($with_process) {
+                        if ($with_process) {
+                            $process->with(['process']);
+                        }
+                    }]);
+                }
+            }]);
+        }
+
+        return $respond->paginate($request->input('per_row'));
     }
 
     /**
@@ -294,7 +324,7 @@ class ManufacturingOrderController extends Controller
         ManufacturingOrderStation::truncate();
         ManufacturingOrderProcess::truncate();
         ManufacturingOrderStationDuration::truncate();
-
+        ManufacturingOrderSerial::truncate();
         
         KitList::truncate();
         KitListItem::truncate();
