@@ -71,7 +71,6 @@ class ManufacturingOrderStationController extends Controller
         ->first();
 
         if (!$exist) {
-
             return response([
                 "errors" => [
                     "station_serial_number" => [
@@ -80,9 +79,19 @@ class ManufacturingOrderStationController extends Controller
                 ],
                 "message" => 'Serial number not found in station!'
             ], 422);
+        } else {
+            if ($exist->manufacturing_order_station_status_id == 3) {
+                return response([
+                    "errors" => [
+                        "station_serial_number" => [
+                            "station_serial_number already closed!"
+                        ]
+                    ],
+                    "message" => 'Serial number already closed!'
+                ], 422);
+            }
         }
         
-
 
         $latest = DB::table('manufacturing_order_station_durations')
         ->where('serial_number', $serial_number)
@@ -108,9 +117,14 @@ class ManufacturingOrderStationController extends Controller
                 DB::table('manufacturing_order_station_durations')
                     ->where('id', $latest->id)
                     ->update([
+                        'manufacturing_order_station_status_id' => $status_id,
                         'end_time' => $now,
                         'manage_user_stop' => $manager_user
                     ]);
+
+                ManufacturingOrderStation::find($exist->id)->update([
+                    'manufacturing_order_station_status_id' => $status_id
+                ]);
             }
 
             $process_id = $request->input('process_id');
