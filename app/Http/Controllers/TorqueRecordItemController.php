@@ -31,6 +31,13 @@ class TorqueRecordItemController extends Controller
      *         @OA\Schema(type="string")
      *     ),
      *     @OA\Parameter(
+     *         name="torque_record_id",
+     *         in="query",
+     *         required=false,
+     *         description="Search torque_record_id of the torque tools record item",
+     *         @OA\Schema(type="string")
+     *     ),
+     *     @OA\Parameter(
      *         name="filter_date",
      *         in="query",
      *         required=false,
@@ -50,12 +57,17 @@ class TorqueRecordItemController extends Controller
 
         $filter = $request->input('filter');
         $filter_date = $request->input('filter_date');
+        $torque_record_id = $request->input('torque_record_id');
 
         $respond = TorqueRecordItem::query();
 
         $respond->whereHas('torque_record', function ($query) use ($filter) {
             $query->where('torque_name', 'like', '%'.$filter.'%');
         });
+
+        if ($torque_record_id) {
+            $respond->whereDate('torque_record_id', $torque_record_id);
+        }
 
         if ($filter_date) {
             $respond->whereDate('created_at', $filter_date);

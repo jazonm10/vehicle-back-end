@@ -89,9 +89,7 @@ class TorqueRecordController extends Controller
      *         @OA\JsonContent(
      *             required={"name"},
      *             @OA\Property(property="name", type="string", example="Torque Name"),
-     *             @OA\Property(property="value", type="integer", example="2"),
-     *             @OA\Property(property="min", type="float", example="1.2"),
-     *             @OA\Property(property="max", type="float", example="2.2")
+     *             @OA\Property(property="value", type="integer", example="2")
      *         )
      *     ),
      *     @OA\Response(
