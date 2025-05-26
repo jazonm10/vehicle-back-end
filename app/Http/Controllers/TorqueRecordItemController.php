@@ -35,7 +35,7 @@ class TorqueRecordItemController extends Controller
      *         in="query",
      *         required=false,
      *         description="Search torque_record_id of the torque tools record item",
-     *         @OA\Schema(type="string")
+     *         @OA\Schema(type="integer")
      *     ),
      *     @OA\Parameter(
      *         name="filter_date",
@@ -66,7 +66,7 @@ class TorqueRecordItemController extends Controller
         });
 
         if ($torque_record_id) {
-            $respond->whereDate('torque_record_id', $torque_record_id);
+            $respond->where('torque_record_id', $torque_record_id);
         }
 
         if ($filter_date) {
