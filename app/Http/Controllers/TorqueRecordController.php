@@ -60,7 +60,8 @@ class TorqueRecordController extends Controller
         if ($filter_date) {
             $respond->whereDate('created_at', $filter_date);
         }
-        return $respond->paginate($request->input('per_row'));
+        return $respond->with(['items', 'torque_tool'])
+        ->paginate($request->input('per_row'));
     }
 
     /**
