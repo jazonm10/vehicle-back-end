@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('name')->nullable();
             $table->longtext('description')->nullable();
             $table->boolean('is_serial')->default(false);
+            $table->boolean('is_any')->default(false);
             $table->boolean('is_active')->default(true);
             $table->string('product_code')->nullable();
             $table->integer('order_by_id')->nullable();

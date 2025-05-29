@@ -16,6 +16,7 @@ class ProductSegment extends Model
         'description',
         'is_serial',
         'is_active',
+        'is_any',
         'product_code'
     ];
 

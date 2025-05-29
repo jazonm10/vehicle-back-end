@@ -371,6 +371,8 @@ class KitListController extends Controller implements HasMiddleware
 
     public function generate_serial_key($request)
     {
+    
+        $date = Carbon::now();
         $mo_id = $request->input('mo_id');
         $bom_item = $request->input('bom_item');
         $bom_revision_number = $request->input('bom_revision_number');
@@ -385,12 +387,32 @@ class KitListController extends Controller implements HasMiddleware
         ->first();
 
         for ($i = 0; $i < $order_quantity; $i++) {
+            $mo_product_code = $product->product_code;
+
+            $mo_ref_code = ManufacturingOrder::whereYear('created_at', Carbon::now())
+            ->where('product_ref_code', $mo_product_code)
+            ->orderBy('id', 'desc')
+            ->first();
+
+            $mo_product_count = 0;
+            $mo_product_ref_code = null;
+
+            if (!$mo_ref_code) {
+                $mo_product_count = 1;
+            } else {
+                $mo_product_count = $mo_ref_code->product_ref_count + 1;
+            }
+            $mo_product_ref_code = $mo_product_code . $date->format('y') . chr(64 + $date->format('n')).sprintf("%04s", $mo_product_count);
+            
             $manufacture_order = ManufacturingOrder::create([
                 'manufacturing_order_status_id' => 1,
                 'product_id' => $product->id,
                 'mo_id' => $mo_id,
                 'bom_item' => $bom_item,
                 'bom_revision_number' => $bom_revision_number,
+                'serial_number' => $mo_product_ref_code,
+                'product_ref_code' => $mo_product_code ?? null,
+                'product_ref_count' => $mo_product_count
             ]);
     
             $segment = $product->segment;
@@ -401,43 +423,69 @@ class KitListController extends Controller implements HasMiddleware
                     'manufacturing_order_segment_status_id' => 1,
                     'name' => $segment_value['name']
                 ]);
+                $is_any = $segment_value['is_any'];
                 $station = $segment_value['station'];
                 foreach ($station as $station_key=>$station_value) {
     
                     $ref_code = ManufacturingOrderStation::whereYear('created_at', Carbon::now())
-                    ->where('is_serial', 1)
+                    // ->where('is_serial', 1)
                     ->where('product_ref_code', $station_value['product_code'])
                     ->orderBy('id', 'desc')
                     ->first();
     
                     $count = 1;
-                    if (!$ref_code) {
-                        $count = 1;
-                    } else {
-                        $count = $ref_code->product_ref_count + 1;
-                    }
-    
-                    $date = Carbon::now();
                     
                     $product_code = '';
                     $product_ref_code = '';
-                    
-                    $is_serial = $station_value['is_serial'];
-                    if ($is_serial) {
-                        $product_code = $station_value['product_code'];
-                        $product_ref_code = $product_code . $date->format('y') . chr(64 + $date->format('n')).sprintf("%04s", $count);
+
+                    if ($is_any) {
+                        
+                        if (!$ref_code) {
+                            $count = 1;
+                        } else {
+                            $count = $ref_code->product_ref_count + 1;
+                        }
+
+                        $is_serial = $station_value['is_serial'];
+                        if ($is_serial) {
+                            $product_code = $station_value['product_code'];
+                            $product_ref_code = $product_code . $date->format('y') . chr(64 + $date->format('n')).sprintf("%04s", $count);
+                        }
+
+                        $station_result = ManufacturingOrderStation::create([
+                            'manufacturing_order_segment_id' => $segment_result->id,
+                            'manufacturing_order_station_status_id' => 1,
+                            'mo_id' => $mo_id,
+                            'name' => $station_value['name'],
+                            'product_ref_code' => $product_code,
+                            'product_ref_count' => $count, // 1
+                            'is_serial' => $station_value['is_serial'] ?? 0,
+                            'serial_number' => $product_ref_code
+                        ]);
+                    } else {
+                        $station_result = ManufacturingOrderStation::create([
+                            'manufacturing_order_segment_id' => $segment_result->id,
+                            'manufacturing_order_station_status_id' => 1,
+                            'mo_id' => $mo_id,
+                            'name' => $station_value['name'],
+                            'product_ref_code' => $mo_product_code,
+                            'product_ref_count' => $mo_product_count, // 1
+                            'is_serial' => $station_value['is_serial'] ?? 0,
+                            'serial_number' => $mo_product_ref_code
+                        ]);
                     }
+                    
     
-                    $station_result = ManufacturingOrderStation::create([
-                        'manufacturing_order_segment_id' => $segment_result->id,
-                        'manufacturing_order_station_status_id' => 1,
-                        'mo_id' => $mo_id,
-                        'name' => $station_value['name'],
-                        'product_ref_code' => $product_code,
-                        'product_ref_count' => $count, // 1
-                        'is_serial' => $station_value['is_serial'] ?? 0,
-                        'serial_number' => $product_ref_code
-                    ]);
+                    // $station_result = ManufacturingOrderStation::create([
+                    //     'manufacturing_order_segment_id' => $segment_result->id,
+                    //     'manufacturing_order_station_status_id' => 1,
+                    //     'mo_id' => $mo_id,
+                    //     'name' => $station_value['name'],
+                    //     'product_ref_code' => $product_code,
+                    //     'product_ref_count' => $count, // 1
+                    //     'is_serial' => $station_value['is_serial'] ?? 0,
+                    //     'serial_number' => $product_ref_code
+                    // ]);
     
                     $process = $station_value['process'];
                     foreach ($process as $process_key=>$process_value) {

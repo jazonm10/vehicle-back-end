@@ -13,7 +13,8 @@ class Product extends Model
     protected $fillable = [
         'bom_item',
         'description',
-        'bom_revision_number'
+        'bom_revision_number',
+        'product_code'
     ];
 
     public function segment()

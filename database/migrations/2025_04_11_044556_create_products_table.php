@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('bom_item');
             $table->string('description')->nullable();
             $table->string('bom_revision_number')->nullable();
+            $table->string('product_code')->nullable();
             $table->timestamps();
         });
     }

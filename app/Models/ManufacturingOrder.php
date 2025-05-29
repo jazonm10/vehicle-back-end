@@ -16,7 +16,9 @@ class ManufacturingOrder extends Model
         'product_id',
         'mo_id',
         'bom_item',
-        'bom_revision_number'
+        'bom_revision_number',
+        'product_ref_code',
+        'product_ref_count'
     ];
 
     public function segment()

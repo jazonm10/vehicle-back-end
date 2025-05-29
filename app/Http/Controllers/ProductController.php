@@ -132,10 +132,15 @@ class ProductController extends Controller implements HasMiddleware
         $fields = $request->validate([
             'description' => 'required',
             'bom_item' => 'required',
-            'bom_revision_number' => 'required'
+            'bom_revision_number' => 'required',
         ]);
 
-        $result = Product::create($fields);
+        $result = Product::create([
+            'description' => $request->description,
+            'bom_item' => $request->bom_item,
+            'bom_revision_number' => $request->bom_revision_number,
+            'product_code' => $request->product_code
+        ]);
 
         if ($result) {
             return response($result, 201);
