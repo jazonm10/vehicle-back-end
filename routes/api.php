@@ -94,6 +94,7 @@ Route::apiResource('product-segment-process', ProductSegmentProcessController::c
 
 Route::apiResource('manufacuring-order', ManufacturingOrderController::class);
 
+
 Route::get('/mo-clean', [ManufacturingOrderController::class, 'clean']);
 
 Route::post('/scan-mo', [ManufacturingOrderController::class, 'scan']);

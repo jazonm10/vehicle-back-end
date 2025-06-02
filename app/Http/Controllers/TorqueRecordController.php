@@ -90,7 +90,7 @@ class TorqueRecordController extends Controller
      *         @OA\JsonContent(
      *             required={"name"},
      *             @OA\Property(property="name", type="string", example="Torque Name"),
-     *             @OA\Property(property="value", type="integer", example="2")
+     *             @OA\Property(property="value", type="array", example="[]")
      *         )
      *     ),
      *     @OA\Response(
@@ -126,6 +126,9 @@ class TorqueRecordController extends Controller
             ->orderByDesc('id')
             ->first();
 
+            $numbers = $value;
+            $average = array_sum($numbers) / count($numbers);
+
             if (!$torque_records_exist) {
                 $torque_records = new TorqueRecord([
                     'torque_id' => $torque_tools->id,
@@ -138,7 +141,8 @@ class TorqueRecordController extends Controller
                     'torque_record_id' => $torque_records->id,
                     'min' => $torque_tools->min,
                     'max' => $torque_tools->max,
-                    'value' => $value
+                    'value' => json_encode($value),
+                    'average' => $average
                 ]);
                 return TorqueRecord::where('torque_records.id', $torque_records->id)
                 ->with(['torque_tool', 'items'])->get();
@@ -147,7 +151,8 @@ class TorqueRecordController extends Controller
                     'torque_record_id' => $torque_records_exist->id,
                     'min' => $torque_tools->min,
                     'max' => $torque_tools->max,
-                    'value' => $value
+                    'value' => json_encode($value),
+                    'average' => $average
                 ]);
                 return TorqueRecord::where('torque_records.id', $torque_records_exist->id)
                 ->with(['torque_tool', 'items'])->get();

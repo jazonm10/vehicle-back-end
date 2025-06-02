@@ -16,12 +16,57 @@ use App\Models\KitListItem;
 use App\Models\KitListItemLog;
 use App\Models\KitItemSerialNumber;
 
+
+use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
+
 use Carbon\Carbon;
 
-class ManufacturingOrderController extends Controller
+class ManufacturingOrderController extends Controller implements HasMiddleware
 {
+    public static function middleware () 
+    {
+        return [
+            new Middleware('auth:sanctum', except: ['index'])
+        ];
+    }
     /**
-     * Display a listing of the resource.
+     * Get all manufacture order
+     * 
+     * @OA\Get(
+     *     path="/api/manufacuring-order",
+     *     summary="",
+     *     tags={"Manufacture Order"},
+     *     @OA\Parameter(
+     *         name="filter",
+     *         in="query",
+     *         required=false,
+     *         description="Search name of the manufacture order",
+     *         @OA\Schema(type="string")
+     *     ),
+     *     @OA\Parameter(
+     *         name="with_segment",
+     *         in="query",
+     *         required=false,
+     *         description="manufacture order with segment",
+     *         @OA\Schema(type="integer")
+     *     ),
+     *     @OA\Parameter(
+     *         name="with_station",
+     *         in="query",
+     *         required=false,
+     *         description="segment with station - prerequiste for with_segment",
+     *         @OA\Schema(type="integer")
+     *     ),
+     *     @OA\Parameter(
+     *         name="with_process",
+     *         in="query",
+     *         required=true,
+     *         description="station with process - prerequiste for with_station",
+     *         @OA\Schema(type="integer")
+     *     ),
+     *     @OA\Response(response=200, description="Successful operation"),
+     * )
      */
     public function index(Request $request)
     {

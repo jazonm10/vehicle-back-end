@@ -121,6 +121,13 @@ class ManufacturingOrderStationController extends Controller
                 ManufacturingOrderStation::find($exist->id)->update([
                     'manufacturing_order_station_status_id' => $status_id
                 ]);
+
+                if ($status_id === 3) {
+                    ManufacturingOrderStation::where('serial_number', $serial_number)
+                    ->update([
+                        'manufacturing_order_station_status_id' => 2
+                    ]);
+                }
             }
 
             $process_id = $request->input('process_id');

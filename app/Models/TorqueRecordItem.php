@@ -14,7 +14,8 @@ class TorqueRecordItem extends Model
         'torque_record_id',
         'min',
         'max',
-        'value'
+        'value',
+        'average'
     ];
 
     public function torque_record()
