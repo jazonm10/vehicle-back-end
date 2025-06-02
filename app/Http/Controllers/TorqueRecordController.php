@@ -189,7 +189,7 @@ class TorqueRecordController extends Controller
      */
     public function show($id)
     {
-        $result = TorqueRecord::find($id)->with(['items', 'torque_tool']);
+        $result = TorqueRecord::with(['items', 'torque_tool'])->find($id);
         
         if (!$result) {
             return response()->json(['message' => 'Data not found'], 404);
