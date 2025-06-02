@@ -88,9 +88,9 @@ class TorqueRecordController extends Controller
      *     @OA\RequestBody(
      *         required=true,
      *         @OA\JsonContent(
-     *             required={"name"},
+     *             required={"name", "value"},
      *             @OA\Property(property="name", type="string", example="Torque Name"),
-     *             @OA\Property(property="value", type="array", example="[]")
+     *             @OA\Property(property="value", type="array", @OA\Items(type="string"), example={"1.5", "2.2", "2.0"})
      *         )
      *     ),
      *     @OA\Response(
@@ -189,7 +189,7 @@ class TorqueRecordController extends Controller
      */
     public function show($id)
     {
-        $result = TorqueRecord::find($id);
+        $result = TorqueRecord::find($id)->with(['items', 'torque_tool']);
         
         if (!$result) {
             return response()->json(['message' => 'Data not found'], 404);
