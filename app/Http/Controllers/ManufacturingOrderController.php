@@ -38,6 +38,13 @@ class ManufacturingOrderController extends Controller implements HasMiddleware
      *     summary="",
      *     tags={"Manufacture Order"},
      *     @OA\Parameter(
+     *         name="mo_id",
+     *         in="query",
+     *         required=false,
+     *         description="Search mo_id of the manufacture order",
+     *         @OA\Schema(type="string")
+     *     ),
+     *     @OA\Parameter(
      *         name="filter",
      *         in="query",
      *         required=false,
@@ -72,6 +79,8 @@ class ManufacturingOrderController extends Controller implements HasMiddleware
     {
         $filter = $request->input('filter');
         // $bom_item = $request->input('bom_item');
+
+        $mo_id = $request->input('mo_id');
         
         $with_segment = $request->input('with_segment');
         $with_station = $request->input('with_station');
@@ -83,9 +92,9 @@ class ManufacturingOrderController extends Controller implements HasMiddleware
             }
         });
 
-        // if ($bom_item) {
-        //     $respond->where('bom_item', $bom_item);
-        // }
+        if ($mo_id) {
+            $respond->where('mo_id', $mo_id);
+        }
 
         if ($with_segment) {
             $respond->with(['segment' => function ($station) use ($with_station, $with_process) {
