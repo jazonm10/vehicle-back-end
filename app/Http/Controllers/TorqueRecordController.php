@@ -105,11 +105,15 @@ class TorqueRecordController extends Controller
      */
     public function scan(Request $request)
     {
-        $fields = $request->validate([
-            'name' => 'required:max:255',
-            'value' => 'required|array',
-            'value.*' => 'required|numeric'
-        ]);
+        // $fields = $request->validate([
+        //     'name' => 'required:max:255',
+        //     'value' => 'required|array',
+        //     'value.*' => 'required|numeric'
+        // ]);
+
+        $rules = [
+            'name' => 'required|string|max:255',
+        ];
 
         $name = $request->input('name');
         $value = $request->input('value');
@@ -120,6 +124,13 @@ class TorqueRecordController extends Controller
         if (!$torque_tools) {
             return response()->json(['message' => 'Torque tools not found'], 422);
         }
+
+        if (!empty($value)) {
+            $rules['value'] = 'array';
+            $rules['value.*'] = 'required|numeric';
+        }
+
+        $fields = $request->validate($rules);
 
         if ($value) {
             $torque_records_exist = DB::table('torque_records')
