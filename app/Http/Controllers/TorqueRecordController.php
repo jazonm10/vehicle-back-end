@@ -106,7 +106,8 @@ class TorqueRecordController extends Controller
     public function scan(Request $request)
     {
         $fields = $request->validate([
-            'name' => 'required:max:255'
+            'name' => 'required:max:255',
+            'value' => 'required|json'
         ]);
 
         $name = $request->input('name');
