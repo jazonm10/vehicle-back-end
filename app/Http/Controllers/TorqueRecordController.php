@@ -127,7 +127,7 @@ class TorqueRecordController extends Controller
 
         if (!empty($value)) {
             $rules['value'] = 'array';
-            $rules['value.*'] = 'required|numeric';
+            $rules['value.*'] = 'required|numeric|min:1';
         }
 
         $fields = $request->validate($rules);
