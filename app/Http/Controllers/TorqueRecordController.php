@@ -107,7 +107,8 @@ class TorqueRecordController extends Controller
     {
         $fields = $request->validate([
             'name' => 'required:max:255',
-            'value' => 'required|json'
+            'value' => 'required|array',
+            'value.*' => 'required|numeric'
         ]);
 
         $name = $request->input('name');
