@@ -16,6 +16,7 @@ class ProductSegmentProcess extends Model
         'description',
         'is_serial',
         'is_active',
+        'is_kit_list',
         'serial_quantity',
         'ipn_number'
     ];

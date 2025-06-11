@@ -138,8 +138,18 @@ class ManufacturingOrderStationController extends Controller
 
                 if ($kit_serial) {
 
+                    $process = ManufacturingOrderProcess::find($process_id);
+                    // return [
+                    //     $process, $exist
+                    // ];
+
                     $kit_serial_result = KitItemSerialNumber::where('kit_list_part_serial_number', $kit_serial)
                     ->whereIn('kit_list_item_serial_number_status_id', [1, 2])
+                    ->whereHas('kit_list_item', function ($query) use ($process, $exist) {
+                        $query->where('ipn', $process->ipn_number);
+                        $query->where('mo_id', $exist->mo_id);
+                    })
+                    ->with(['kit_list_item'])
                     ->first();
 
                     if (!$kit_serial_result) {
@@ -149,7 +159,7 @@ class ManufacturingOrderStationController extends Controller
                                     "kit_serial not found!"
                                 ]
                             ],
-                            "message" => 'Check kit_serial not found, please check kit list!'
+                            "message" => 'Check kit_serial not found in , please check kit list!'
                         ], 422);
                     } 
     

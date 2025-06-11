@@ -3,6 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\TorqueTool;
+use App\Models\TorqueRecord;
+use App\Models\TorqueRecordItem;
+use App\Models\TorqueLog;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
 
@@ -15,7 +18,7 @@ class TorqueToolController extends Controller
     public static function middleware () 
     {
         return [
-            new Middleware('auth:sanctum', except: [])
+            new Middleware('auth:sanctum', except: ['clean'])
         ];
     }
 
@@ -99,6 +102,14 @@ class TorqueToolController extends Controller
         } else {
             return response('Their seems to be a problem, with the request.', 500);
         }
+    }
+
+    public function clean()
+    {
+        TorqueTool::truncate();
+        TorqueRecord::truncate();
+        TorqueRecordItem::truncate();
+        TorqueLog::truncate();
     }
 
     /**

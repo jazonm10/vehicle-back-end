@@ -96,6 +96,7 @@ Route::apiResource('manufacuring-order', ManufacturingOrderController::class);
 
 
 Route::get('/mo-clean', [ManufacturingOrderController::class, 'clean']);
+Route::get('/torque-clean', [TorqueToolController::class, 'clean']);
 
 Route::post('/scan-mo', [ManufacturingOrderController::class, 'scan']);
 Route::post('/scan-serial', [ManufacturingOrderStationController::class, 'scan']);
