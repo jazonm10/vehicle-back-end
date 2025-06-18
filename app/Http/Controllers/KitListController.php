@@ -333,17 +333,17 @@ class KitListController extends Controller implements HasMiddleware
                     ]);
 
 
-                    $mo_quantity = (int) $value["mo_quantity"];
+                    // $mo_quantity = (int) $value["mo_quantity"];
 
-                    for ($i = 0; $i < $mo_quantity; $i++) {
+                    // for ($i = 0; $i < $mo_quantity; $i++) {
                         
-                        KitItemSerialNumber::create([
-                            'kit_list_item_id' => $res_item->id,
-                            'kit_list_item_serial_number_status_id' => 1,
-                            'kit_list_part_serial_number' => $this->generateSerial(),
-                            'is_scan' => 1
-                        ]);
-                    }
+                    //     KitItemSerialNumber::create([
+                    //         'kit_list_item_id' => $res_item->id,
+                    //         'kit_list_item_serial_number_status_id' => 1,
+                    //         'kit_list_part_serial_number' => $this->generateSerial(),
+                    //         'is_scan' => 1
+                    //     ]);
+                    // }
 
                     KitListItemLog::create([
                         'kit_list_item_id' => $result['id'],
@@ -423,7 +423,7 @@ class KitListController extends Controller implements HasMiddleware
                     'manufacturing_order_segment_status_id' => 1,
                     'name' => $segment_value['name']
                 ]);
-                $is_any = $segment_value['is_any'];
+                // $is_any = $segment_value['is_any'];
                 $station = $segment_value['station'];
                 foreach ($station as $station_key=>$station_value) {
     
@@ -438,7 +438,8 @@ class KitListController extends Controller implements HasMiddleware
                     $product_code = '';
                     $product_ref_code = '';
 
-                    if ($is_any) {
+                    $segment_id = $segment_value['id'];
+                    if ($segment_id == 1) {
                         
                         if (!$ref_code) {
                             $count = 1;
