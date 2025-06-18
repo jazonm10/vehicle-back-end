@@ -438,8 +438,8 @@ class KitListController extends Controller implements HasMiddleware
                     $product_code = '';
                     $product_ref_code = '';
 
-                    $segment_id = $segment_value['id'];
-                    if ($segment_id == 1) {
+                    // $segment_id = $segment_value['id'];
+                    if ($segment_key == 0) {
                         
                         if (!$ref_code) {
                             $count = 1;
