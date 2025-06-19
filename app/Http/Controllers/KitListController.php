@@ -198,17 +198,17 @@ class KitListController extends Controller implements HasMiddleware
                     ]);
 
                     // auto generate kit serial
-                    // $mo_quantity = (int) $value["mo_quantity"];
+                    $mo_quantity = (int) $value["mo_quantity"];
 
-                    // for ($i = 0; $i < $mo_quantity; $i++) {
+                    for ($i = 0; $i < $mo_quantity; $i++) {
                         
-                    //     KitItemSerialNumber::create([
-                    //         'kit_list_item_id' => $res_item->id,
-                    //         'kit_list_item_serial_number_status_id' => 1,
-                    //         'kit_list_part_serial_number' => $this->generateSerial(),
-                    //         'is_scan' => 1
-                    //     ]);
-                    // }
+                        KitItemSerialNumber::create([
+                            'kit_list_item_id' => $res_item->id,
+                            'kit_list_item_serial_number_status_id' => 1,
+                            'kit_list_part_serial_number' => $this->generateSerial(),
+                            'is_scan' => 1
+                        ]);
+                    }
 
                     KitListItemLog::create([
                         'kit_list_item_id' => $result['id'],
@@ -495,6 +495,7 @@ class KitListController extends Controller implements HasMiddleware
                             'manufacturing_order_process_status_id' => 1,
                             'name' => $process_value['name'],
                             'ipn_number' => $process_value['ipn_number'],
+                            'is_kit_list' => $process_value['is_kit_list'],
                             'serial_quantity' => $process_value['serial_quantity'],
                             'serial_count' => $process_value['serial_quantity']
                         ]);

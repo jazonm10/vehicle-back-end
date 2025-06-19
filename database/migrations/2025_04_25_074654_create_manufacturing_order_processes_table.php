@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('ipn_number')->nullable();
             $table->integer('serial_quantity')->nullable();
             $table->integer('serial_count')->nullable();
+            $table->boolean('is_kit_list')->default(true);
             $table->timestamps();
         });
     }
