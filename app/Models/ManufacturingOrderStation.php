@@ -14,6 +14,7 @@ class ManufacturingOrderStation extends Model
         'manufacturing_order_segment_id',
         'manufacturing_order_sequence_number',
         'manufacturing_order_station_status_id',
+        'sequence_number',
         'name',
         'product_ref_code',
         'product_ref_count',
