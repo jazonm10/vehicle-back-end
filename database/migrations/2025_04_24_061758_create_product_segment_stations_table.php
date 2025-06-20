@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('product_segment_stations', function (Blueprint $table) {
             $table->id();
+            $table->integer('sequence_number')->default(0);
             $table->integer('product_segment_id');
             $table->string('name')->nullable();
             $table->longtext('description')->nullable();

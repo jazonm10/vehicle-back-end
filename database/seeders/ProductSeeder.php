@@ -27,8 +27,9 @@ class ProductSeeder extends Seeder
         foreach ($product as $key=>$value) {
             $product_template = Product::create([
                 'description' => $value['description'],
-                'bom_item' => ' 201-0246-01',
-                'bom_revision_number' => ''
+                'bom_item' => '201-0246-0' . ($key + 1),
+                'product_code' => $value['product_code'],
+                'bom_revision_number' => '01'
             ]);
 
             $segment = $value['segment'];
@@ -36,24 +37,31 @@ class ProductSeeder extends Seeder
             foreach ($segment as $key=>$val) {
                 $product_segment = ProductSegment::create([
                     'product_id' => $product_template->id,
-                    'name' => $val['name']
+                    'name' => $val['name'],
+                    'sequence_number' => $key
                 ]);
 
                 $station = $val['station'];
-                foreach ($station as $key=>$valStation) {
+                foreach ($station as $valKey=>$valStation) {
                     $product_station = ProductSegmentStation::create([
                         'product_segment_id' => $product_segment->id,
                         'name' => $valStation['name'],
-                        'description' => ''
+                        'product_code' => $valStation['product_code'],
+                        'description' => '',
+                        'is_serial' => $valStation['product_code'] ? 1 : 0,
+                        'sequence_number' => $valKey
                     ]);
                     $process = $valStation['process'];
                     foreach ($process as $key=>$v) {
                         $product_process = ProductSegmentProcess::create([
                             'product_segment_station_id' => $product_station->id,
-                            'name' => $v,
+                            'name' => $v['name'],
+                            'ipn_number' => $v['ipn'],
+                            'serial_quantity' => $v['serial_quantity'],
+                            'is_kit_list' => $v['is_kit_list'] ?? 0,
+                            'name' => $v['name'],
                             'description' => '',
-                            'is_active' => 0,
-                            'serial_quantity' => 0
+                            'is_active' => 1
                         ]);
                     }
                 }

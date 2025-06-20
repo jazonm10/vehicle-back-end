@@ -13,7 +13,9 @@ return new class extends Migration
     {
         Schema::create('manufacturing_order_stations', function (Blueprint $table) {
             $table->id();
+            $table->integer('sequence_number');
             $table->integer('manufacturing_order_segment_id');
+            $table->integer('manufacturing_order_sequence_number');
             $table->integer('manufacturing_order_station_status_id');
             $table->string('name')->nullable();
             $table->string('product_ref_code')->nullable();

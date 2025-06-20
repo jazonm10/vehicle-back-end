@@ -11,6 +11,7 @@ class ProductSegment extends Model
     use HasFactory;
 
     protected $fillable = [
+        'sequence_number',
         'product_id',
         'name',
         'description',

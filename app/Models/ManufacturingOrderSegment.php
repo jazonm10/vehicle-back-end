@@ -11,6 +11,7 @@ class ManufacturingOrderSegment extends Model
     use HasFactory;
     
     protected $fillable = [
+        'sequence_number',
         'manufacturing_order_id',
         'manufacturing_order_segment_status_id',
         'name'

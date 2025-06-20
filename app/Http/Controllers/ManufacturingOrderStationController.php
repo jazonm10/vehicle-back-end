@@ -62,8 +62,12 @@ class ManufacturingOrderStationController extends Controller
         $serial_number = $request->input('serial_number');
         $status_id = $request->input('status_id');
         $manage_user = $request->input('manage_user');
+
+        // pre-assy
         $station = $request->input('station');
         $station_id = $request->input('station_id');
+        $sequence_number = $request->input('sequence_number');
+
 
         $now = Carbon::now();
 
@@ -75,7 +79,7 @@ class ManufacturingOrderStationController extends Controller
             // ->get();
             $exist = ManufacturingOrderStation::where('serial_number', $serial_number)
                 ->with(['process', 'duration'])
-                ->get();
+                ->first();
 
             if (!$exist) {
                 return response([
@@ -88,7 +92,16 @@ class ManufacturingOrderStationController extends Controller
                 ], 422);
             }
 
-            return $exist;
+            if (is_numeric($sequence_number)) {
+                return ManufacturingOrderStation::where('mo_id', $exist->mo_id)
+                    ->when($sequence_number, fn($q) => $q->where('sequence_number', $sequence_number))
+                    ->where('manufacturing_order_station_status_id', 3)
+                    ->with(['process', 'duration'])
+                    ->get();
+            }
+            return ManufacturingOrderStation::where('serial_number', $serial_number)
+            ->with(['process', 'duration'])
+            ->get();
         }
 
         // $exist = DB::table('manufacturing_order_stations')
@@ -146,12 +159,13 @@ class ManufacturingOrderStationController extends Controller
         } elseif ($latest && !$latest->end_time) {
             // Record exists with start_time only: update end_time
             if ($status_id) {
+                $employee_rfid = $request->input('employee_rfid');
                 DB::table('manufacturing_order_station_durations')
                     ->where('id', $latest->id)
                     ->update([
                         'manufacturing_order_station_status_id' => $status_id,
                         'end_time' => $now,
-                        'manage_user_stop' => $manage_user
+                        'manage_user_stop' => $employee_rfid
                     ]);
 
                 // update closed or abi    
@@ -162,7 +176,7 @@ class ManufacturingOrderStationController extends Controller
                 if ($status_id === 3) {
                     ManufacturingOrderStation::where('serial_number', $serial_number)
                     ->update([
-                        'manufacturing_order_station_status_id' => 2
+                        'manufacturing_order_station_status_id' => 3
                     ]);
                 }
             }

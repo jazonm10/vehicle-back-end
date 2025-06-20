@@ -53,6 +53,7 @@ class ProductSegmentProcessController extends Controller
         $result = ProductSegmentProcess::create([
             'product_segment_station_id' => $request->product_segment_station_id,
             'name' => $request->name,
+            'ipn_number' => $request->ipn_number,
             'description' => $request->description,
             'serial_quantity' => $request->serial_quantity,
             'product_code' => $request->product_code,

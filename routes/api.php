@@ -92,6 +92,10 @@ Route::apiResource('product-segment', ProductSegmentController::class);
 Route::apiResource('product-segment-station', ProductSegmentStationController::class);
 Route::apiResource('product-segment-process', ProductSegmentProcessController::class);
 
+Route::prefix('product-segment')->group(function () {
+    Route::post('/sequence', [ProductSegmentController::class, 'sequence']);
+});
+
 Route::apiResource('manufacuring-order', ManufacturingOrderController::class);
 
 
