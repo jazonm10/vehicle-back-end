@@ -121,6 +121,7 @@ class KitListController extends Controller implements HasMiddleware
         }
 
         $product = Product::where('bom_item', $request->input('bom_item'))
+        ->where('bom_revision_number', $request->input('bom_revision_number'))
         ->with(['segment' => function ($query) {
             $query->with(['station' => function ($query) {
                 $query->with(['process']);
