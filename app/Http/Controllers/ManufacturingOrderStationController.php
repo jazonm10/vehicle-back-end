@@ -59,6 +59,7 @@ class ManufacturingOrderStationController extends Controller
      */
     public function scan(Request $request)
     {
+
         $serial_number = $request->input('serial_number');
         $status_id = $request->input('status_id');
         $manage_user = $request->input('manage_user');
@@ -160,11 +161,37 @@ class ManufacturingOrderStationController extends Controller
             // Record exists with start_time only: update end_time
             if ($status_id) {
                 $employee_rfid = $request->input('employee_rfid');
+                if ($status_id === 3) {
+                    if (!$employee_rfid) {
+                        return response([
+                            "errors" => [
+                                "employee_rfid" => [
+                                    "employee_rfid is required!"
+                                ]
+                            ],
+                            "message" => 'Employee rfid is required!'
+                        ], 422);
+                    }
+                }
+                $remarks = $request->input('remarks'); // if abi
+                if ($remarks === 2) {
+                    if (!$employee_rfid) {
+                        return response([
+                            "errors" => [
+                                "remarks" => [
+                                    "remarks is required!"
+                                ]
+                            ],
+                            "message" => 'Remarks is required!'
+                        ], 422);
+                    }
+                }
                 DB::table('manufacturing_order_station_durations')
                     ->where('id', $latest->id)
                     ->update([
                         'manufacturing_order_station_status_id' => $status_id,
                         'end_time' => $now,
+                        'remarks' => $remarks,
                         'manage_user_stop' => $employee_rfid
                     ]);
 

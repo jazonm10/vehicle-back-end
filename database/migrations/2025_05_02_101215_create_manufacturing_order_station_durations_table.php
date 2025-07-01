@@ -19,8 +19,8 @@ return new class extends Migration
             $table->timestamp('start_time')->nullable();
             $table->timestamp('end_time')->nullable();
             $table->longtext('remarks')->nullable();
-            $table->integer('manage_user_start')->nullable();
-            $table->integer('manage_user_stop')->nullable();
+            $table->string('manage_user_start')->nullable();
+            $table->string('manage_user_stop')->nullable();
             $table->timestamps();
         });
     }
