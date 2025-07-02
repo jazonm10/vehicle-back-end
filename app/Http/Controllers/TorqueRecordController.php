@@ -117,6 +117,7 @@ class TorqueRecordController extends Controller
 
         $name = $request->input('name');
         $value = $request->input('value');
+        $remarks = $request->input('remarks');
 
         $torque_tools = TorqueTool::where('name', $name)
         ->first();
@@ -155,7 +156,7 @@ class TorqueRecordController extends Controller
                     'min' => $torque_tools->min,
                     'max' => $torque_tools->max,
                     'value' => json_encode($value),
-                    'average' => $average
+                    'remarks' => $remarks
                 ]);
                 return TorqueRecord::where('torque_records.id', $torque_records->id)
                 ->with(['torque_tool', 'items'])->get();
@@ -165,7 +166,7 @@ class TorqueRecordController extends Controller
                     'min' => $torque_tools->min,
                     'max' => $torque_tools->max,
                     'value' => json_encode($value),
-                    'average' => $average
+                    'remarks' => $remarks
                 ]);
                 return TorqueRecord::where('torque_records.id', $torque_records_exist->id)
                 ->with(['torque_tool', 'items'])->get();
