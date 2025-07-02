@@ -223,13 +223,13 @@ class TorqueRecordController extends Controller
      */
     public function update(Request $request, TorqueRecord $torqueRecord)
     {
-        // $result = TorqueRecord::find($torqueRecord->id);
-        // $result->update($request->all());
-        // if ($result) {
-        //     return response($result, 201);
-        // } else {
-        //     return response('Their seems to be a problem, with the request.', 500);
-        // }
+        $result = TorqueRecord::find($torqueRecord->id);
+        $result->update($request->all());
+        if ($result) {
+            return response($result, 201);
+        } else {
+            return response('Their seems to be a problem, with the request.', 500);
+        }
     }
 
     /**
