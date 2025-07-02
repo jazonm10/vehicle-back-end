@@ -96,7 +96,7 @@ class ManufacturingOrderStationController extends Controller
             if (is_numeric($sequence_number)) {
                 return ManufacturingOrderStation::where('mo_id', $exist->mo_id)
                     ->when($sequence_number, fn($q) => $q->where('sequence_number', $sequence_number))
-                    ->where('manufacturing_order_station_status_id', 3)
+                    // ->where('manufacturing_order_station_status_id', 3)
                     ->with(['process', 'duration'])
                     ->get();
             }
