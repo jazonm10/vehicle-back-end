@@ -17,7 +17,8 @@ return new class extends Migration
             $table->decimal('min', 4, 2)->nullable();
             $table->decimal('max', 4, 2)->nullable();
             $table->json('value')->nullable();
-            $table->decimal('average', 4, 2)->nullable();
+            // $table->decimal('average', 4, 2)->nullable();
+            $table->longtext('remarks')->nullable();
             $table->timestamps();
         });
     }
