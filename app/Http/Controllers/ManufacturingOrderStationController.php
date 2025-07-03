@@ -118,6 +118,34 @@ class ManufacturingOrderStationController extends Controller
             ], 422);
         }
 
+        
+
+        if ($station_id) {
+            // return $exist->sequence_number;
+            $pendingPrevious = ManufacturingOrderStation::where('serial_number', $serial_number)
+            ->where('manufacturing_order_segment_id', $exist->manufacturing_order_segment_id)
+            ->where('sequence_number', '<', $exist->sequence_number)
+            ->where('manufacturing_order_station_status_id', '!=', 3)
+            ->with(['process', 'duration'])
+            ->orderBy('id', 'desc')
+            ->first();
+
+            if ($pendingPrevious) {
+                return response([
+                    "errors" => [
+                        "station_serial_number" => [
+                            "station_serial_number not found!"
+                        ]
+                    ],
+                    "message" => "Cannot proceed: previous child ID {$pendingPrevious->serial_number} is still pending.",
+                    "data" => $pendingPrevious
+                ], 422);
+            }
+            // return $pendingPrevious;
+        }
+
+        // return "stop";
+
         if ($exist->manufacturing_order_station_status_id == 3) {
             return ManufacturingOrderStation::where('serial_number', $serial_number)
             ->when($station_id, fn($q) => $q->where('id', $station_id))
