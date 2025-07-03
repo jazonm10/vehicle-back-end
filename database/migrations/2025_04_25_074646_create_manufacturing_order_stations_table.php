@@ -23,6 +23,8 @@ return new class extends Migration
             $table->boolean('is_serial')->default(true);
             $table->string('mo_id')->nullable();
             $table->string('serial_number')->nullable();
+            $table->string('top_level_serial_number')->nullable();
+            $table->integer('assign_process_id')->nullable();
             $table->timestamps();
         });
     }

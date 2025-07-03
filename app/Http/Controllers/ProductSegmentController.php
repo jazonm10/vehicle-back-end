@@ -83,7 +83,7 @@ class ProductSegmentController extends Controller
 
             $result = ProductSegment::find($value['id']);
             $result->update([
-                'sequence_number' => $value['sequence_number']
+                'sequence_number' => $value['sequence_number'] + 1
             ]);
         }
 

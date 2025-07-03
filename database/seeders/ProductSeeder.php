@@ -38,7 +38,7 @@ class ProductSeeder extends Seeder
                 $product_segment = ProductSegment::create([
                     'product_id' => $product_template->id,
                     'name' => $val['name'],
-                    'sequence_number' => $key
+                    'sequence_number' => $key + 1
                 ]);
 
                 $station = $val['station'];
@@ -49,7 +49,7 @@ class ProductSeeder extends Seeder
                         'product_code' => $valStation['product_code'],
                         'description' => '',
                         'is_serial' => $valStation['product_code'] ? 1 : 0,
-                        'sequence_number' => $valKey
+                        'sequence_number' => $valKey + 1
                     ]);
                     $process = $valStation['process'];
                     foreach ($process as $key=>$v) {

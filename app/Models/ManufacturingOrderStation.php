@@ -20,7 +20,9 @@ class ManufacturingOrderStation extends Model
         'product_ref_count',
         'is_serial',
         'mo_id',
-        'serial_number'
+        'serial_number',
+        'top_level_serial_number',
+        'assign_process_id'
     ];
 
     public function process()

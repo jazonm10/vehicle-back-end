@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ManufacturingOrderSegment;
 use App\Models\ManufacturingOrderStation;
 use App\Models\ManufacturingOrderStationDuration;
 use App\Models\ManufacturingOrderSerial;
@@ -74,10 +75,6 @@ class ManufacturingOrderStationController extends Controller
 
         // check all station via serial number && station = true
         if ($station) {
-            // $exist = DB::table('manufacturing_order_stations')
-            // ->where('serial_number', $serial_number)
-            // // ->orderByAsc('id')
-            // ->get();
             $exist = ManufacturingOrderStation::where('serial_number', $serial_number)
                 ->with(['process', 'duration'])
                 ->first();
@@ -94,9 +91,9 @@ class ManufacturingOrderStationController extends Controller
             }
 
             if (is_numeric($sequence_number)) {
-                return ManufacturingOrderStation::where('mo_id', $exist->mo_id)
-                    ->when($sequence_number, fn($q) => $q->where('sequence_number', $sequence_number))
-                    // ->where('manufacturing_order_station_status_id', 3)
+                // return $sequence_number;
+                return ManufacturingOrderStation::when($sequence_number, fn($q) => $q->where('manufacturing_order_sequence_number', '=', $sequence_number))
+                    ->when($serial_number, fn($q) => $q->where('top_level_serial_number', $serial_number))
                     ->with(['process', 'duration'])
                     ->get();
             }
@@ -104,11 +101,6 @@ class ManufacturingOrderStationController extends Controller
             ->with(['process', 'duration'])
             ->get();
         }
-
-        // $exist = DB::table('manufacturing_order_stations')
-        // ->where('serial_number', $serial_number)
-        // ->orderByDesc('id')
-        // ->first();
 
         $exist = ManufacturingOrderStation::where('serial_number', $serial_number)
         ->when($station_id, fn($q) => $q->where('id', $station_id))
@@ -132,14 +124,8 @@ class ManufacturingOrderStationController extends Controller
             ->with(['process', 'duration'])
             ->get();
         }
-        
 
-        // $latest = DB::table('manufacturing_order_station_durations')
-        // ->where('serial_number', $serial_number)
-        // ->orderByDesc('id')
-        // ->first();
-
-        $latest = ManufacturingOrderStationDuration::where('serial_number', $serial_number)
+       $latest = ManufacturingOrderStationDuration::where('serial_number', $serial_number)
         ->when($station_id, fn($q) => $q->where('manufacturing_order_station_id', $station_id))
         ->orderByDesc('id')
         ->first();
@@ -155,6 +141,7 @@ class ManufacturingOrderStationController extends Controller
             ]);
 
             return ManufacturingOrderStation::where('serial_number', $serial_number)
+            ->when($station_id, fn($q) => $q->where('id', $station_id))
             ->with(['process', 'duration'])
             ->get();
         } elseif ($latest && !$latest->end_time) {
@@ -200,12 +187,17 @@ class ManufacturingOrderStationController extends Controller
                     'manufacturing_order_station_status_id' => $status_id
                 ]);
 
-                if ($status_id === 3) {
-                    ManufacturingOrderStation::where('serial_number', $serial_number)
-                    ->update([
-                        'manufacturing_order_station_status_id' => 3
-                    ]);
-                }
+                $this->updateSegmentifDone($request);
+
+                // if ($status_id === 3) {
+                //     ManufacturingOrderStation::where('serial_number', $serial_number)
+                //     ->when($station_id, fn($q) => $q->where('id', $station_id))
+                //     ->update([
+                //         'manufacturing_order_station_status_id' => 3
+                //     ]);
+
+                //     $this->updateSegmentifDone($request);
+                // }
             }
 
             $process_id = $request->input('process_id');
@@ -221,7 +213,8 @@ class ManufacturingOrderStationController extends Controller
                     // return [
                     //     $process, $exist
                     // ];
-                    if ($is_kit_list === 1) {
+                    if ($process->is_kit_list) {
+                        
                         $kit_serial_result = KitItemSerialNumber::where('kit_list_part_serial_number', $kit_serial)
                         ->whereIn('kit_list_item_serial_number_status_id', [1, 2])
                         ->whereHas('kit_list_item', function ($query) use ($process, $exist) {
@@ -238,7 +231,8 @@ class ManufacturingOrderStationController extends Controller
                                         "kit_serial not found!"
                                     ]
                                 ],
-                                "message" => 'Check kit_serial not found in , please check kit list!'
+                                "message" => 'Check kit_serial not found in , please check kit list!',
+                                "data" => []
                             ], 422);
                         } 
         
@@ -267,7 +261,8 @@ class ManufacturingOrderStationController extends Controller
                                             "all serial_quantity already scanned!"
                                         ]
                                     ],
-                                    "message" => 'All Serial Quantity already scanned!'
+                                    "message" => 'All Serial Quantity already scanned!',
+                                    "data" => []
                                 ], 422);
                             }
 
@@ -286,20 +281,67 @@ class ManufacturingOrderStationController extends Controller
                                         "kit_serial already used!"
                                     ]
                                 ],
-                                "message" => 'Already used in '. $serial->process->station->mo_id
+                                "message" => 'Already used in '. $serial->process->station->mo_id,
+                                "data" => $serial
                             ], 422);
                         }
                     } else {
-                        // sub-assy serial
-                        $serial_result = ManufacturingOrderStation::where('serial_number', $kit_serial)->first();
+                        $serial_result = ManufacturingOrderStation::where('serial_number', $kit_serial)
+                        // ->where('manufacturing_order_station_status_id', 3)
+                        ->first();
+
+                        if (!$serial_result) {
+                            return response([
+                                "errors" => [
+                                    "station_serial_number" => [
+                                        "station_serial_number not found!"
+                                    ]
+                                ],
+                                "message" => 'Serial number not found in station!',
+                                "data" => []
+                            ], 422);
+                        }
+
+                        // return $serial_result->manufacturing_order_station_status_id;
 
                         if ($serial_result) {
-                            
+                            if ($serial_result->manufacturing_order_station_status_id === 3) {
+                                if ($serial_result->assign_process_id) {
+                                    return response([
+                                        "errors" => [
+                                            "station_serial_number" => [
+                                                "station_serial_number is already assigned!"
+                                            ]
+                                        ],
+                                        "message" => $kit_serial. ' is already assigned!',
+                                        "data" => $serial_result
+                                    ], 422);
+                                }
+                                
+                                $manufacture_order_serial = ManufacturingOrderSerial::create([
+                                    'manufacturing_order_process_id' => $process_id,
+                                    'serial_number' => $kit_serial
+                                ]);
+                                
+                                $serial_result->update([
+                                    'assign_process_id' => $manufacture_order_serial->id
+                                ]);
+                                return ManufacturingOrderStation::where('serial_number', $serial_number)
+                                ->when($station_id, fn($q) => $q->where('id', $station_id))
+                                ->with(['process', 'duration'])
+                                ->get();
+                                return "available";
+                            }
+                            return response([
+                                "errors" => [
+                                    "station_serial_number" => [
+                                        "station_serial_number not found!"
+                                    ]
+                                ],
+                                "message" => $kit_serial. ' is not available!',
+                                "data" => $serial_result
+                            ], 422);
                         }
-                        $serial_result = ManufacturingOrderStation::find($station_id);
-                        $serial_result->update([
-                            'manufacturing_order_station_status_id' => 2
-                        ]);
                     }
                     
                 }
@@ -308,6 +350,7 @@ class ManufacturingOrderStationController extends Controller
             // KitItemSerialNumber
 
             return ManufacturingOrderStation::where('serial_number', $serial_number)
+            ->when($station_id, fn($q) => $q->where('id', $station_id))
             ->with(['process', 'duration'])
             ->get();
         } else {
@@ -332,6 +375,35 @@ class ManufacturingOrderStationController extends Controller
 
             }
             
+        }
+    }
+
+    public function updateSegmentifDone($request)
+    {
+        // Count how many children are still open
+
+        // manufacturing_order_sequence_number
+        // manufacturing_order_station_status_id
+        // top_level_serial_number
+        // manufacturing_order_segment_id
+
+        $serial_number = $request->input('serial_number');
+        $station_id = $request->input('station_id');
+
+        $manufacture_order_station = ManufacturingOrderStation::where('serial_number', $serial_number)
+        ->when($station_id, fn($q) => $q->where('id', $station_id))
+        ->first();
+
+        $count = ManufacturingOrderStation::where('manufacturing_order_station_status_id', '!=', 3)
+        ->where('manufacturing_order_sequence_number', $manufacture_order_station->manufacturing_order_sequence_number)
+        ->where('top_level_serial_number', $manufacture_order_station->top_level_serial_number)
+        ->count();
+
+        // If none are open, mark parent as done
+        if ($count === 0) {
+            ManufacturingOrderSegment::find($manufacture_order_station->manufacturing_order_segment_id)->update([
+                'manufacturing_order_segment_status_id' => 2
+            ]);
         }
     }
 

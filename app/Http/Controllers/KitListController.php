@@ -467,7 +467,8 @@ class KitListController extends Controller implements HasMiddleware
                             'product_ref_code' => $product_code,
                             'product_ref_count' => $count, // 1
                             'is_serial' => $station_value['is_serial'] ?? 0,
-                            'serial_number' => $product_ref_code
+                            'serial_number' => $product_ref_code,
+                            'top_level_serial_number' => $mo_product_ref_code
                         ]);
                     } else {
                         $station_result = ManufacturingOrderStation::create([
@@ -480,7 +481,8 @@ class KitListController extends Controller implements HasMiddleware
                             'product_ref_code' => $mo_product_code,
                             'product_ref_count' => $mo_product_count, // 1
                             'is_serial' => $station_value['is_serial'] ?? 0,
-                            'serial_number' => $mo_product_ref_code
+                            'serial_number' => $mo_product_ref_code,
+                            'top_level_serial_number' => $mo_product_ref_code
                         ]);
                     }
                     
