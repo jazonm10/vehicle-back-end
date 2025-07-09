@@ -207,9 +207,9 @@ class TorqueRecordItemController extends Controller
      *     )
      * )
      */
-    public function update(Request $request, TorqueRecordItem $torqueRecordItem)
+    public function update(Request $request, $id)
     {
-        $result = TorqueRecordItem::find($torqueRecordItem->id);
+        $result = TorqueRecordItem::find($id);
         $result->update($request->all());
         if ($result) {
             return response($result, 201);
