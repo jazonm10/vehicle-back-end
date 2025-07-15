@@ -17,6 +17,7 @@ return new class extends Migration
             $table->integer('product_ref_count')->nullable();
             $table->string('serial_number')->nullable();
             $table->integer('product_id');
+            $table->string('product_name')->nullable();
             $table->integer('manufacturing_order_status_id')->nullable();
             $table->string('mo_id')->nullable();
             $table->string('bom_item')->nullable();

@@ -410,6 +410,7 @@ class KitListController extends Controller implements HasMiddleware
             $manufacture_order = ManufacturingOrder::create([
                 'manufacturing_order_status_id' => 1,
                 'product_id' => $product->id,
+                'product_name' => $product->description,
                 'mo_id' => $mo_id,
                 'bom_item' => $bom_item,
                 'bom_revision_number' => $bom_revision_number,

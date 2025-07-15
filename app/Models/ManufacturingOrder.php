@@ -14,6 +14,7 @@ class ManufacturingOrder extends Model
         'serial_number',
         'manufacturing_order_status_id',
         'product_id',
+        'product_name',
         'mo_id',
         'bom_item',
         'bom_revision_number',
