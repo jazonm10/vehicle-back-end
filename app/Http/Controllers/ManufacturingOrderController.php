@@ -108,7 +108,9 @@ class ManufacturingOrderController extends Controller implements HasMiddleware
             }]);
         }
 
-        return $respond->paginate($request->input('per_row'));
+        return $respond->with(['status'])
+        ->withCount(['process_done', 'process_all'])
+        ->paginate($request->input('per_row'));
     }
 
     /**

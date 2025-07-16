@@ -28,5 +28,6 @@ class DatabaseSeeder extends Seeder
         
         $this->call(KitListItemStatusSeeder::class);
         $this->call(KitItemSerialNumberStatusSeeder::class);
+        $this->call(ManufacturingOrderStatusSeeder::class);
     }
 }

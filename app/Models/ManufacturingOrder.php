@@ -26,4 +26,35 @@ class ManufacturingOrder extends Model
     {
         return $this->hasMany('App\Models\ManufacturingOrderSegment', 'manufacturing_order_id', 'id');
     }
+
+    public function status()
+    {
+        return $this->hasOne('App\Models\ManufacturingOrderStatus', 'id', 'manufacturing_order_status_id');
+    }
+
+    public function process_all()
+    {
+        return $this->hasMany('App\Models\ManufacturingOrderProcess', 'manufacturing_order_id', 'id');
+    }
+
+    public function process_done()
+    {
+        return $this->hasMany('App\Models\ManufacturingOrderProcess', 'manufacturing_order_id', 'id')->where('manufacturing_order_process_status_id', 2);
+    }
+
+    // public function process_done()
+    // {
+    //     return $this->hasOne('App\Models\ManufacturingOrderProcess', 'manufacturing_order_id', 'id')
+    //     ->where('manufacturing_order_process_status_id', 2)
+    //     ->count();
+    // }
+
+    // public function percentage()
+    // {
+    //     if (!$this->process || $this->process_done == 0) {
+    //         return 0;
+    //     }
+
+    //     return round(($this->process / $this->process_done) * 100, 2);
+    // }
 }

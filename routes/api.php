@@ -96,7 +96,7 @@ Route::prefix('product-segment')->group(function () {
     Route::post('/sequence', [ProductSegmentController::class, 'sequence']);
 });
 
-Route::apiResource('manufacuring-order', ManufacturingOrderController::class);
+Route::apiResource('manufacturing-order', ManufacturingOrderController::class);
 
 
 Route::get('/mo-clean', [ManufacturingOrderController::class, 'clean']);

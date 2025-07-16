@@ -459,6 +459,7 @@ class KitListController extends Controller implements HasMiddleware
                         }
 
                         $station_result = ManufacturingOrderStation::create([
+                            'manufacturing_order_id' => $manufacture_order->id,
                             'manufacturing_order_segment_id' => $segment_result->id,
                             'manufacturing_order_sequence_number' => $segment_value['sequence_number'],
                             'manufacturing_order_station_status_id' => 1,
@@ -473,6 +474,7 @@ class KitListController extends Controller implements HasMiddleware
                         ]);
                     } else {
                         $station_result = ManufacturingOrderStation::create([
+                            'manufacturing_order_id' => $manufacture_order->id,
                             'manufacturing_order_segment_id' => $segment_result->id,
                             'manufacturing_order_sequence_number' => $segment_value['sequence_number'],
                             'manufacturing_order_station_status_id' => 1,
@@ -502,6 +504,7 @@ class KitListController extends Controller implements HasMiddleware
                     $process = $station_value['process'];
                     foreach ($process as $process_key=>$process_value) {
                         ManufacturingOrderProcess::create([
+                            'manufacturing_order_id' => $manufacture_order->id,
                             'manufacturing_order_station_id' => $station_result->id,
                             'manufacturing_order_process_status_id' => 1,
                             'name' => $process_value['name'],

@@ -69,6 +69,7 @@ class ManufacturingOrderStationController extends Controller
         $station = $request->input('station');
         $station_id = $request->input('station_id');
         $sequence_number = $request->input('sequence_number');
+        
 
 
         $now = Carbon::now();
@@ -101,7 +102,7 @@ class ManufacturingOrderStationController extends Controller
             ->with(['process', 'duration'])
             ->get();
         }
-
+        
         $exist = ManufacturingOrderStation::where('serial_number', $serial_number)
         ->when($station_id, fn($q) => $q->where('id', $station_id))
         ->orderByDesc('id')
@@ -121,6 +122,7 @@ class ManufacturingOrderStationController extends Controller
         
 
         if ($station_id) {
+            
             // return $exist->sequence_number;
             $pendingPrevious = ManufacturingOrderStation::where('serial_number', $serial_number)
             ->where('manufacturing_order_segment_id', $exist->manufacturing_order_segment_id)
@@ -157,6 +159,7 @@ class ManufacturingOrderStationController extends Controller
         ->when($station_id, fn($q) => $q->where('manufacturing_order_station_id', $station_id))
         ->orderByDesc('id')
         ->first();
+        
 
         if (!$latest) {
             // No record exists: insert start_time
@@ -173,6 +176,7 @@ class ManufacturingOrderStationController extends Controller
             ->with(['process', 'duration'])
             ->get();
         } elseif ($latest && !$latest->end_time) {
+            
             // Record exists with start_time only: update end_time
             if ($status_id) {
                 $employee_rfid = $request->input('employee_rfid');
@@ -189,8 +193,8 @@ class ManufacturingOrderStationController extends Controller
                     }
                 }
                 $remarks = $request->input('remarks'); // if abi
-                if ($remarks === 2) {
-                    if (!$employee_rfid) {
+                if ($status_id === 2) {
+                    if (!$remarks) {
                         return response([
                             "errors" => [
                                 "remarks" => [
@@ -211,7 +215,7 @@ class ManufacturingOrderStationController extends Controller
                     ]);
 
                 // update closed or abi    
-                ManufacturingOrderStation::find($exist->id)->update([
+                ManufacturingOrderStation::find($station_id)->update([
                     'manufacturing_order_station_status_id' => $status_id
                 ]);
 
@@ -246,7 +250,7 @@ class ManufacturingOrderStationController extends Controller
                         $kit_serial_result = KitItemSerialNumber::where('kit_list_part_serial_number', $kit_serial)
                         ->whereIn('kit_list_item_serial_number_status_id', [1, 2])
                         ->whereHas('kit_list_item', function ($query) use ($process, $exist) {
-                            $query->where('ipn', $process->ipn_number);
+                            // $query->where('ipn', $process->ipn_number);
                             $query->where('mo_id', $exist->mo_id);
                         })
                         ->with(['kit_list_item'])
@@ -271,6 +275,10 @@ class ManufacturingOrderStationController extends Controller
                             ->where('serial_count', '>', 0)
                             ->update([
                                 'serial_count' => DB::raw('serial_count - 1')
+                            ]);
+
+                            $process->update([
+                                'manufacturing_order_process_status_id' => 2
                             ]);
 
                             if ($update_quantity) {
@@ -326,6 +334,18 @@ class ManufacturingOrderStationController extends Controller
                                     ]
                                 ],
                                 "message" => 'Serial number not found in station!',
+                                "data" => []
+                            ], 422);
+                        }
+                        
+                        if ($process->ipn_number != $serial_result->product_ref_code) {
+                            return response([
+                                "errors" => [
+                                    "station_serial_number" => [
+                                        "station_serial_number not match in process ipn!"
+                                    ]
+                                ],
+                                "message" => 'Station serial number not match in process!',
                                 "data" => []
                             ], 422);
                         }
