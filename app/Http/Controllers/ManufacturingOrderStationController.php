@@ -366,6 +366,13 @@ class ManufacturingOrderStationController extends Controller
                                     ], 422);
                                 }
                                 
+                                $update_quantity = DB::table('manufacturing_order_processes')
+                                ->where('id', $process_id)
+                                ->where('serial_count', '>', 0)
+                                ->update([
+                                    'serial_count' => DB::raw('serial_count - 1')
+                                ]);
+                                
                                 $manufacture_order_serial = ManufacturingOrderSerial::create([
                                     'manufacturing_order_process_id' => $process_id,
                                     'serial_number' => $kit_serial
