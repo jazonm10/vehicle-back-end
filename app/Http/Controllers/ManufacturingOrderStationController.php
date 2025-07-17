@@ -215,7 +215,8 @@ class ManufacturingOrderStationController extends Controller
                     ]);
 
                 // update closed or abi    
-                ManufacturingOrderStation::find($station_id)->update([
+                $update_status = ManufacturingOrderStation::find($exist->id);
+                $update_status->update([
                     'manufacturing_order_station_status_id' => $status_id
                 ]);
 
