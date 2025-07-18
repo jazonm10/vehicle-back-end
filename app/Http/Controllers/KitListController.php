@@ -23,7 +23,7 @@ use Illuminate\Http\Request;
 
 class KitListController extends Controller implements HasMiddleware
 {
-    public static function middleware () 
+    public static function middleware ()
     {
         return [
             new Middleware('auth:sanctum', except: ['index', 'show', 'store'])
@@ -32,7 +32,7 @@ class KitListController extends Controller implements HasMiddleware
 
     /**
      * Get all kit list
-     * 
+     *
      * @OA\Get(
      *     path="/api/kit-list",
      *     summary="",
@@ -56,7 +56,7 @@ class KitListController extends Controller implements HasMiddleware
      */
     public function index(Request $request)
     {
-        
+
         $relation = [];
 
 
@@ -86,7 +86,7 @@ class KitListController extends Controller implements HasMiddleware
         if ($mo_id) {
             $respond->where('mo_id', $mo_id);
         }
-        
+
         if (!empty($relation)) {
             $respond->with($relation);
         }
@@ -146,7 +146,7 @@ class KitListController extends Controller implements HasMiddleware
             "kit_list_type_id" => null,
             "kit_list_status_id" => 1,
             "mo_id" => $data["mo_id"],
-            "pcn_number" => $data["pcn_number"],    
+            "pcn_number" => $data["pcn_number"],
             "description" => $data["description"],
             "location" => $data["location"],
             "bom_item" => $data["bom_item"],
@@ -159,10 +159,10 @@ class KitListController extends Controller implements HasMiddleware
         $this->generate_serial_key($request);
 
         $kit_list_items = $request->input('kit_list_items');
-        
+
         if ($kit_list_items) {
             if (!empty($kit_list_items)) {
-                
+
                 foreach ($kit_list_items as $key=>$value) {
                     $res_item = KitListItem::create([
                         "kit_list_id" => $result->id,
@@ -173,22 +173,22 @@ class KitListController extends Controller implements HasMiddleware
                         "group" => $value["group"],
                         "ipn" => $value["ipn"],
                         "description" => $value["description"],
-                        "type" => $value["type"],  
-                        "manufacturing" => $value["manufacturing"],  
-                        "manufacturing_product_code" => $value["manufacturing_product_code"],  
-                        "source_location" => $value["source_location"],  
-                        "stock" => $value["stock"],  
-                        "unit_quantity" => $value["unit_quantity"],  
-                        "mo_quantity" => $value["mo_quantity"],               
+                        "type" => $value["type"],
+                        "manufacturing" => $value["manufacturing"],
+                        "manufacturing_product_code" => $value["manufacturing_product_code"],
+                        "source_location" => $value["source_location"],
+                        "stock" => $value["stock"],
+                        "unit_quantity" => $value["unit_quantity"],
+                        "mo_quantity" => $value["mo_quantity"],
                         "wip_quantity" => $value["wip_quantity"],
                         "pick_quantity" => $value["pick_quantity"],
-                        "short_quantity" => $value["short_quantity"],   
+                        "short_quantity" => $value["short_quantity"],
 
                         "kit_quatity" => 0,
                         "received_quantity" => 0,
                         "used_quantity" => 0,
                         "reject_quantity" => 0,
-                        
+
                         "unit" => $value["unit"],
                         "invoice_number" => $value["invoice_number"],
                         "kitted" => $value["kitted"],
@@ -203,7 +203,7 @@ class KitListController extends Controller implements HasMiddleware
                     $serialized = $value["track"];
                     if ($serialized == 'Serialized') {
                         for ($i = 0; $i < $mo_quantity; $i++) {
-                        
+
                             KitItemSerialNumber::create([
                                 'kit_list_item_id' => $res_item->id,
                                 'kit_list_item_serial_number_status_id' => 1,
@@ -224,7 +224,7 @@ class KitListController extends Controller implements HasMiddleware
             }
         }
 
-        
+
         $deserialized = $request->input('deserialized');
         if ($deserialized) {
             return response(json_decode($result, true), 201);
@@ -283,7 +283,7 @@ class KitListController extends Controller implements HasMiddleware
             "kit_list_type_id" => null,
             "kit_list_status_id" => 1,
             "mo_id" => $data["mo_id"],
-            "pcn_number" => $data["pcn_number"],    
+            "pcn_number" => $data["pcn_number"],
             "description" => $data["description"],
             "location" => $data["location"],
             "bom_item" => $data["bom_item"],
@@ -296,10 +296,10 @@ class KitListController extends Controller implements HasMiddleware
         $this->generate_serial_key($request);
 
         $kit_list_items = $request->input('kit_list_items');
-        
+
         if ($kit_list_items) {
             if (!empty($kit_list_items)) {
-                
+
                 foreach ($kit_list_items as $key=>$value) {
                     $res_item = KitListItem::create([
                         "kit_list_id" => $result->id,
@@ -310,22 +310,22 @@ class KitListController extends Controller implements HasMiddleware
                         "group" => $value["group"],
                         "ipn" => $value["ipn"],
                         "description" => $value["description"],
-                        "type" => $value["type"],  
-                        "manufacturing" => $value["manufacturing"],  
-                        "manufacturing_product_code" => $value["manufacturing_product_code"],  
-                        "source_location" => $value["source_location"],  
-                        "stock" => $value["stock"],  
-                        "unit_quantity" => $value["unit_quantity"],  
-                        "mo_quantity" => $value["mo_quantity"],               
+                        "type" => $value["type"],
+                        "manufacturing" => $value["manufacturing"],
+                        "manufacturing_product_code" => $value["manufacturing_product_code"],
+                        "source_location" => $value["source_location"],
+                        "stock" => $value["stock"],
+                        "unit_quantity" => $value["unit_quantity"],
+                        "mo_quantity" => $value["mo_quantity"],
                         "wip_quantity" => $value["wip_quantity"],
                         "pick_quantity" => $value["pick_quantity"],
-                        "short_quantity" => $value["short_quantity"],   
+                        "short_quantity" => $value["short_quantity"],
 
                         "kit_quatity" => 0,
                         "received_quantity" => 0,
                         "used_quantity" => 0,
                         "reject_quantity" => 0,
-                        
+
                         "unit" => $value["unit"],
                         "invoice_number" => $value["invoice_number"],
                         "kitted" => $value["kitted"],
@@ -339,7 +339,7 @@ class KitListController extends Controller implements HasMiddleware
                     // $mo_quantity = (int) $value["mo_quantity"];
 
                     // for ($i = 0; $i < $mo_quantity; $i++) {
-                        
+
                     //     KitItemSerialNumber::create([
                     //         'kit_list_item_id' => $res_item->id,
                     //         'kit_list_item_serial_number_status_id' => 1,
@@ -359,7 +359,7 @@ class KitListController extends Controller implements HasMiddleware
             }
         }
 
-        
+
         $deserialized = $request->input('deserialized');
         if ($deserialized) {
             return response(json_decode($result, true), 201);
@@ -374,13 +374,13 @@ class KitListController extends Controller implements HasMiddleware
 
     public function generate_serial_key($request)
     {
-    
+
         $date = Carbon::now();
         $mo_id = $request->input('mo_id');
         $bom_item = $request->input('bom_item');
         $bom_revision_number = $request->input('bom_revision_number');
         $order_quantity = (int) $request->input('order_quantity');
-        
+
         $product = Product::where('bom_item', $bom_item)
         ->with(['segment' => function ($query) {
             $query->with(['station' => function ($query) {
@@ -406,7 +406,7 @@ class KitListController extends Controller implements HasMiddleware
                 $mo_product_count = $mo_ref_code->product_ref_count + 1;
             }
             $mo_product_ref_code = $mo_product_code . $date->format('y') . chr(64 + $date->format('n')).sprintf("%04s", $mo_product_count);
-            
+
             $manufacture_order = ManufacturingOrder::create([
                 'manufacturing_order_status_id' => 1,
                 'product_id' => $product->id,
@@ -418,9 +418,9 @@ class KitListController extends Controller implements HasMiddleware
                 'product_ref_code' => $mo_product_code ?? null,
                 'product_ref_count' => $mo_product_count
             ]);
-    
+
             $segment = $product->segment;
-    
+
             foreach ($segment as $segment_key=>$segment_value) {
                 $segment_result = ManufacturingOrderSegment::create([
                     'manufacturing_order_id' => $manufacture_order->id,
@@ -431,21 +431,21 @@ class KitListController extends Controller implements HasMiddleware
                 // $is_any = $segment_value['is_any'];
                 $station = $segment_value['station'];
                 foreach ($station as $station_key=>$station_value) {
-    
+
                     $ref_code = ManufacturingOrderStation::whereYear('created_at', Carbon::now())
                     // ->where('is_serial', 1)
                     ->where('product_ref_code', $station_value['product_code'])
                     ->orderBy('id', 'desc')
                     ->first();
-    
+
                     $count = 1;
-                    
+
                     $product_code = '';
                     $product_ref_code = '';
 
                     // $segment_id = $segment_value['id'];
                     if ($segment_key == 0) {
-                        
+
                         if (!$ref_code) {
                             $count = 1;
                         } else {
@@ -461,7 +461,7 @@ class KitListController extends Controller implements HasMiddleware
                         $station_result = ManufacturingOrderStation::create([
                             'manufacturing_order_id' => $manufacture_order->id,
                             'manufacturing_order_segment_id' => $segment_result->id,
-                            'manufacturing_order_sequence_number' => $segment_value['sequence_number'],
+                            'manufacturing_order_segment_sequence_number' => $segment_value['sequence_number'],
                             'manufacturing_order_station_status_id' => 1,
                             'sequence_number' => $station_value['sequence_number'],
                             'mo_id' => $mo_id,
@@ -476,7 +476,7 @@ class KitListController extends Controller implements HasMiddleware
                         $station_result = ManufacturingOrderStation::create([
                             'manufacturing_order_id' => $manufacture_order->id,
                             'manufacturing_order_segment_id' => $segment_result->id,
-                            'manufacturing_order_sequence_number' => $segment_value['sequence_number'],
+                            'manufacturing_order_segment_sequence_number' => $segment_value['sequence_number'],
                             'manufacturing_order_station_status_id' => 1,
                             'sequence_number' => $station_value['sequence_number'],
                             'mo_id' => $mo_id,
@@ -488,8 +488,8 @@ class KitListController extends Controller implements HasMiddleware
                             'top_level_serial_number' => $mo_product_ref_code
                         ]);
                     }
-                    
-    
+
+
                     // $station_result = ManufacturingOrderStation::create([
                     //     'manufacturing_order_segment_id' => $segment_result->id,
                     //     'manufacturing_order_station_status_id' => 1,
@@ -500,7 +500,7 @@ class KitListController extends Controller implements HasMiddleware
                     //     'is_serial' => $station_value['is_serial'] ?? 0,
                     //     'serial_number' => $product_ref_code
                     // ]);
-    
+
                     $process = $station_value['process'];
                     foreach ($process as $process_key=>$process_value) {
                         ManufacturingOrderProcess::create([
@@ -514,14 +514,14 @@ class KitListController extends Controller implements HasMiddleware
                             'serial_count' => $process_value['serial_quantity']
                         ]);
                     }
-                    
+
                 }
             }
-            
+
         }
     }
 
-    
+
 
     public function generateSerial($length = 8) {
         $characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
@@ -530,7 +530,7 @@ class KitListController extends Controller implements HasMiddleware
 
     /**
      * Get a specific kit list
-     * 
+     *
      * @OA\Get(
      *     path="/api/kit-list/{id}",
      *     summary="",
@@ -548,7 +548,7 @@ class KitListController extends Controller implements HasMiddleware
     {
 
         $result = KitList::with(['kit_list_items'])->find($id);
-        
+
         if (!$result) {
             return response()->json(['message' => 'Data not found'], 404);
         }

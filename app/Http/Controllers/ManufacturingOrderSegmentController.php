@@ -3,17 +3,43 @@
 namespace App\Http\Controllers;
 
 use App\Models\ManufacturingOrderSegment;
-use App\Http\Requests\StoreManufacturingOrderSegmentRequest;
-use App\Http\Requests\UpdateManufacturingOrderSegmentRequest;
+
+use Illuminate\Http\Request;
 
 class ManufacturingOrderSegmentController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        //
+        $filter = $request->input('filter');
+        $id = $request->input('id');
+        $manufacturing_order_id = $request->input('manufacturing_order_id');
+        $order_by = $request->input('order_by');
+
+        $respond = ManufacturingOrderSegment::where(function ($query) use ($filter) {
+            $query->where('name', 'like', '%'.$filter.'%');
+        });
+
+        if ($id) {
+            $respond->where('id', $id);
+        }
+
+        if ($manufacturing_order_id) {
+            $respond->where('manufacturing_order_id', $manufacturing_order_id);
+        }
+
+        
+        if ($order_by) {
+            return $respond->with(['station'])
+            ->orderBy($order_by, 'asc')
+            ->get();
+        } else {
+            return $respond->with(['station'])
+            ->orderBy('id', 'asc')
+            ->get();
+        }
     }
 
     /**

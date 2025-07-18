@@ -3,17 +3,33 @@
 namespace App\Http\Controllers;
 
 use App\Models\ManufacturingOrderProcess;
-use App\Http\Requests\StoreManufacturingOrderProcessRequest;
-use App\Http\Requests\UpdateManufacturingOrderProcessRequest;
+
+use Illuminate\Http\Request;
 
 class ManufacturingOrderProcessController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        //
+        $filter = $request->input('filter');
+        $id = $request->input('id');
+        $manufacturing_order_station_id = $request->input('manufacturing_order_station_id');
+
+        $respond = ManufacturingOrderProcess::where(function ($query) use ($filter) {
+            $query->where('name', 'like', '%'.$filter.'%');
+        });
+
+        if ($id) {
+            $respond->where('id', $id);
+        }
+
+        if ($manufacturing_order_station_id) {
+            $respond->where('manufacturing_order_station_id', $manufacturing_order_station_id);
+        }
+
+        return $respond->with(['serial'])->orderBy('id', 'asc')->get();
     }
 
     /**

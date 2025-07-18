@@ -16,7 +16,7 @@ return new class extends Migration
             $table->integer('sequence_number');
             $table->integer('manufacturing_order_id')->nullable();
             $table->integer('manufacturing_order_segment_id');
-            $table->integer('manufacturing_order_sequence_number');
+            $table->integer('manufacturing_order_segment_sequence_number');
             $table->integer('manufacturing_order_station_status_id');
             $table->string('name')->nullable();
             $table->string('product_ref_code')->nullable();

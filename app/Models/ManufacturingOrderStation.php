@@ -13,7 +13,7 @@ class ManufacturingOrderStation extends Model
     protected $fillable = [
         'manufacturing_order_id',
         'manufacturing_order_segment_id',
-        'manufacturing_order_sequence_number',
+        'manufacturing_order_segment_sequence_number',
         'manufacturing_order_station_status_id',
         'sequence_number',
         'name',

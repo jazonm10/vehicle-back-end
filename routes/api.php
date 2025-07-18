@@ -21,6 +21,8 @@ use App\Http\Controllers\ProductSegmentProcessController;
 
 use App\Http\Controllers\ManufacturingOrderController;
 use App\Http\Controllers\ManufacturingOrderStationController;
+use App\Http\Controllers\ManufacturingOrderSegmentController;
+use App\Http\Controllers\ManufacturingOrderProcessController;
 
 
 use App\Http\Controllers\TorqueToolController;
@@ -97,6 +99,9 @@ Route::prefix('product-segment')->group(function () {
 });
 
 Route::apiResource('manufacturing-order', ManufacturingOrderController::class);
+Route::apiResource('manufacturing-order-segment', ManufacturingOrderSegmentController::class);
+Route::apiResource('manufacturing-order-station', ManufacturingOrderStationController::class);
+Route::apiResource('manufacturing-order-process', ManufacturingOrderProcessController::class);
 
 
 Route::get('/mo-clean', [ManufacturingOrderController::class, 'clean']);
