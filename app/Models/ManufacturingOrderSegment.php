@@ -9,7 +9,7 @@ class ManufacturingOrderSegment extends Model
 {
     /** @use HasFactory<\Database\Factories\ManufacturingOrderSegmentFactory> */
     use HasFactory;
-    
+
     protected $fillable = [
         'sequence_number',
         'manufacturing_order_id',
@@ -20,5 +20,10 @@ class ManufacturingOrderSegment extends Model
     public function station()
     {
         return $this->hasMany('App\Models\ManufacturingOrderStation', 'manufacturing_order_segment_id', 'id');
+    }
+
+    public function status()
+    {
+        return $this->hasOne('App\Models\ManufacturingOrderSegmentStatus', 'id', 'manufacturing_order_segment_status_id');
     }
 }

@@ -7,6 +7,7 @@ use App\Models\KitListItem;
 use App\Models\KitItemSerialNumber;
 use App\Models\KitListItemLog;
 
+use App\Models\ManufacturingOrderHeader;
 use App\Models\ManufacturingOrder;
 use App\Models\Product;
 use App\Models\ManufacturingOrderSegment;
@@ -156,7 +157,19 @@ class KitListController extends Controller implements HasMiddleware
         ]);
         $result->save();
 
-        $this->generate_serial_key($request);
+        $manufacturing_order_header = ManufacturingOrderHeader::create([
+            'kit_list_id' => $result->id,
+            'manufacturing_order_header_status_id' => 1,
+            'ref_number' => $data["mo_id"],
+            'ref_number_count' => 1,
+            'product_id' => $product->id,
+            'product_name' => $product->name,
+            'mo_id' => $data["mo_id"],
+            'bom_item' => $data["bom_item"],
+            'bom_revision_number' => $data["bom_revision_number"]
+        ]);
+
+        $this->generate_serial_key($request, $manufacturing_order_header->id);
 
         $kit_list_items = $request->input('kit_list_items');
 
@@ -372,8 +385,10 @@ class KitListController extends Controller implements HasMiddleware
         }
     }
 
-    public function generate_serial_key($request)
+    public function generate_serial_key($request, $manufacturing_order_header_id)
     {
+
+
 
         $date = Carbon::now();
         $mo_id = $request->input('mo_id');
@@ -408,6 +423,7 @@ class KitListController extends Controller implements HasMiddleware
             $mo_product_ref_code = $mo_product_code . $date->format('y') . chr(64 + $date->format('n')).sprintf("%04s", $mo_product_count);
 
             $manufacture_order = ManufacturingOrder::create([
+                '$manufacturing_order_header_id' => $manufacturing_order_header_id,
                 'manufacturing_order_status_id' => 1,
                 'product_id' => $product->id,
                 'product_name' => $product->description,

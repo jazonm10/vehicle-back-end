@@ -1,0 +1,35 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class ManufacturingOrderHeader extends Model
+{
+    /** @use HasFactory<\Database\Factories\ManufacturingOrderHeaderFactory> */
+    use HasFactory;
+
+    protected $fillable = [
+        'kit_list_id',
+        'manufacturing_order_header_status_id',
+        'ref_number',
+        'ref_number_count',
+        'product_id',
+        'product_name',
+        'mo_id',
+        'bom_item',
+        'bom_revision_number'
+    ];
+
+    public function manufacturing_order()
+    {
+        return $this->hasMany('App\Models\ManufacturingOrder', 'manufacturing_order_header_id', 'id');
+    }
+
+    public function status()
+    {
+        return $this->hasOne('App\Models\ManufacturingOrderHeaderStatus', 'id', 'manufacturing_order_header_status_id');
+    }
+
+}

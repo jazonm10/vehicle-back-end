@@ -36,4 +36,9 @@ class ManufacturingOrderStation extends Model
     {
         return $this->hasMany('App\Models\ManufacturingOrderStationDuration', 'manufacturing_order_station_id', 'id');
     }
+
+    public function status()
+    {
+        return $this->hasOne('App\Models\ManufacturingOrderStationStatus', 'id', 'manufacturing_order_station_status_id');
+    }
 }

@@ -19,6 +19,7 @@ use App\Http\Controllers\ProductSegmentController;
 use App\Http\Controllers\ProductSegmentStationController;
 use App\Http\Controllers\ProductSegmentProcessController;
 
+use App\Http\Controllers\ManufacturingOrderHeaderController;
 use App\Http\Controllers\ManufacturingOrderController;
 use App\Http\Controllers\ManufacturingOrderStationController;
 use App\Http\Controllers\ManufacturingOrderSegmentController;
@@ -98,6 +99,7 @@ Route::prefix('product-segment')->group(function () {
     Route::post('/sequence', [ProductSegmentController::class, 'sequence']);
 });
 
+Route::apiResource('manufacturing-order-header', ManufacturingOrderHeaderController::class);
 Route::apiResource('manufacturing-order', ManufacturingOrderController::class);
 Route::apiResource('manufacturing-order-segment', ManufacturingOrderSegmentController::class);
 Route::apiResource('manufacturing-order-station', ManufacturingOrderStationController::class);
