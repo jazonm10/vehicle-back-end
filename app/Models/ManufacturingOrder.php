@@ -25,7 +25,7 @@ class ManufacturingOrder extends Model
 
     public function segment()
     {
-        return $this->hasMany('App\Models\ManufacturingOrderSegment', 'manufacturing_order_id', 'id');
+        return $this->hasMany('App\Models\ManufacturingOrderSegment', 'manufacturing_order_id', 'id')->with(['status']);
     }
 
     public function status()
