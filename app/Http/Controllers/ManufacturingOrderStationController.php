@@ -246,7 +246,7 @@ class ManufacturingOrderStationController extends Controller
                         ->whereHas('kit_list_item', function ($query) use ($process, $exist) {
                             $ipn_number = $process->ipn_number;
                             $ipn_number = preg_replace('/\s+/', '', $ipn_number);
-                            $ipn_number = explode("/", $example);
+                            $ipn_number = explode("/", $ipn_number);
 
                             $query->whereIn('ipn', $ipn_number);
                             $query->where('mo_id', $exist->mo_id);
@@ -639,7 +639,7 @@ class ManufacturingOrderStationController extends Controller
                     ->whereHas('kit_list_item', function ($query) use ($process, $station) {
                         $ipn_number = $process->ipn_number;
                         $ipn_number = preg_replace('/\s+/', '', $ipn_number);
-                        $ipn_number = explode("/", $example);
+                        $ipn_number = explode("/", $ipn_number);
 
                         $query->whereIn('ipn', $ipn_number);
                         $query->where('mo_id', $exist->mo_id);
