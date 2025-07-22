@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\ManufacturingOrder;
+use App\Models\ManufacturingOrderHeader;
 use App\Models\Product;
 use App\Models\KitList;
 use App\Models\ManufacturingOrderSegment;
@@ -24,7 +25,7 @@ use Carbon\Carbon;
 
 class ManufacturingOrderController extends Controller implements HasMiddleware
 {
-    public static function middleware () 
+    public static function middleware ()
     {
         return [
             new Middleware('auth:sanctum', except: ['index', 'clean'])
@@ -32,7 +33,7 @@ class ManufacturingOrderController extends Controller implements HasMiddleware
     }
     /**
      * Get all manufacture order
-     * 
+     *
      * @OA\Get(
      *     path="/api/manufacuring-order",
      *     summary="",
@@ -81,7 +82,7 @@ class ManufacturingOrderController extends Controller implements HasMiddleware
         // $bom_item = $request->input('bom_item');
 
         $mo_id = $request->input('mo_id');
-        
+
         $with_segment = $request->input('with_segment');
         $with_station = $request->input('with_station');
         $with_process = $request->input('with_process');
@@ -132,7 +133,7 @@ class ManufacturingOrderController extends Controller implements HasMiddleware
         if (!$kit_list) {
             return [
                 'message' => 'mo id not found in kit list!'
-            ]; 
+            ];
         }
 
         $mo = ManufacturingOrder::where('mo_id', $mo_id)->first();
@@ -140,9 +141,9 @@ class ManufacturingOrderController extends Controller implements HasMiddleware
         if ($mo) {
             return [
                 'message' => 'manufacturing order already exist!'
-            ]; 
+            ];
         }
-        
+
         $product = Product::where('bom_item', $kit_list->bom_item)
         ->with(['segment' => function ($query) {
             $query->with(['station' => function ($query) {
@@ -154,7 +155,7 @@ class ManufacturingOrderController extends Controller implements HasMiddleware
         if (!$product) {
             return [
                 'message' => 'product template not found!'
-            ]; 
+            ];
         }
 
         $manufacture_order = ManufacturingOrder::create([
@@ -189,10 +190,10 @@ class ManufacturingOrderController extends Controller implements HasMiddleware
                 }
 
                 $date = Carbon::now();
-                
+
                 $product_code = '';
                 $product_ref_code = '';
-                
+
                 $is_serial = $station_value['is_serial'];
                 if ($is_serial) {
                     $product_code = $station_value['product_code'];
@@ -220,7 +221,7 @@ class ManufacturingOrderController extends Controller implements HasMiddleware
                         'serial_count' => $process_value['serial_quantity']
                     ]);
                 }
-                
+
             }
         }
 
@@ -256,7 +257,7 @@ class ManufacturingOrderController extends Controller implements HasMiddleware
         if (!$kit_list) {
             return [
                 'message' => 'mo id not found in kit list!'
-            ]; 
+            ];
         }
 
         // $mo = ManufacturingOrder::where('mo_id', $mo_id)->first();
@@ -264,9 +265,9 @@ class ManufacturingOrderController extends Controller implements HasMiddleware
         // if ($mo) {
         //     return [
         //         'message' => 'manufacturing order already exist!'
-        //     ]; 
+        //     ];
         // }
-        
+
         $product = Product::where('bom_item', $kit_list->bom_item)
         ->with(['segment' => function ($query) {
             $query->with(['station' => function ($query) {
@@ -278,7 +279,7 @@ class ManufacturingOrderController extends Controller implements HasMiddleware
         if (!$product) {
             return [
                 'message' => 'product template not found!'
-            ]; 
+            ];
         }
 
         $exist = ManufacturingOrder::where('mo_id', $mo_id)
@@ -290,7 +291,7 @@ class ManufacturingOrderController extends Controller implements HasMiddleware
         ->first();
 
         if ($exist) {
-            return $exist; 
+            return $exist;
         }
 
         $manufacture_order = ManufacturingOrder::create([
@@ -325,10 +326,10 @@ class ManufacturingOrderController extends Controller implements HasMiddleware
                 }
 
                 $date = Carbon::now();
-                
+
                 $product_code = '';
                 $product_ref_code = '';
-                
+
                 $is_serial = $station_value['is_serial'];
                 if ($is_serial) {
                     $product_code = $station_value['product_code'];
@@ -356,7 +357,7 @@ class ManufacturingOrderController extends Controller implements HasMiddleware
                         'serial_count' => $process_value['serial_quantity']
                     ]);
                 }
-                
+
             }
         }
 
@@ -375,13 +376,14 @@ class ManufacturingOrderController extends Controller implements HasMiddleware
 
     public function clean()
     {
+        ManufacturingOrderHeader::truncate();
         ManufacturingOrder::truncate();
         ManufacturingOrderSegment::truncate();
         ManufacturingOrderStation::truncate();
         ManufacturingOrderProcess::truncate();
         ManufacturingOrderStationDuration::truncate();
         ManufacturingOrderSerial::truncate();
-        
+
         KitList::truncate();
         KitListItem::truncate();
         KitListItemLog::truncate();

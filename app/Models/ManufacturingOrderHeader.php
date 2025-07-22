@@ -24,12 +24,19 @@ class ManufacturingOrderHeader extends Model
 
     public function manufacturing_order()
     {
-        return $this->hasMany('App\Models\ManufacturingOrder', 'manufacturing_order_header_id', 'id');
+        return $this->hasMany('App\Models\ManufacturingOrder', 'manufacturing_order_header_id', 'id')
+        ->with(['segment', 'status']);
     }
 
     public function status()
     {
         return $this->hasOne('App\Models\ManufacturingOrderHeaderStatus', 'id', 'manufacturing_order_header_status_id');
+    }
+
+    public function process_done()
+    {
+        return $this->hasMany('App\Models\ManufacturingOrder', 'manufacturing_order_id', 'id')
+        ->where('manufacturing_order_process_status_id', 2);
     }
 
 }

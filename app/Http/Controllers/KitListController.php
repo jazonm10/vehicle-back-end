@@ -169,7 +169,7 @@ class KitListController extends Controller implements HasMiddleware
             'bom_revision_number' => $data["bom_revision_number"]
         ]);
 
-        $this->generate_serial_key($request, $manufacturing_order_header->id);
+        $this->generate_serial_key($request, $manufacturing_order_header);
 
         $kit_list_items = $request->input('kit_list_items');
 
@@ -385,7 +385,7 @@ class KitListController extends Controller implements HasMiddleware
         }
     }
 
-    public function generate_serial_key($request, $manufacturing_order_header_id)
+    public function generate_serial_key($request, $manufacturing_order_header)
     {
 
 
@@ -423,7 +423,7 @@ class KitListController extends Controller implements HasMiddleware
             $mo_product_ref_code = $mo_product_code . $date->format('y') . chr(64 + $date->format('n')).sprintf("%04s", $mo_product_count);
 
             $manufacture_order = ManufacturingOrder::create([
-                '$manufacturing_order_header_id' => $manufacturing_order_header_id,
+                'manufacturing_order_header_id' => $manufacturing_order_header->id,
                 'manufacturing_order_status_id' => 1,
                 'product_id' => $product->id,
                 'product_name' => $product->description,

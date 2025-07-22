@@ -40,7 +40,8 @@ class ManufacturingOrder extends Model
 
     public function process_done()
     {
-        return $this->hasMany('App\Models\ManufacturingOrderProcess', 'manufacturing_order_id', 'id')->where('manufacturing_order_process_status_id', 2);
+        return $this->hasMany('App\Models\ManufacturingOrderProcess', 'manufacturing_order_id', 'id')
+        ->where('manufacturing_order_process_status_id', 2);
     }
 
     // public function process_done()
