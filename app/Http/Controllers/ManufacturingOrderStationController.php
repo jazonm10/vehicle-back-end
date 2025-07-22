@@ -244,7 +244,11 @@ class ManufacturingOrderStationController extends Controller
                         $kit_serial_result = KitItemSerialNumber::where('kit_list_part_serial_number', $kit_serial)
                         ->whereIn('kit_list_item_serial_number_status_id', [1, 2])
                         ->whereHas('kit_list_item', function ($query) use ($process, $exist) {
-                            // $query->where('ipn', $process->ipn_number);
+                            $ipn_number = $process->ipn_number;
+                            $ipn_number = preg_replace('/\s+/', '', $ipn_number);
+                            $ipn_number = explode("/", $example);
+
+                            $query->whereIn('ipn', $ipn_number);
                             $query->where('mo_id', $exist->mo_id);
                         })
                         ->with(['kit_list_item'])
@@ -455,6 +459,17 @@ class ManufacturingOrderStationController extends Controller
                 ->with(['process', 'duration'])
                 ->first();
 
+            if (!$exist) {
+                    return response([
+                        "errors" => [
+                            "station_serial_number" => [
+                                $serial_number . " is not found!"
+                            ]
+                        ],
+                        "message" => $serial_number . " is not found!"
+                    ], 422);
+                }
+
 
             $result = ManufacturingOrderStation::where('mo_id', $exist->mo_id)
                     ->where('manufacturing_order_segment_sequence_number', $manufacturing_order_segment_sequence_number)
@@ -608,7 +623,6 @@ class ManufacturingOrderStationController extends Controller
     public function process($request, $station)
     {
 
-
         $process_id = $request->input('process_id');
         $kit_serial = $request->input('kit_serial');
 
@@ -623,7 +637,12 @@ class ManufacturingOrderStationController extends Controller
                     $kit_serial_result = KitItemSerialNumber::where('kit_list_part_serial_number', $kit_serial)
                     ->whereIn('kit_list_item_serial_number_status_id', [1, 2])
                     ->whereHas('kit_list_item', function ($query) use ($process, $station) {
-                        $query->where('mo_id', $station->mo_id);
+                        $ipn_number = $process->ipn_number;
+                        $ipn_number = preg_replace('/\s+/', '', $ipn_number);
+                        $ipn_number = explode("/", $example);
+
+                        $query->whereIn('ipn', $ipn_number);
+                        $query->where('mo_id', $exist->mo_id);
                     })
                     ->with(['kit_list_item'])
                     ->first();
