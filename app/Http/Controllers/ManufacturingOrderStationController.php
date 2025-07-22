@@ -76,6 +76,33 @@ class ManufacturingOrderStationController extends Controller
      */
     public function scan(Request $request)
     {
+        $kit_serial = $request->input('kit_serial');
+        $process_id = $request->input('process_id');
+
+        $process = ManufacturingOrderProcess::find($process_id);
+
+        $exist = ManufacturingOrderStation::where('serial_number', $serial_number)
+        ->when($station_id, fn($q) => $q->where('id', $station_id))
+        ->orderByDesc('id')
+        ->first();
+
+        return [
+            $process,
+            $exist
+        ];
+
+        return KitItemSerialNumber::where('kit_list_part_serial_number', $kit_serial)
+                    ->whereIn('kit_list_item_serial_number_status_id', [1, 2])
+                    ->whereHas('kit_list_item', function ($query) use ($process, $exist) {
+                        $ipn_number = $process->ipn_number;
+                        $ipn_number = preg_replace('/\s+/', '', $ipn_number);
+                        $ipn_number = explode("/", $ipn_number);
+
+                        $query->whereIn('ipn', $ipn_number);
+                        $query->where('mo_id', $exist->mo_id);
+                    })
+                    ->with(['kit_list_item'])
+                    ->first();
 
         $serial_number = $request->input('serial_number');
         $status_id = $request->input('status_id');
