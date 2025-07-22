@@ -9,26 +9,37 @@ use App\Http\Controllers\ThemeController;
 use App\Http\Controllers\ItemController;
 use App\Http\Controllers\ManufacturingOrderItemController;
 
+use App\Http\Controllers\{
+    ManufacturingOrderHeaderController,
+    ManufacturingOrderController,
+    ManufacturingOrderStationController,
+    ManufacturingOrderSegmentController,
+    ManufacturingOrderProcessController
+};
 
-use App\Http\Controllers\KitListController;
-use App\Http\Controllers\KitListItemController;
-use App\Http\Controllers\KitItemSerialNumberController;
+use App\Http\Controllers\{
+    KitListController,
+    KitListItemController,
+    KitItemSerialNumberController
+};
 
-use App\Http\Controllers\ProductController;
-use App\Http\Controllers\ProductSegmentController;
-use App\Http\Controllers\ProductSegmentStationController;
-use App\Http\Controllers\ProductSegmentProcessController;
+use App\Http\Controllers\{
+    ProductController,
+    ProductSegmentController,
+    ProductSegmentStationController,
+    ProductSegmentProcessController
+};
 
-use App\Http\Controllers\ManufacturingOrderHeaderController;
-use App\Http\Controllers\ManufacturingOrderController;
-use App\Http\Controllers\ManufacturingOrderStationController;
-use App\Http\Controllers\ManufacturingOrderSegmentController;
-use App\Http\Controllers\ManufacturingOrderProcessController;
+use App\Http\Controllers\{
+    TorqueToolController,
+    TorqueRecordController,
+    TorqueRecordItemController
+};
 
+use App\Http\Controllers\{
+    DashboardController
+};
 
-use App\Http\Controllers\TorqueToolController;
-use App\Http\Controllers\TorqueRecordController;
-use App\Http\Controllers\TorqueRecordItemController;
 
 // Route::get('/user', function (Request $request) {
 //     return $request->user();
@@ -68,7 +79,6 @@ Route::prefix('user-password')->middleware(['auth:sanctum'])->group(function () 
 });
 
 
-
 Route::apiResource('item', ItemController::class);
 
 Route::apiResource('kit-list', KitListController::class);
@@ -90,31 +100,35 @@ Route::prefix('serial')->group(function () {
     Route::post('/scan-serial', [KitItemSerialNumberController::class, 'scan_serial']);
 });
 
-Route::apiResource('product', ProductController::class);
-Route::apiResource('product-segment', ProductSegmentController::class);
-Route::apiResource('product-segment-station', ProductSegmentStationController::class);
-Route::apiResource('product-segment-process', ProductSegmentProcessController::class);
-
 Route::prefix('product-segment')->group(function () {
     Route::post('/sequence', [ProductSegmentController::class, 'sequence']);
 });
 
-Route::apiResource('manufacturing-order-header', ManufacturingOrderHeaderController::class);
-Route::apiResource('manufacturing-order', ManufacturingOrderController::class);
-Route::apiResource('manufacturing-order-segment', ManufacturingOrderSegmentController::class);
-Route::apiResource('manufacturing-order-station', ManufacturingOrderStationController::class);
-Route::apiResource('manufacturing-order-process', ManufacturingOrderProcessController::class);
+Route::middleware('auth:sanctum')->group(function () {
+    Route::apiResource('manufacturing-order-header', ManufacturingOrderHeaderController::class);
+    Route::apiResource('manufacturing-order', ManufacturingOrderController::class);
+    Route::apiResource('manufacturing-order-segment', ManufacturingOrderSegmentController::class);
+    Route::apiResource('manufacturing-order-station', ManufacturingOrderStationController::class);
+    Route::apiResource('manufacturing-order-process', ManufacturingOrderProcessController::class);
 
+    Route::apiResource('product', ProductController::class);
+    Route::apiResource('product-segment', ProductSegmentController::class);
+    Route::apiResource('product-segment-station', ProductSegmentStationController::class);
+    Route::apiResource('product-segment-process', ProductSegmentProcessController::class);
+
+    Route::apiResource('torque-tools', TorqueToolController::class);
+    Route::apiResource('torque-tools-record', TorqueRecordController::class);
+    Route::apiResource('torque-tools-record-item', TorqueRecordItemController::class);
+
+
+});
+
+Route::apiResource('dashboard', DashboardController::class);
 
 Route::get('/mo-clean', [ManufacturingOrderController::class, 'clean']);
 Route::get('/torque-clean', [TorqueToolController::class, 'clean']);
 
 Route::post('/scan-mo', [ManufacturingOrderController::class, 'scan']);
 Route::post('/scan-serial', [ManufacturingOrderStationController::class, 'scan']);
-
-
-Route::apiResource('torque-tools', TorqueToolController::class);
-Route::apiResource('torque-tools-record', TorqueRecordController::class);
-Route::apiResource('torque-tools-record-item', TorqueRecordItemController::class);
 
 Route::post('/scan-torque', [TorqueRecordController::class, 'scan']);

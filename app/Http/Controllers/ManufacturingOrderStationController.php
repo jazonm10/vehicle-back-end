@@ -485,10 +485,10 @@ class ManufacturingOrderStationController extends Controller
                 return response([
                     "errors" => [
                         "station_serial_number" => [
-                            "station_serial_number not found!"
+                            $serial_number . ' not found!'
                         ]
                     ],
-                    "message" => 'Serial number not found in station!'
+                    "message" => $serial_number . ' not found!'
                 ], 422);
             }
 
@@ -496,6 +496,18 @@ class ManufacturingOrderStationController extends Controller
                 ->where('manufacturing_order_segment_sequence_number', $manufacturing_order_segment_sequence_number)
                 ->whereIn('manufacturing_order_station_status_id', [1, 2])
                 ->first();
+
+
+            if (!$station) {
+                return response([
+                    "errors" => [
+                        "station_serial_number" => [
+                            $serial_number . " is already done!"
+                        ]
+                    ],
+                    "message" => $serial_number . " is already done!"
+                ], 422);
+            }
 
             // if ($station->manufacturing_order_station_status_id == 3) {
             //     return ManufacturingOrderStation::where('id', $station->id)
