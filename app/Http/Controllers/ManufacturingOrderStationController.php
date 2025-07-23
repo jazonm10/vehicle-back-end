@@ -76,30 +76,6 @@ class ManufacturingOrderStationController extends Controller
      */
     public function scan(Request $request)
     {
-        // $kit_serial = $request->input('kit_serial');
-        // $process_id = $request->input('process_id');
-        // $serial_number = $request->input('serial_number');
-        // $station_id = $request->input('station_id');
-
-        // $process = ManufacturingOrderProcess::find($process_id);
-
-        // $exist = ManufacturingOrderStation::where('serial_number', $serial_number)
-        // ->when($station_id, fn($q) => $q->where('id', $station_id))
-        // ->orderByDesc('id')
-        // ->first();
-
-        // return KitItemSerialNumber::where('kit_list_part_serial_number', $kit_serial)
-        //             ->whereIn('kit_list_item_serial_number_status_id', [1, 2])
-        //             ->whereHas('kit_list_item', function ($query) use ($process, $exist) {
-        //                 $ipn_number = $process->ipn_number;
-        //                 $ipn_number = preg_replace('/\s+/', '', $ipn_number);
-        //                 $ipn_number = explode("/", $ipn_number);
-
-        //                 $query->whereIn('ipn', $ipn_number);
-        //                 $query->where('mo_id', $exist->mo_id);
-        //             })
-        //             ->with(['kit_list_item'])
-        //             ->first();
 
         $serial_number = $request->input('serial_number');
         $status_id = $request->input('status_id');
@@ -516,9 +492,46 @@ class ManufacturingOrderStationController extends Controller
 
             return $station_data;
         }
+
+
+
         if ($manufacturing_order_segment_sequence_number) {
+
+
             $exist = ManufacturingOrderStation::where('serial_number', $serial_number)
                 ->first();
+
+
+            $pendingCount = ManufacturingOrderSegment::where('sequence_number', '<', $manufacturing_order_segment_sequence_number)
+                ->where('sequence_number', '>', 1)
+                ->where('manufacturing_order_segment_status_id', '!=', 2)
+                ->where('manufacturing_order_id', $exist->manufacturing_order_id)
+                ->with(['status', 'station'])
+                ->first();
+
+
+            // return [
+            //     "pending" => $pendingCount,
+            //     "serial_number" => $serial_number,
+            //     "manufacturing_order_segment_sequence_number" => $manufacturing_order_segment_sequence_number
+            // ];
+
+            if ($pendingCount) {
+                return response([
+                    "errors" => [
+                        "station_serial_number" => [
+                            $pendingCount->name . " still processing!"
+                        ]
+                    ],
+                    "message" => $pendingCount->name . " still processing!",
+                    "station_name" => $pendingCount->name,
+                    "top_level_serial_number" => $exist->top_level_serial_number,
+                    "mo_id" => $exist->mo_id,
+                    "data" => $pendingCount
+                ], 422);
+            }
+
+            return "hello";
 
             if (!$exist) {
                 return response([

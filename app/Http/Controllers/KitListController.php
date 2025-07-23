@@ -22,6 +22,8 @@ use Carbon\Carbon;
 
 use Illuminate\Http\Request;
 
+use App\Jobs\CreateManufacturingOrder;
+
 class KitListController extends Controller implements HasMiddleware
 {
     public static function middleware ()
@@ -101,6 +103,40 @@ class KitListController extends Controller implements HasMiddleware
     public function create()
     {
         //
+    }
+
+    public function store_backup(Request $request)
+    {
+        $exist = KitList::where('mo_id', $request->input('mo_id'))->first();
+
+        if ($exist) {
+            return response([
+                "errors" => [
+                    "mo_id" => ["mo_id already exist"]
+                ],
+                "message" => 'Manufacturing Order already exist',
+                "kit_list_status_id" => $exist->kit_list_status_id,
+                "id" => $exist->id
+            ], 422);
+        }
+
+        $product = Product::where('bom_item', $request->input('bom_item'))
+            ->where('bom_revision_number', $request->input('bom_revision_number'))
+            ->first();
+
+        if (!$product) {
+            return response([
+                "errors" => [
+                    "product_template_id" => ["product template not found!"]
+                ],
+                "message" => 'Product Template Not Found!'
+            ], 422);
+        }
+
+        // Dispatch to queue
+        CreateManufacturingOrder::dispatch($request->all());
+
+        return response(['message' => 'Kit List is being processed.'], 202);
     }
     public function store(Request $request)
     {
