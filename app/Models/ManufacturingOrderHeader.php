@@ -25,7 +25,18 @@ class ManufacturingOrderHeader extends Model
     public function manufacturing_order()
     {
         return $this->hasMany('App\Models\ManufacturingOrder', 'manufacturing_order_header_id', 'id')
-        ->with(['segment', 'status']);
+        ->with([
+            // 'segment_for_count',
+            'status'
+        ])->withCount([
+            'segment_for_count as segment_count',
+            'segment_for_count as segment_pending' => function ($query) {
+                $query->where('manufacturing_order_segment_status_id', 1);
+            },
+            'segment_for_count as segment_done' => function ($query) {
+                $query->where('manufacturing_order_segment_status_id', 2);
+            }
+        ]);
     }
 
     public function manufacturing_order_done()

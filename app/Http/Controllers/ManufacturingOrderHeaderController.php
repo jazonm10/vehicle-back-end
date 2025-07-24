@@ -33,17 +33,49 @@ class ManufacturingOrderHeaderController extends Controller implements HasMiddle
             $query->orWhere('mo_id', 'like', '%'.$filter.'%');
         });
 
-        return $result->with(['manufacturing_order', 'status'])
+        $posts = $result->with(['manufacturing_order', 'status'])
         ->withCount([
             'manufacturing_order',
-            'manufacturing_order as pending' => function ($query) {
+            'manufacturing_order as manufacturing_order_pending' => function ($query) {
                 $query->where('manufacturing_order_status_id', 1);
             },
-            'manufacturing_order as done' => function ($query) {
+            'manufacturing_order as manufacturing_order_done' => function ($query) {
                 $query->where('manufacturing_order_status_id', 2);
             }
         ])
         ->paginate($request->input('per_row'));
+
+        foreach ($posts as $index => $post) {
+            $segment_count = 0;
+            $segment_pending = 0;
+            $segment_done = 0;
+
+            // $station_count = 0;
+            // $station_pending = 0;
+            // $station_done = 0;
+
+            foreach ($post['manufacturing_order'] as $manufacturing_order) {
+                $segment_count += $manufacturing_order['segment_count'];
+                $segment_pending += $manufacturing_order['segment_pending'];
+                $segment_done += $manufacturing_order['segment_done'];
+
+
+                // foreach ($manufacturing_order['segment_for_count'] as $segment_for_count) {
+                //     $station_count += $segment_for_count['station_count'];
+                //     $station_pending += $segment_for_count['station_pending'];
+                //     $station_done += $segment_for_count['station_done'];
+                // }
+            }
+            $posts[$index]['segment_count'] = $segment_count;
+            $posts[$index]['segment_pending'] = $segment_pending;
+            $posts[$index]['segment_done'] = $segment_done;
+
+            // $posts[$index]['station_count'] = $station_count;
+            // $posts[$index]['station_pending'] = $station_pending;
+            // $posts[$index]['station_done'] = $station_done;
+        }
+
+        return $posts;
     }
 
     /**

@@ -28,6 +28,23 @@ class ManufacturingOrder extends Model
         return $this->hasMany('App\Models\ManufacturingOrderSegment', 'manufacturing_order_id', 'id')->with(['status']);
     }
 
+    public function segment_for_count()
+    {
+        return $this->hasMany('App\Models\ManufacturingOrderSegment', 'manufacturing_order_id', 'id')
+        ->with(['status'])->withCount([
+            'station as station_count',
+            'station as station_pending' => function ($query) {
+                $query->where('manufacturing_order_station_status_id', 1);
+            },
+            'station as station_abi' => function ($query) {
+                $query->where('manufacturing_order_station_status_id', 2);
+            },
+            'station as station_done' => function ($query) {
+                $query->where('manufacturing_order_station_status_id', 3);
+            }
+        ]);
+    }
+
     public function status()
     {
         return $this->hasOne('App\Models\ManufacturingOrderStatus', 'id', 'manufacturing_order_status_id');

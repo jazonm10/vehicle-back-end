@@ -6,6 +6,8 @@ use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
+use App\Models\TorqueRecordItem;
+
 class TorqueRecordItemSeeder extends Seeder
 {
     /**
@@ -14,7 +16,7 @@ class TorqueRecordItemSeeder extends Seeder
     public function run(): void
     {
 
-
+        TorqueRecordItem::truncate();
         $torqueTemplates = [
             [
                 'name' => 'Low Torque',
@@ -60,8 +62,9 @@ class TorqueRecordItemSeeder extends Seeder
                 // 4) Add 3 child items per record
                 for ($i = 0; $i < 3; $i++) {
                     $values = [
-                        'reading1' => rand(10, 100) / 10,
-                        'reading2' => rand(10, 100) / 10,
+                        rand(10, 100) / 10,
+                        rand(10, 100) / 10,
+                        rand(10, 100) / 10
                     ];
 
                     // $average = array_sum($values) / count($values);
