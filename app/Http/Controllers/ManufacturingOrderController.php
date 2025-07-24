@@ -23,6 +23,8 @@ use Illuminate\Routing\Controllers\Middleware;
 
 use Carbon\Carbon;
 
+use Illuminate\Support\Facades\DB;
+
 class ManufacturingOrderController extends Controller implements HasMiddleware
 {
     public static function middleware ()

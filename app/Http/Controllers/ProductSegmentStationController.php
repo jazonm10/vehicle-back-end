@@ -51,8 +51,21 @@ class ProductSegmentStationController extends Controller
             // 'product_code' => 'required'
         ]);
 
+        $sequence_number = 1;
+
+        $product_segment_station = ProductSegmentStation::where('product_segment_id', $request->product_segment_id)
+            ->orderBy('id', 'desc')
+            ->first();
+
+        if (!$sequence_number) {
+            $sequence_number = 1;
+        } else {
+            $sequence_number = $product_segment_station->sequence_number + 1;
+        }
+
         $result = ProductSegmentStation::create([
             'product_segment_id' => $request->product_segment_id,
+            'sequence_number' => $sequence_number,
             'name' => $request->name,
             'description' => $request->description,
             'product_code' => $request->product_code,

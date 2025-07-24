@@ -7,6 +7,8 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
 
+use Illuminate\Support\Facades\DB;
+
 class ManufacturingOrderHeaderController extends Controller implements HasMiddleware
 {
     public static function middleware ()
@@ -35,16 +37,10 @@ class ManufacturingOrderHeaderController extends Controller implements HasMiddle
         ->withCount([
             'manufacturing_order',
             'manufacturing_order as pending' => function ($query) {
-                // $query->where('manufacturing_order_status_id', 1);
-                $query->whereHas('segment', function ($query) {
-                    $query->where('manufacturing_order_segment_status_id', 1);
-                });
+                $query->where('manufacturing_order_status_id', 1);
             },
             'manufacturing_order as done' => function ($query) {
-                // $query->where('manufacturing_order_status_id', 2);
-                $query->whereHas('segment', function ($query) {
-                    $query->where('manufacturing_order_segment_status_id', 3);
-                });
+                $query->where('manufacturing_order_status_id', 2);
             }
         ])
         ->paginate($request->input('per_row'));
