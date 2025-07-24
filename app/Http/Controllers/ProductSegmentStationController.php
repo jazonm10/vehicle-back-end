@@ -57,7 +57,7 @@ class ProductSegmentStationController extends Controller
             ->orderBy('id', 'desc')
             ->first();
 
-        if (!$sequence_number) {
+        if (!$product_segment_station) {
             $sequence_number = 1;
         } else {
             $sequence_number = $product_segment_station->sequence_number + 1;

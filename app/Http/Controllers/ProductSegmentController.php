@@ -30,7 +30,7 @@ class ProductSegmentController extends Controller
             $respond->where('product_id', $product_id);
         }
 
-        
+
         if ($order_by) {
             return $respond->with(['station'])
             ->orderBy($order_by, 'asc')
@@ -60,8 +60,21 @@ class ProductSegmentController extends Controller
             'name' => 'required'
         ]);
 
+        $sequence_number = 1;
+
+        $product_segment = ProductSegment::where('product_id', $request->product_id)
+            ->orderBy('id', 'desc')
+            ->first();
+
+        if (!$product_segment) {
+            $sequence_number = 1;
+        } else {
+            $sequence_number = $product_segment->sequence_number + 1;
+        }
+
         $result = ProductSegment::create([
             'product_id' => $request->product_id,
+            'sequence_number' => $sequence_number,
             'name' => $request->name,
             'description' => $request->description,
             'product_code' => $request->product_code,
