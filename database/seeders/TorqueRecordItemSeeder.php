@@ -13,7 +13,7 @@ class TorqueRecordItemSeeder extends Seeder
      */
     public function run(): void
     {
-        
+
 
         $torqueTemplates = [
             [
@@ -64,14 +64,14 @@ class TorqueRecordItemSeeder extends Seeder
                         'reading2' => rand(10, 100) / 10,
                     ];
 
-                    $average = array_sum($values) / count($values);
+                    // $average = array_sum($values) / count($values);
 
                     DB::table('torque_record_items')->insert([
                         'torque_record_id' => $recordId,
                         'min' => rand((int)($torque->min * 100), (int)($torque->max * 100)) / 100,
                         'max' => rand((int)($torque->max * 100), (int)($torque->max * 120)) / 100,
                         'value' => json_encode($values),
-                        'average' => $average,
+                        // 'average' => $average,
                         'created_at' => now(),
                         'updated_at' => now(),
                     ]);
