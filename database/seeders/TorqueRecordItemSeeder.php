@@ -6,6 +6,7 @@ use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
+use App\Models\TorqueRecord;
 use App\Models\TorqueRecordItem;
 
 class TorqueRecordItemSeeder extends Seeder
@@ -17,6 +18,7 @@ class TorqueRecordItemSeeder extends Seeder
     {
 
         TorqueRecordItem::truncate();
+        TorqueRecord::truncate();
         $torqueTemplates = [
             [
                 'name' => 'Low Torque',
