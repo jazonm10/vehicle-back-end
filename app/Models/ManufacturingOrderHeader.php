@@ -28,6 +28,12 @@ class ManufacturingOrderHeader extends Model
         ->with(['segment', 'status']);
     }
 
+    public function manufacturing_order_done()
+    {
+        return $this->hasMany('App\Models\ManufacturingOrder', 'manufacturing_order_header_id', 'id')
+        ->where('manufacturing_order_status_id', 2);
+    }
+
     public function status()
     {
         return $this->hasOne('App\Models\ManufacturingOrderHeaderStatus', 'id', 'manufacturing_order_header_status_id');

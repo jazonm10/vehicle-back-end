@@ -32,6 +32,21 @@ class ManufacturingOrderHeaderController extends Controller implements HasMiddle
         });
 
         return $result->with(['manufacturing_order', 'status'])
+        ->withCount([
+            'manufacturing_order',
+            'manufacturing_order as pending' => function ($query) {
+                // $query->where('manufacturing_order_status_id', 1);
+                $query->whereHas('segment', function ($query) {
+                    $query->where('manufacturing_order_segment_status_id', 1);
+                });
+            },
+            'manufacturing_order as done' => function ($query) {
+                // $query->where('manufacturing_order_status_id', 2);
+                $query->whereHas('segment', function ($query) {
+                    $query->where('manufacturing_order_segment_status_id', 3);
+                });
+            }
+        ])
         ->paginate($request->input('per_row'));
     }
 
