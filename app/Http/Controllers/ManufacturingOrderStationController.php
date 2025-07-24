@@ -874,9 +874,6 @@ class ManufacturingOrderStationController extends Controller
             ManufacturingOrderSegment::find($manufacture_order_station->manufacturing_order_segment_id)->update([
                 'manufacturing_order_segment_status_id' => 2
             ]);
-            ManufacturingOrderSegment::find($manufacture_order_station->manufacturing_order_segment_id)->update([
-                'manufacturing_order_segment_status_id' => 2
-            ]);
         }
     }
 
