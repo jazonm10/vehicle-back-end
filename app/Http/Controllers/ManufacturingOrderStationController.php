@@ -860,6 +860,7 @@ class ManufacturingOrderStationController extends Controller
         $station_id = $request->input('station_id');
 
         $manufacture_order_station = ManufacturingOrderStation::where('serial_number', $serial_number)
+        ->where('manufacturing_order_segment_sequence_number', $manufacturing_order_segment_sequence_number)
         ->when($station_id, fn($q) => $q->where('id', $station_id))
         ->first();
 
@@ -870,6 +871,9 @@ class ManufacturingOrderStationController extends Controller
 
         // If none are open, mark parent as done
         if ($count === 0) {
+            ManufacturingOrderSegment::find($manufacture_order_station->manufacturing_order_segment_id)->update([
+                'manufacturing_order_segment_status_id' => 2
+            ]);
             ManufacturingOrderSegment::find($manufacture_order_station->manufacturing_order_segment_id)->update([
                 'manufacturing_order_segment_status_id' => 2
             ]);
