@@ -121,7 +121,11 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::apiResource('torque-tools-record-item', TorqueRecordItemController::class);
 
 
+    Route::get('/manufacturing-order-view-mo', [ManufacturingOrderController::class, 'view_mo']);
+
+
 });
+
 
 Route::apiResource('dashboard', DashboardController::class);
 

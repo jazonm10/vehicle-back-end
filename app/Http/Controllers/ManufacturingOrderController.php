@@ -89,11 +89,17 @@ class ManufacturingOrderController extends Controller implements HasMiddleware
         $with_station = $request->input('with_station');
         $with_process = $request->input('with_process');
 
+        $mo_header_id = $request->input('mo_header_id');
+
         $respond = ManufacturingOrder::where(function ($query) use ($filter) {
             if ($filter) {
                 $query->where('description', 'like', '%'.$filter.'%');
             }
         });
+
+        if ($mo_header_id) {
+            $respond->where('manufacturing_order_header_id', $mo_header_id);
+        }
 
         if ($mo_id) {
             $respond->where('mo_id', $mo_id);
@@ -114,6 +120,48 @@ class ManufacturingOrderController extends Controller implements HasMiddleware
         return $respond->with(['status'])
         ->withCount(['process_done', 'process_all'])
         ->paginate($request->input('per_row'));
+    }
+
+    public function view_mo(Request $request)
+    {
+        $filter = $request->input('filter');
+
+        $result = ManufacturingOrder::query();
+        // $result->whereNotIn('id', [1]);
+        $result->where(function ($query) use ($filter) {
+            $query->where('serial_number', 'like', '%'.$filter.'%');
+            $query->orWhere('product_name', 'like', '%'.$filter.'%');
+            $query->orWhere('mo_id', 'like', '%'.$filter.'%');
+        });
+
+        $posts = $result->with(['segment_for_count', 'status'])
+        ->withCount([
+            'segment_for_count',
+            'segment_for_count as segment_pending' => function ($query) {
+                $query->where('manufacturing_order_segment_status_id', 1);
+            },
+            'segment_for_count as segment_done' => function ($query) {
+                $query->where('manufacturing_order_segment_status_id', 2);
+            }
+        ])
+        ->paginate($request->input('per_row'));
+
+        foreach ($posts as $index => $post) {
+            $station_count = 0;
+            $station_pending = 0;
+            $station_done = 0;
+
+            foreach ($post['segment_for_count'] as $segment_for_count) {
+                $station_count += $segment_for_count['station_count'];
+                $station_pending += $segment_for_count['station_pending'];
+                $station_done += $segment_for_count['station_done'];
+            }
+            $posts[$index]['station_count'] = $station_count;
+            $posts[$index]['station_pending'] = $station_pending;
+            $posts[$index]['station_done'] = $station_done;
+        }
+
+        return $posts;
     }
 
     /**
