@@ -211,7 +211,7 @@ class ManufacturingOrderStationController extends Controller
                     'manufacturing_order_station_status_id' => $status_id
                 ]);
 
-                $this->updateSegmentifDone($request);
+                $this->updateSegmentifDone($request, 1);
 
                 // if ($status_id === 3) {
                 //     ManufacturingOrderStation::where('serial_number', $serial_number)
@@ -589,7 +589,7 @@ class ManufacturingOrderStationController extends Controller
                 // ->with(['process', 'duration'])
                 // ->get();
                 if ($status_id) {
-                    return $this->status($request, $station, $latest);
+                    return $this->status($request, $station, $latest, $manufacturing_order_segment_sequence_number);
                 }
                 if ($process_id) {
                     return $this->process($request, $station);
@@ -606,7 +606,7 @@ class ManufacturingOrderStationController extends Controller
 
     }
 
-    public function status($request, $station, $latest)
+    public function status($request, $station, $latest, $manufacturing_order_segment_sequence_number)
     {
         $status_id = $request->input('status_id');
         $employee_rfid = $request->input('employee_rfid');
@@ -651,7 +651,7 @@ class ManufacturingOrderStationController extends Controller
             'manufacturing_order_station_status_id' => $status_id
         ]);
 
-        $this->updateSegmentifDone($request);
+        $this->updateSegmentifDone($request, $manufacturing_order_segment_sequence_number);
         return ManufacturingOrderStation::where('id', $station->id)
                 ->with(['process', 'duration'])
                 ->get();
@@ -847,7 +847,7 @@ class ManufacturingOrderStationController extends Controller
                 ->get();
     }
 
-    public function updateSegmentifDone($request)
+    public function updateSegmentifDone($request, $manufacturing_order_segment_sequence_number)
     {
         // Count how many children are still open
 
@@ -864,7 +864,7 @@ class ManufacturingOrderStationController extends Controller
         ->first();
 
         $count = ManufacturingOrderStation::where('manufacturing_order_station_status_id', '!=', 3)
-        ->where('manufacturing_order_segment_sequence_number', $manufacture_order_station->manufacturing_order_segment_sequence_number)
+        ->where('manufacturing_order_segment_sequence_number', $manufacturing_order_segment_sequence_number)
         ->where('top_level_serial_number', $manufacture_order_station->top_level_serial_number)
         ->count();
 
