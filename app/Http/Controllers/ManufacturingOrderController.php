@@ -151,10 +151,12 @@ class ManufacturingOrderController extends Controller implements HasMiddleware
             $station_pending = 0;
             $station_done = 0;
 
-            foreach ($post['station'] as $station) {
-                $station_count += $station['station_count'];
-                $station_pending += $station['station_pending'];
-                $station_done += $station['station_done'];
+            foreach ($post['segment_for_count'] as $segment_for_count) {
+                foreach ($segment_for_count['station'] as $station) {
+                    $station_count += $station['station_count'];
+                    $station_pending += $station['station_pending'];
+                    $station_done += $station['station_done'];
+                }
             }
             $posts[$index]['station_count'] = $station_count;
             $posts[$index]['station_pending'] = $station_pending;
