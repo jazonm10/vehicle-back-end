@@ -607,7 +607,29 @@ class ManufacturingOrderStationController extends Controller
                 // return ManufacturingOrderStation::where('id', $station->id)
                 //     ->with(['process', 'duration'])
                 //     ->get();
+            } else {
+            // Record exists with both start and end time: insert new start_time
+            // back to status 1 = open
+            if ($exist->manufacturing_order_station_status_id == 2) {
+                ManufacturingOrderStation::find($exist->id)->update([
+                    'manufacturing_order_station_status_id' => 4
+                ]);
+
+                ManufacturingOrderStationDuration::create([
+                    'manufacturing_order_station_id' => $exist->id,
+                    'manufacturing_order_station_status_id' => 1,
+                    'serial_number' => $serial_number,
+                    'start_time' => $now,
+                    'manage_user_start' => $manage_user
+                ]);
+
+                return ManufacturingOrderStation::where('serial_number', $serial_number)
+                ->with(['process', 'duration'])
+                ->get();
+
             }
+
+        }
             return ManufacturingOrderStation::where('id', $station->id)
                 ->with(['process', 'duration'])
                 ->get();
