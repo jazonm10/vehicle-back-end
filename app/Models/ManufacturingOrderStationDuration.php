@@ -16,4 +16,9 @@ class ManufacturingOrderStationDuration extends Model
         'serial_number',
         'start_time', 'end_time', 'remarks'
     ];
+
+    public function status()
+    {
+        return $this->hasOne('App\Models\ManufacturingOrderStationStatus', 'id', 'manufacturing_order_station_status_id');
+    }
 }
