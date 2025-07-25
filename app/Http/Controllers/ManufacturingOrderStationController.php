@@ -586,8 +586,8 @@ class ManufacturingOrderStationController extends Controller
                     'manage_user_start' => $manage_user
                 ]);
 
-                $update_status = ManufacturingOrderStation::find($station->id);
-                $update_status->update([
+                $station_status = ManufacturingOrderStation::find($station->id);
+                $station_status->update([
                     'manufacturing_order_station_status_id' => 4
                 ]);
 
