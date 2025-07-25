@@ -36,7 +36,7 @@ class ManufacturingOrderStationController extends Controller
             $respond->where('manufacturing_order_segment_id', $manufacturing_order_segment_id);
         }
 
-        return $respond->with(['duration', 'process'])->orderBy('id', 'asc')->get();
+        return $respond->with(['duration', 'process', 'status'])->orderBy('id', 'asc')->get();
     }
 
     /**
