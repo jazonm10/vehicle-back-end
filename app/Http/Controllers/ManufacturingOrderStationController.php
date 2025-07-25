@@ -162,6 +162,11 @@ class ManufacturingOrderStationController extends Controller
                 'manage_user_start' => $manage_user
             ]);
 
+            $station_status = ManufacturingOrderStation::find($exist->id);
+            $station_status->update([
+                'manufacturing_order_station_status_id' => 4
+            ]);
+
             return ManufacturingOrderStation::where('serial_number', $serial_number)
             ->when($station_id, fn($q) => $q->where('id', $station_id))
             ->with(['process', 'duration'])
@@ -579,6 +584,11 @@ class ManufacturingOrderStationController extends Controller
                     'serial_number' => $serial_number,
                     'start_time' => $now,
                     'manage_user_start' => $manage_user
+                ]);
+
+                $update_status = ManufacturingOrderStation::find($station->id);
+                $update_status->update([
+                    'manufacturing_order_station_status_id' => 4
                 ]);
 
                 // return ManufacturingOrderStation::where('id', $station->id)
