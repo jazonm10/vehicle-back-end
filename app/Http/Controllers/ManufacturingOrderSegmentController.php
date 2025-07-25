@@ -50,8 +50,10 @@ class ManufacturingOrderSegmentController extends Controller
         $order_by = $request->input('order_by');
 
         $respond = ManufacturingOrderSegment::where(function ($query) use ($filter) {
-            $query->where('name', 'like', '%'.$filter.'%');
+            $query->where('name', 'like', '%'.$filter.'%')
         });
+
+        $respond->where('sequence_number', '!=', 1);
 
         if ($id) {
             $respond->where('id', $id);
