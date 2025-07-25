@@ -61,7 +61,7 @@ class ManufacturingOrderSegmentController extends Controller
             $respond->where('manufacturing_order_id', $manufacturing_order_id);
         }
 
-        $posts = $result->with(['segment_for_count', 'status'])
+        $posts = $respond->with(['segment_for_count', 'status'])
         ->withCount([
             'segment_for_count',
             'segment_for_count as segment_pending' => function ($query) {
