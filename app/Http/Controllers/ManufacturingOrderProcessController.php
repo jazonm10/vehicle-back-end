@@ -39,7 +39,7 @@ class ManufacturingOrderProcessController extends Controller
 
         return ManufacturingOrderStation::where('id', $manufacturing_order_station_id)
         ->with(['duration', 'process'])
-        ->get();
+        ->first();
     }
 
     /**
