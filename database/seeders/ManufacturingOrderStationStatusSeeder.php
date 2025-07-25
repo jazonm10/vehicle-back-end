@@ -28,7 +28,7 @@ class ManufacturingOrderStationStatusSeeder extends Seeder
             [
                 'name' => 'DONE',
                 'description' => 'N/A',
-                'color' => '#21BA45'
+                'color' => '#002855'
             ],
             [
                 'name' => 'PROCESSING',
