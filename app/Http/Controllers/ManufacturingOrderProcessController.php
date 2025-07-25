@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ManufacturingOrderStation;
 use App\Models\ManufacturingOrderProcess;
 
 use Illuminate\Http\Request;
@@ -30,6 +31,15 @@ class ManufacturingOrderProcessController extends Controller
         }
 
         return $respond->with(['serial'])->orderBy('id', 'asc')->get();
+    }
+
+    public function view_process(Request $request)
+    {
+        $manufacturing_order_station_id = $request->input('manufacturing_order_station_id');
+
+        return ManufacturingOrderStation::where('manufacturing_order_station_id', $manufacturing_order_station_id)
+        ->with(['duration', 'process'])
+        ->get();
     }
 
     /**
