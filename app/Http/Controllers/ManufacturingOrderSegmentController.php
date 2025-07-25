@@ -61,14 +61,17 @@ class ManufacturingOrderSegmentController extends Controller
             $respond->where('manufacturing_order_id', $manufacturing_order_id);
         }
 
-        $posts = $respond->with(['segment_for_count', 'status'])
+        return $respond->with(['station', 'status'])
         ->withCount([
-            'segment_for_count',
-            'segment_for_count as segment_pending' => function ($query) {
-                $query->where('manufacturing_order_segment_status_id', 1);
+            'station',
+            'station as station_pending' => function ($query) {
+                $query->where('manufacturing_order_station_status_id', 1);
             },
-            'segment_for_count as segment_done' => function ($query) {
-                $query->where('manufacturing_order_segment_status_id', 2);
+            'station as station_abi' => function ($query) {
+                $query->where('manufacturing_order_station_status_id', 2);
+            },
+            'station as station_done' => function ($query) {
+                $query->where('manufacturing_order_station_status_id', 3);
             }
         ])
         ->get();
