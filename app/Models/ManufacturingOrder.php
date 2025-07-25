@@ -35,12 +35,15 @@ class ManufacturingOrder extends Model
             'station as station_count',
             'station as station_pending' => function ($query) {
                 $query->where('manufacturing_order_station_status_id', 1);
+                $query->where('sequence_number', '!=', 1);
             },
             'station as station_abi' => function ($query) {
                 $query->where('manufacturing_order_station_status_id', 2);
+                $query->where('sequence_number', '!=', 1);
             },
             'station as station_done' => function ($query) {
                 $query->where('manufacturing_order_station_status_id', 3);
+                $query->where('sequence_number', '!=', 1);
             }
         ]);
     }
