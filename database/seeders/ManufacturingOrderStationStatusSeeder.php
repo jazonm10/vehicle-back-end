@@ -23,12 +23,12 @@ class ManufacturingOrderStationStatusSeeder extends Seeder
             [
                 'name' => 'ABI',
                 'description' => 'N/A',
-                'color' => '#fdd835'
+                'color' => '#E51400'
             ],
             [
                 'name' => 'DONE',
                 'description' => 'N/A',
-                'color' => '#002855'
+                'color' => '#0050EF'
             ],
             [
                 'name' => 'PROCESSING',
