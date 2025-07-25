@@ -623,9 +623,9 @@ class ManufacturingOrderStationController extends Controller
                         'manage_user_start' => $manage_user
                     ]);
 
-                    return ManufacturingOrderStation::where('serial_number', $serial_number)
-                    ->with(['process', 'duration'])
-                    ->get();
+                    return ManufacturingOrderStation::where('id', $station->id)
+                            ->with(['process', 'duration'])
+                            ->get();
 
                 }
 
