@@ -247,7 +247,7 @@ class ManufacturingOrderStationController extends Controller
 
 
                         $kit_serial_result = KitItemSerialNumber::where('kit_list_part_serial_number', $kit_serial)
-                        ->whereIn('kit_list_item_serial_number_status_id', [1, 2, 4])
+                        ->whereIn('kit_list_item_serial_number_status_id', [1, 2])
                         ->whereHas('kit_list_item', function ($query) use ($process, $exist) {
                             $ipn_number = $process->ipn_number;
                             $ipn_number = preg_replace('/\s+/', '', $ipn_number);
