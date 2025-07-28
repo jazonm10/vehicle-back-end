@@ -427,12 +427,12 @@ class ManufacturingOrderStationController extends Controller
             // back to status 1 = open
             if ($exist->manufacturing_order_station_status_id == 2) {
                 ManufacturingOrderStation::find($exist->id)->update([
-                    'manufacturing_order_station_status_id' => 1
+                    'manufacturing_order_station_status_id' => 4
                 ]);
 
                 ManufacturingOrderStationDuration::create([
                     'manufacturing_order_station_id' => $exist->id,
-                    'manufacturing_order_station_status_id' => 1,
+                    'manufacturing_order_station_status_id' => 4,
                     'serial_number' => $serial_number,
                     'start_time' => $now,
                     'manage_user_start' => $manage_user
@@ -617,7 +617,7 @@ class ManufacturingOrderStationController extends Controller
 
                     ManufacturingOrderStationDuration::create([
                         'manufacturing_order_station_id' => $station->id,
-                        'manufacturing_order_station_status_id' => 1,
+                        'manufacturing_order_station_status_id' => 4,
                         'serial_number' => $serial_number,
                         'start_time' => $now,
                         'manage_user_start' => $manage_user
