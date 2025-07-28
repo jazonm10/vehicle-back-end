@@ -122,6 +122,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
 
     Route::get('/manufacturing-order-view-mo', [ManufacturingOrderController::class, 'view_mo']);
+    Route::get('/manufacturing-order-view-station', [ManufacturingOrderController::class, 'view_station']);
     Route::get('/manufacturing-order-view-segment', [ManufacturingOrderSegmentController::class, 'view_segment']);
     Route::get('/manufacturing-order-view-process', [ManufacturingOrderProcessController::class, 'view_process']);
 

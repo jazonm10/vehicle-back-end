@@ -164,6 +164,32 @@ class ManufacturingOrderController extends Controller implements HasMiddleware
         return $posts;
     }
 
+
+
+    public function view_station(Request $request)
+    {
+        $mo_id = $request->input('mo_id');
+        // $manufacturing_order_segment_id = $request->input('manufacturing_order_segment_id');
+
+        // $respond = ManufacturingOrderStation::where(function ($query) use ($filter) {
+        //     $query->where('name', 'like', '%'.$filter.'%');
+        // });
+        $respond = ManufacturingOrderStation::query();
+
+        if ($mo_id) {
+            $respond->where('mo_id', $mo_id);
+        }
+
+        // if ($manufacturing_order_segment_id) {
+        //     $respond->where('manufacturing_order_segment_id', $manufacturing_order_segment_id);
+        // }
+
+        return $respond->with(['duration', 'process', 'status'])
+        ->groupBy('sequence_number')
+        ->orderBy('sequence_number', 'asc')
+        ->get();
+    }
+
     /**
      * Show the form for creating a new resource.
      */
