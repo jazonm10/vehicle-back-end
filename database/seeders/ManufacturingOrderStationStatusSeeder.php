@@ -23,17 +23,17 @@ class ManufacturingOrderStationStatusSeeder extends Seeder
             [
                 'name' => 'ABI',
                 'description' => 'N/A',
-                'color' => '#E51400'
+                'color' => '#C10015'
             ],
             [
                 'name' => 'DONE',
                 'description' => 'N/A',
-                'color' => '#0050EF'
+                'color' => '#1976D2'
             ],
             [
                 'name' => 'PROCESSING',
                 'description' => 'N/A',
-                'color' => '#fdd835'
+                'color' => '#F2C037'
             ]
         ];
         foreach ($status as $key=>$value) {

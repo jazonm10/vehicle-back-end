@@ -23,12 +23,12 @@ class ManufacturingOrderHeaderStatusSeeder extends Seeder
             [
                 'name' => 'ON PROCESS',
                 'description' => 'N/A',
-                'color' => '#fdd835'
+                'color' => '#F2C037'
             ],
             [
                 'name' => 'COMPLETE',
                 'description' => 'N/A',
-                'color' => '#21BA45'
+                'color' => '#1976D2'
             ]
         ];
         foreach ($status as $key=>$value) {
