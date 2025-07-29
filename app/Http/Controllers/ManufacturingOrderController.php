@@ -125,6 +125,7 @@ class ManufacturingOrderController extends Controller implements HasMiddleware
     public function view_mo(Request $request)
     {
         $filter = $request->input('filter');
+        $mo_header_id = $request->input('mo_header_id');
 
         $result = ManufacturingOrder::query();
         // $result->whereNotIn('id', [1]);
@@ -133,6 +134,10 @@ class ManufacturingOrderController extends Controller implements HasMiddleware
             $query->orWhere('product_name', 'like', '%'.$filter.'%');
             $query->orWhere('mo_id', 'like', '%'.$filter.'%');
         });
+
+        if ($mo_header_id) {
+            $result->where('manufacturing_order_header_id', $mo_header_id);
+        }
 
         $posts = $result->with(['segment_for_count', 'status'])
         ->withCount([
@@ -169,25 +174,35 @@ class ManufacturingOrderController extends Controller implements HasMiddleware
     public function view_station(Request $request)
     {
         $mo_id = $request->input('mo_id');
-        // $manufacturing_order_segment_id = $request->input('manufacturing_order_segment_id');
 
-        // $respond = ManufacturingOrderStation::where(function ($query) use ($filter) {
-        //     $query->where('name', 'like', '%'.$filter.'%');
-        // });
-        $respond = ManufacturingOrderStation::query();
 
-        if ($mo_id) {
-            $respond->where('mo_id', $mo_id);
-        }
+        return DB::table('manufacturing_order_stations')
+            ->select(
+                'sequence_number', 'name', 'mo_id',
+                DB::raw("COUNT(CASE WHEN manufacturing_order_station_status_id = 1 THEN 1 END) as pending_count"),
+                DB::raw("COUNT(CASE WHEN manufacturing_order_station_status_id = 2 THEN 1 END) as abi_count"),
+                DB::raw("COUNT(CASE WHEN manufacturing_order_station_status_id = 3 THEN 1 END) as done_count")
+            )
+            ->where('mo_id', $mo_id)
+            ->where('manufacturing_order_segment_sequence_number', 1)
+            ->groupBy('sequence_number', 'name', 'mo_id')
+            ->orderBy('sequence_number')
+            ->get();
+    }
 
-        // if ($manufacturing_order_segment_id) {
-        //     $respond->where('manufacturing_order_segment_id', $manufacturing_order_segment_id);
-        // }
+    public function view_station_list(Request $request)
+    {
+        $mo_id = $request->input('mo_id');
+        $sequence_number = $request->input('sequence_number');
+        $filter = $request->input('filter');
 
-        return $respond->with(['duration', 'process', 'status'])
-        ->groupBy('sequence_number')
-        ->orderBy('sequence_number', 'asc')
-        ->get();
+        return ManufacturingOrderStation::where('mo_id', $mo_id)
+            ->where('serial_number', 'like', '%'.$filter.'%')
+            ->where('sequence_number', $sequence_number)
+            ->where('manufacturing_order_segment_sequence_number', 1)
+            ->with(['status'])
+            // ->orderBy('sequence_number')
+            ->get();
     }
 
     /**
