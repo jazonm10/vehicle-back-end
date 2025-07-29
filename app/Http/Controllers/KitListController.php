@@ -105,7 +105,7 @@ class KitListController extends Controller implements HasMiddleware
         //
     }
 
-    public function store_backup(Request $request)
+    public function store(Request $request)
     {
         $exist = KitList::where('mo_id', $request->input('mo_id'))->first();
 
@@ -138,7 +138,7 @@ class KitListController extends Controller implements HasMiddleware
 
         return response(['message' => 'Kit List is being processed.'], 202);
     }
-    public function store(Request $request)
+    public function store_backup(Request $request)
     {
 
         $exist = KitList::where('mo_id', $request->input('mo_id'))
