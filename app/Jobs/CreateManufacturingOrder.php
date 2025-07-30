@@ -69,7 +69,7 @@ class CreateManufacturingOrder implements ShouldQueue
             'ref_number' => $data["mo_id"],
             'ref_number_count' => 1,
             'product_id' => $product->id,
-            'product_name' => $product->name,
+            'product_name' => $data["description"],
             'mo_id' => $data["mo_id"],
             'bom_item' => $data["bom_item"],
             'bom_revision_number' => $data["bom_revision_number"]
