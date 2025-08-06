@@ -291,7 +291,8 @@ class ManufacturingOrderStationController extends Controller
 
                                 ManufacturingOrderSerial::create([
                                     'manufacturing_order_process_id' => $process_id,
-                                    'serial_number' => $kit_serial
+                                    'serial_number' => $kit_serial,
+                                    'name' => $kit_serial_result->kit_list_item->description
                                 ]);
                             } else {
                                 return response([
@@ -389,7 +390,8 @@ class ManufacturingOrderStationController extends Controller
 
                                 $manufacture_order_serial = ManufacturingOrderSerial::create([
                                     'manufacturing_order_process_id' => $process_id,
-                                    'serial_number' => $kit_serial
+                                    'serial_number' => $kit_serial,
+                                    'name' => $serial_result->name
                                 ]);
 
                                 $serial_result->update([
@@ -748,7 +750,8 @@ class ManufacturingOrderStationController extends Controller
 
                             ManufacturingOrderSerial::create([
                                 'manufacturing_order_process_id' => $process_id,
-                                'serial_number' => $kit_serial
+                                'serial_number' => $kit_serial,
+                                'name' => $kit_serial_result->kit_list_item->name
                             ]);
                         } else {
                             return response([
@@ -848,7 +851,8 @@ class ManufacturingOrderStationController extends Controller
 
                             $manufacture_order_serial = ManufacturingOrderSerial::create([
                                 'manufacturing_order_process_id' => $process_id,
-                                'serial_number' => $kit_serial
+                                'serial_number' => $kit_serial,
+                                'name' => $serial_result->name
                             ]);
 
                             $serial_result->update([

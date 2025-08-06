@@ -16,9 +16,13 @@ class ManufacturingOrderProcess extends Model
         'manufacturing_order_process_status_id',
         'name',
         'ipn_number',
-        'is_kit_list',
         'serial_quantity',
-        'serial_count'
+        'serial_count',
+        'is_kit_list',
+        'invoice_serial_number',
+        'harness_serial_number',
+        'machine_tool_torque_name',
+        'machine_tool_torque_value'
     ];
 
     public function serial()
