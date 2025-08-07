@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('manufacturing_order_serials', function (Blueprint $table) {
             $table->id();
-            $table->integer('manufacturing_order_process_id');
+            $table->integer('manufacturing_order_sub_process_id');
             $table->longtext('name')->nullable();
             $table->string('serial_number')->nullable();
             $table->timestamps();

@@ -13,11 +13,6 @@ class ProductSegmentProcess extends Model
     protected $fillable = [
         'product_segment_station_id',
         'name',
-        'description',
-        'is_serial',
-        'is_active',
-        'is_kit_list',
-        'serial_quantity',
-        'ipn_number'
+        'description'
     ];
 }

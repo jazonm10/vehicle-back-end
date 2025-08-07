@@ -9,4 +9,30 @@ class ManufacturingOrderSubProcess extends Model
 {
     /** @use HasFactory<\Database\Factories\ManufacturingOrderSubProcessFactory> */
     use HasFactory;
+
+    protected $fillable = [
+        'manufacturing_order_id',
+        'manufacturing_order_station_id',
+        'manufacturing_order_process_id',
+        'manufacturing_order_process_status_id',
+        'name',
+        'ipn_number',
+        'serial_quantity',
+        'serial_count',
+        'is_kit_list',
+        'invoice_serial_number',
+        'harness_serial_number',
+        'machine_tool_torque_name',
+        'machine_tool_torque_value'
+    ];
+
+    public function serial()
+    {
+        return $this->hasMany('App\Models\ManufacturingOrderSerial', 'manufacturing_order_sub_process_id', 'id');
+    }
+
+    public function process()
+    {
+        return $this->hasOne('App\Models\ManufacturingOrderProcess', 'id', 'manufacturing_order_process_id');
+    }
 }

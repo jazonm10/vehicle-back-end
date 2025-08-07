@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('product_segment_sub_processes', function (Blueprint $table) {
             $table->id();
-            $table->integer('product_segment_station_id');
+            $table->integer('product_segment_process_id');
             $table->string('name')->nullable();
             $table->longtext('description')->nullable();
             $table->boolean('is_serial')->default(false);

@@ -11,7 +11,7 @@ class ManufacturingOrderSerial extends Model
     use HasFactory;
 
     protected $fillable = [
-        'manufacturing_order_process_id',
+        'manufacturing_order_sub_process_id',
         'name',
         'serial_number'
     ];

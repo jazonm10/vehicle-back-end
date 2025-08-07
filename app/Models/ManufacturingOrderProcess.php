@@ -14,24 +14,11 @@ class ManufacturingOrderProcess extends Model
         'manufacturing_order_id',
         'manufacturing_order_station_id',
         'manufacturing_order_process_status_id',
-        'name',
-        'ipn_number',
-        'serial_quantity',
-        'serial_count',
-        'is_kit_list',
-        'invoice_serial_number',
-        'harness_serial_number',
-        'machine_tool_torque_name',
-        'machine_tool_torque_value'
+        'name'
     ];
-
-    public function serial()
-    {
-        return $this->hasMany('App\Models\ManufacturingOrderSerial', 'manufacturing_order_process_id', 'id');
-    }
 
     public function station()
     {
-        return $this->belongsTo('App\Models\ManufacturingOrderStation', 'manufacturing_order_station_id', 'id');
+        return $this->hasOne('App\Models\ManufacturingOrderStation', 'id', 'manufacturing_order_station_id');
     }
 }

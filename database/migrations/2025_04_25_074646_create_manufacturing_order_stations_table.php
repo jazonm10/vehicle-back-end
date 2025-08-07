@@ -26,6 +26,7 @@ return new class extends Migration
             $table->string('serial_number')->nullable();
             $table->string('top_level_serial_number')->nullable();
             $table->integer('assign_process_id')->nullable();
+            $table->string('work_number')->nullable();
             $table->timestamps();
         });
     }

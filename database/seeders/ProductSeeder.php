@@ -8,6 +8,7 @@ use App\Models\Product;
 use App\Models\ProductSegment;
 use App\Models\ProductSegmentStation;
 use App\Models\ProductSegmentProcess;
+use App\Models\ProductSegmentSubProcess;
 
 class ProductSeeder extends Seeder
 {
@@ -19,6 +20,7 @@ class ProductSeeder extends Seeder
         Product::truncate();
         ProductSegment::truncate();
         ProductSegmentProcess::truncate();
+        ProductSegmentSubProcess::truncate();
 
         $product = public_path() . "/product.json";
         $product = file_get_contents($product);
@@ -55,18 +57,25 @@ class ProductSeeder extends Seeder
                     foreach ($process as $key=>$v) {
                         $product_process = ProductSegmentProcess::create([
                             'product_segment_station_id' => $product_station->id,
-                            'name' => $v['name'],
-                            'ipn_number' => $v['ipn'],
-                            'serial_quantity' => $v['serial_quantity'],
-                            'is_kit_list' => $v['is_kit_list'] ?? 0,
-                            'name' => $v['name'],
-                            'description' => '',
-                            'is_active' => 1
+                            'name' => $v['name']
                         ]);
+                        $sub_process = $v['sub_process'];
+                        foreach ($sub_process as $keySubProcess=>$valSubProcess) {
+                            $product_sub_process = ProductSegmentSubProcess::create([
+                                'product_segment_process_id' => $product_process->id,
+                                'name' => $v['name'],
+                                'ipn_number' => $v['ipn'],
+                                'serial_quantity' => $v['serial_quantity'],
+                                'is_kit_list' => $v['is_kit_list'] ?? 0,
+                                'name' => $v['name'],
+                                'description' => '',
+                                'is_active' => 1
+                            ]);
+                        }
                     }
                 }
 
-                
+
             }
         }
     }

@@ -13,6 +13,19 @@ return new class extends Migration
     {
         Schema::create('manufacturing_order_sub_processes', function (Blueprint $table) {
             $table->id();
+            $table->integer('manufacturing_order_id')->nullable();
+            $table->integer('manufacturing_order_station_id');
+            $table->integer('manufacturing_order_process_id');
+            $table->integer('manufacturing_order_process_status_id');
+            $table->string('name')->nullable();
+            $table->string('ipn_number')->nullable();
+            $table->integer('serial_quantity')->nullable();
+            $table->integer('serial_count')->nullable();
+            $table->boolean('is_kit_list')->default(true);
+            $table->string('invoice_serial_number')->nullable();
+            $table->string('harness_serial_number')->nullable();
+            $table->string('machine_tool_torque_name')->nullable();
+            $table->string('machine_tool_torque_value')->nullable();
             $table->timestamps();
         });
     }

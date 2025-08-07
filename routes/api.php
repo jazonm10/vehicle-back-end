@@ -27,7 +27,8 @@ use App\Http\Controllers\{
     ProductController,
     ProductSegmentController,
     ProductSegmentStationController,
-    ProductSegmentProcessController
+    ProductSegmentProcessController,
+    ProductSegmentSubProcessController
 };
 
 use App\Http\Controllers\{
@@ -115,6 +116,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::apiResource('product-segment', ProductSegmentController::class);
     Route::apiResource('product-segment-station', ProductSegmentStationController::class);
     Route::apiResource('product-segment-process', ProductSegmentProcessController::class);
+    Route::apiResource('product-segment-sub-process', ProductSegmentSubProcessController::class);
 
     Route::apiResource('torque-tools', TorqueToolController::class);
     Route::apiResource('torque-tools-record', TorqueRecordController::class);

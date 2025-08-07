@@ -16,11 +16,6 @@ return new class extends Migration
             $table->integer('product_segment_station_id');
             $table->string('name')->nullable();
             $table->longtext('description')->nullable();
-            $table->boolean('is_serial')->default(false);
-            $table->boolean('is_active')->default(true);
-            $table->boolean('is_kit_list')->default(true);
-            $table->string('ipn_number')->nullable();
-            $table->integer('serial_quantity')->nullable();
             $table->timestamps();
         });
     }
