@@ -10,7 +10,7 @@ use Illuminate\Http\Request;
 
 class ProductController extends Controller implements HasMiddleware
 {
-    public static function middleware () 
+    public static function middleware ()
     {
         return [
             new Middleware('auth:sanctum', except: ['index', 'show', 'store'])
@@ -18,7 +18,7 @@ class ProductController extends Controller implements HasMiddleware
     }
     /**
      * Get all product template
-     * 
+     *
      * @OA\Get(
      *     path="/api/product",
      *     summary="",
@@ -58,7 +58,7 @@ class ProductController extends Controller implements HasMiddleware
     {
         $filter = $request->input('filter');
         $bom_item = $request->input('bom_item');
-        
+
         $with_segment = $request->input('with_segment');
         $with_station = $request->input('with_station');
         $with_process = $request->input('with_process');
@@ -139,7 +139,8 @@ class ProductController extends Controller implements HasMiddleware
             'description' => $request->description,
             'bom_item' => $request->bom_item,
             'bom_revision_number' => $request->bom_revision_number,
-            'product_code' => $request->product_code
+            'product_code' => $request->product_code,
+            'is_build_america_buy_america' => $request->is_build_america_buy_america ?? 0
         ]);
 
         if ($result) {

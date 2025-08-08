@@ -24,7 +24,8 @@ class ManufacturingOrderStation extends Model
         'serial_number',
         'top_level_serial_number',
         'assign_process_id',
-        'work_number'
+        'work_number',
+        'is_build_america_buy_america'
     ];
 
     public function process()

@@ -14,7 +14,8 @@ class ManufacturingOrderProcess extends Model
         'manufacturing_order_id',
         'manufacturing_order_station_id',
         'manufacturing_order_process_status_id',
-        'name'
+        'name',
+        'is_build_america_buy_america'
     ];
 
     public function station()

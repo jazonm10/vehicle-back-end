@@ -14,7 +14,8 @@ class Product extends Model
         'bom_item',
         'description',
         'bom_revision_number',
-        'product_code'
+        'product_code',
+        'is_build_america_buy_america'
     ];
 
     public function segment()

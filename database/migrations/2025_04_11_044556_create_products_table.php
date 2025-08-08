@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('description')->nullable();
             $table->string('bom_revision_number')->nullable();
             $table->string('product_code')->nullable();
+            $table->boolean('is_build_america_buy_america')->default(true);
             $table->timestamps();
         });
     }

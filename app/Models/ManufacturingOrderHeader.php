@@ -19,7 +19,8 @@ class ManufacturingOrderHeader extends Model
         'product_name',
         'mo_id',
         'bom_item',
-        'bom_revision_number'
+        'bom_revision_number',
+        'is_build_america_buy_america'
     ];
 
     public function manufacturing_order()

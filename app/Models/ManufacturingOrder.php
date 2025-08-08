@@ -20,7 +20,8 @@ class ManufacturingOrder extends Model
         'bom_item',
         'bom_revision_number',
         'product_ref_code',
-        'product_ref_count'
+        'product_ref_count',
+        'is_build_america_buy_america'
     ];
 
     public function segment()

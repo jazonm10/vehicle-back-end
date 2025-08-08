@@ -19,6 +19,7 @@ class ProductSeeder extends Seeder
     {
         Product::truncate();
         ProductSegment::truncate();
+        ProductSegmentStation::truncate();
         ProductSegmentProcess::truncate();
         ProductSegmentSubProcess::truncate();
 
@@ -63,11 +64,11 @@ class ProductSeeder extends Seeder
                         foreach ($sub_process as $keySubProcess=>$valSubProcess) {
                             $product_sub_process = ProductSegmentSubProcess::create([
                                 'product_segment_process_id' => $product_process->id,
-                                'name' => $v['name'],
-                                'ipn_number' => $v['ipn'],
-                                'serial_quantity' => $v['serial_quantity'],
-                                'is_kit_list' => $v['is_kit_list'] ?? 0,
-                                'name' => $v['name'],
+                                'name' => $valSubProcess['name'],
+                                'ipn_number' => $valSubProcess['ipn_number'],
+                                'serial_quantity' => $valSubProcess['serial_quantity'],
+                                'is_kit_list' => $valSubProcess['is_kit_list'] ?? 0,
+                                'is_torque' => $valSubProcess['is_torque'] ?? 0,
                                 'description' => '',
                                 'is_active' => 1
                             ]);
