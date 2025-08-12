@@ -20,7 +20,8 @@ class KitList extends Model
         'bom_item',
         'bom_revision_number',
         'order_quantity',
-        'order_date'
+        'order_date',
+        'is_build_america_buy_america'
     ];
 
     public function kit_list_items()

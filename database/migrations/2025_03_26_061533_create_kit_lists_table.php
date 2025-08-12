@@ -23,6 +23,7 @@ return new class extends Migration
             $table->string('bom_revision_number')->nullable();
             $table->string('order_quantity')->nullable();
             $table->string('order_date')->nullable();
+            $table->integer('is_build_america_buy_america')->nullable();
             $table->timestamps();
         });
     }

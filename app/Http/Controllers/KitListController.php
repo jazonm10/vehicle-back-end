@@ -189,7 +189,8 @@ class KitListController extends Controller implements HasMiddleware
             "bom_item" => $data["bom_item"],
             "bom_revision_number" => $data["bom_revision_number"],
             "order_quantity" => $data["order_quantity"],
-            "order_date" => $data["order_date"]
+            "order_date" => $data["order_date"],
+            'is_build_america_buy_america' => $data["is_build_america_buy_america"]
         ]);
         $result->save();
 
@@ -202,7 +203,8 @@ class KitListController extends Controller implements HasMiddleware
             'product_name' => $data["description"],
             'mo_id' => $data["mo_id"],
             'bom_item' => $data["bom_item"],
-            'bom_revision_number' => $data["bom_revision_number"]
+            'bom_revision_number' => $data["bom_revision_number"],
+            'is_build_america_buy_america' => $data["is_build_america_buy_america"]
         ]);
 
         $this->generate_serial_key($request, $manufacturing_order_header);
@@ -431,6 +433,7 @@ class KitListController extends Controller implements HasMiddleware
         $bom_item = $request->input('bom_item');
         $bom_revision_number = $request->input('bom_revision_number');
         $order_quantity = (int) $request->input('order_quantity');
+        $is_build_america_buy_america = (int) $request->input('is_build_america_buy_america');
 
         $product = Product::where('bom_item', $bom_item)
         ->with(['segment' => function ($query) {
@@ -468,7 +471,8 @@ class KitListController extends Controller implements HasMiddleware
                 'bom_revision_number' => $bom_revision_number,
                 'serial_number' => $mo_product_ref_code,
                 'product_ref_code' => $mo_product_code ?? null,
-                'product_ref_count' => $mo_product_count
+                'product_ref_count' => $mo_product_count,
+                'is_build_america_buy_america' => $is_build_america_buy_america
             ]);
 
             $segment = $product->segment;
@@ -478,7 +482,8 @@ class KitListController extends Controller implements HasMiddleware
                     'manufacturing_order_id' => $manufacture_order->id,
                     'sequence_number' => $segment_value['sequence_number'],
                     'manufacturing_order_segment_status_id' => 1,
-                    'name' => $segment_value['name']
+                    'name' => $segment_value['name'],
+                    'is_build_america_buy_america' => $is_build_america_buy_america
                 ]);
                 // $is_any = $segment_value['is_any'];
                 $station = $segment_value['station'];
@@ -522,7 +527,8 @@ class KitListController extends Controller implements HasMiddleware
                             'product_ref_count' => $count, // 1
                             'is_serial' => $station_value['is_serial'] ?? 0,
                             'serial_number' => $product_ref_code,
-                            'top_level_serial_number' => $mo_product_ref_code
+                            'top_level_serial_number' => $mo_product_ref_code,
+                            'is_build_america_buy_america' => $is_build_america_buy_america
                         ]);
                     } else {
                         $station_result = ManufacturingOrderStation::create([
@@ -537,7 +543,8 @@ class KitListController extends Controller implements HasMiddleware
                             'product_ref_count' => $mo_product_count, // 1
                             'is_serial' => $station_value['is_serial'] ?? 0,
                             'serial_number' => $mo_product_ref_code,
-                            'top_level_serial_number' => $mo_product_ref_code
+                            'top_level_serial_number' => $mo_product_ref_code,
+                            'is_build_america_buy_america' => $is_build_america_buy_america
                         ]);
                     }
 
@@ -555,16 +562,30 @@ class KitListController extends Controller implements HasMiddleware
 
                     $process = $station_value['process'];
                     foreach ($process as $process_key=>$process_value) {
-                        ManufacturingOrderProcess::create([
+                        $process_result = ManufacturingOrderProcess::create([
                             'manufacturing_order_id' => $manufacture_order->id,
                             'manufacturing_order_station_id' => $station_result->id,
                             'manufacturing_order_process_status_id' => 1,
                             'name' => $process_value['name'],
-                            'ipn_number' => $process_value['ipn_number'],
-                            'is_kit_list' => $process_value['is_kit_list'],
-                            'serial_quantity' => $process_value['serial_quantity'],
-                            'serial_count' => $process_value['serial_quantity']
+                            'is_build_america_buy_america' => $is_build_america_buy_america
                         ]);
+
+                        $sub_process = $process_value['sub_process'];
+                        foreach ($sub_process as $sub_process_key=>$sub_process_value) {
+                            ManufacturingOrderProcess::create([
+                                'manufacturing_order_id' => $manufacture_order->id,
+                                'manufacturing_order_station_id' => $station_result->id,
+                                'manufacturing_order_process_id' => $process_result->id,
+                                'manufacturing_order_process_status_id' => 1,
+                                'name' => $process_value['name'],
+                                'ipn_number' => $process_value['ipn_number'],
+                                'is_kit_list' => $process_value['is_kit_list'],
+                                'serial_quantity' => $process_value['serial_quantity'],
+                                'serial_count' => $process_value['serial_quantity']
+                            ]);
+
+                        }
+
                     }
 
                 }

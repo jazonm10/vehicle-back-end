@@ -24,7 +24,7 @@ class DatabaseSeeder extends Seeder
         $this->call(SettingSeeder::class);
         $this->call(ThemeSeeder::class);
         $this->call(KitListStatusSeeder::class);
-        // $this->call(ProductSeeder::class);
+        $this->call(ProductSeeder::class);
 
         $this->call(KitListItemStatusSeeder::class);
         $this->call(KitItemSerialNumberStatusSeeder::class);
