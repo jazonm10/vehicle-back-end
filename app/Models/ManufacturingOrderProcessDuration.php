@@ -16,4 +16,9 @@ class ManufacturingOrderProcessDuration extends Model
         'start_time', 'end_time', 'remarks', 'manage_user_start',
         'manage_user_stop'
     ];
+
+    public function status()
+    {
+        return $this->hasOne('App\Models\ManufacturingOrderProcessStatus', 'id', 'manufacturing_order_process_status_id');
+    }
 }

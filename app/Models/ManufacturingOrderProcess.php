@@ -18,8 +18,27 @@ class ManufacturingOrderProcess extends Model
         'is_build_america_buy_america'
     ];
 
+    public function status()
+    {
+        return $this->hasOne('App\Models\ManufacturingOrderProcessStatus', 'id', 'manufacturing_order_process_status_id');
+    }
+
     public function station()
     {
-        return $this->hasOne('App\Models\ManufacturingOrderStation', 'id', 'manufacturing_order_station_id');
+        return $this->hasOne('App\Models\ManufacturingOrderStation', 'id', 'manufacturing_order_station_id')
+        ->with([]);
+    }
+
+    public function duration()
+    {
+        return $this->hasMany('App\Models\ManufacturingOrderProcessDuration', 'manufacturing_order_process_id', 'id')
+        ->with(['status']);
+    }
+
+
+    public function sub_process()
+    {
+        return $this->hasMany('App\Models\ManufacturingOrderSubProcess', 'manufacturing_order_process_id', 'id')
+        ->with(['serial']);
     }
 }

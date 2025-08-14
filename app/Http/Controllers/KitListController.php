@@ -13,7 +13,7 @@ use App\Models\Product;
 use App\Models\ManufacturingOrderSegment;
 use App\Models\ManufacturingOrderStation;
 use App\Models\ManufacturingOrderProcess;
-use App\Models\ManufacturingOrderStationDuration;
+use App\Models\ManufacturingOrderSubProcess;
 
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
@@ -141,6 +141,20 @@ class KitListController extends Controller implements HasMiddleware
     public function store(Request $request)
     {
 
+        // $mo_id = $request->input('mo_id');
+        // $bom_item = $request->input('bom_item');
+
+        // return $product = Product::where('bom_item', $bom_item)
+        // ->with(['segment' => function ($query) {
+        //     $query->with(['station' => function ($query) {
+        //         $query->with(['process' => function ($query) {
+        //             $query->with(['sub_process']);
+        //         }]);
+        //         // $query->with(['process']);
+        //     }]);
+        // }])
+        // ->first();
+
         $exist = KitList::where('mo_id', $request->input('mo_id'))
         ->first();
 
@@ -161,7 +175,9 @@ class KitListController extends Controller implements HasMiddleware
         ->where('bom_revision_number', $request->input('bom_revision_number'))
         ->with(['segment' => function ($query) {
             $query->with(['station' => function ($query) {
-                $query->with(['process']);
+                $query->with(['process' => function ($query) {
+                    $query->with(['sub_process']);
+                }]);
             }]);
         }])
         ->first();
@@ -207,7 +223,7 @@ class KitListController extends Controller implements HasMiddleware
             'is_build_america_buy_america' => $data["is_build_america_buy_america"]
         ]);
 
-        $this->generate_serial_key($request, $manufacturing_order_header);
+        $this->generate_serial_key($request, $manufacturing_order_header, $product);
 
         $kit_list_items = $request->input('kit_list_items');
 
@@ -423,7 +439,7 @@ class KitListController extends Controller implements HasMiddleware
         }
     }
 
-    public function generate_serial_key($request, $manufacturing_order_header)
+    public function generate_serial_key($request, $manufacturing_order_header, $product)
     {
 
 
@@ -435,13 +451,16 @@ class KitListController extends Controller implements HasMiddleware
         $order_quantity = (int) $request->input('order_quantity');
         $is_build_america_buy_america = (int) $request->input('is_build_america_buy_america');
 
-        $product = Product::where('bom_item', $bom_item)
-        ->with(['segment' => function ($query) {
-            $query->with(['station' => function ($query) {
-                $query->with(['process']);
-            }]);
-        }])
-        ->first();
+        // $product = Product::where('bom_item', $bom_item)
+        // ->with(['segment' => function ($query) {
+        //     $query->with(['station' => function ($query) {
+        //         $query->with(['process' => function ($query) {
+        //             $query->with(['sub_process']);
+        //         }]);
+        //         // $query->with(['process']);
+        //     }]);
+        // }])
+        // ->first();
 
         for ($i = 0; $i < $order_quantity; $i++) {
             $mo_product_code = $product->product_code;
@@ -572,16 +591,17 @@ class KitListController extends Controller implements HasMiddleware
 
                         $sub_process = $process_value['sub_process'];
                         foreach ($sub_process as $sub_process_key=>$sub_process_value) {
-                            ManufacturingOrderProcess::create([
+
+                            ManufacturingOrderSubProcess::create([
                                 'manufacturing_order_id' => $manufacture_order->id,
                                 'manufacturing_order_station_id' => $station_result->id,
                                 'manufacturing_order_process_id' => $process_result->id,
                                 'manufacturing_order_process_status_id' => 1,
-                                'name' => $process_value['name'],
-                                'ipn_number' => $process_value['ipn_number'],
-                                'is_kit_list' => $process_value['is_kit_list'],
-                                'serial_quantity' => $process_value['serial_quantity'],
-                                'serial_count' => $process_value['serial_quantity']
+                                'name' => $sub_process_value['name'],
+                                'ipn_number' => $sub_process_value['ipn_number'],
+                                'is_kit_list' => $sub_process_value['is_kit_list'],
+                                'serial_quantity' => $sub_process_value['serial_quantity'],
+                                'serial_count' => $sub_process_value['serial_quantity']
                             ]);
 
                         }

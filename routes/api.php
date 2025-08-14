@@ -14,7 +14,8 @@ use App\Http\Controllers\{
     ManufacturingOrderController,
     ManufacturingOrderStationController,
     ManufacturingOrderSegmentController,
-    ManufacturingOrderProcessController
+    ManufacturingOrderProcessController,
+    ManufacturingOrderSubProcessController
 };
 
 use App\Http\Controllers\{
@@ -128,6 +129,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/manufacturing-order-view-station-list', [ManufacturingOrderController::class, 'view_station_list']);
     Route::get('/manufacturing-order-view-segment', [ManufacturingOrderSegmentController::class, 'view_segment']);
     Route::get('/manufacturing-order-view-process', [ManufacturingOrderProcessController::class, 'view_process']);
+    Route::get('/manufacturing-order-view-sub-process', [ManufacturingOrderSubProcessController::class, 'view_sub_process']);
 
 
 });

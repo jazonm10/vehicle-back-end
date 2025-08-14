@@ -3,8 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\ManufacturingOrderSubProcess;
-use App\Http\Requests\StoreManufacturingOrderSubProcessRequest;
-use App\Http\Requests\UpdateManufacturingOrderSubProcessRequest;
+use App\Models\ManufacturingOrderProcess;
+
+use Illuminate\Http\Request;
 
 class ManufacturingOrderSubProcessController extends Controller
 {
@@ -14,6 +15,15 @@ class ManufacturingOrderSubProcessController extends Controller
     public function index()
     {
         //
+    }
+
+    public function view_sub_process(Request $request)
+    {
+        $process_id = $request->input('process_id');
+
+        return ManufacturingOrderProcess::where('id', $process_id)
+        ->with(['status', 'sub_process'])
+        ->first();
     }
 
     /**
@@ -27,7 +37,7 @@ class ManufacturingOrderSubProcessController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StoreManufacturingOrderSubProcessRequest $request)
+    public function store(Request $request)
     {
         //
     }
@@ -51,7 +61,7 @@ class ManufacturingOrderSubProcessController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateManufacturingOrderSubProcessRequest $request, ManufacturingOrderSubProcess $manufacturingOrderSubProcess)
+    public function update(Request $request, ManufacturingOrderSubProcess $manufacturingOrderSubProcess)
     {
         //
     }

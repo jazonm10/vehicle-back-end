@@ -30,9 +30,4 @@ class ManufacturingOrderSubProcess extends Model
     {
         return $this->hasMany('App\Models\ManufacturingOrderSerial', 'manufacturing_order_sub_process_id', 'id');
     }
-
-    public function process()
-    {
-        return $this->hasOne('App\Models\ManufacturingOrderProcess', 'id', 'manufacturing_order_process_id');
-    }
 }

@@ -32,5 +32,6 @@ class DatabaseSeeder extends Seeder
         $this->call(ManufacturingOrderHeaderStatusSeeder::class);
         $this->call(ManufacturingOrderSegmentStatusSeeder::class);
         $this->call(ManufacturingOrderStationStatusSeeder::class);
+        $this->call(ManufacturingOrderProcessStatusSeeder::class);
     }
 }
