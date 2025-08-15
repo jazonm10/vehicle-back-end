@@ -144,3 +144,8 @@ Route::post('/scan-mo', [ManufacturingOrderController::class, 'scan']);
 Route::post('/scan-serial', [ManufacturingOrderStationController::class, 'scan']);
 
 Route::post('/scan-torque', [TorqueRecordController::class, 'scan']);
+
+Route::post('/scan', [ManufacturingOrderProcessController::class, 'scan']);
+Route::post('/view-sub-process', [ManufacturingOrderProcessController::class, 'view_sub_process']);
+Route::post('/process', [ManufacturingOrderProcessController::class, 'process']);
+Route::post('/assign-serial', [ManufacturingOrderProcessController::class, 'assign-serial']);
