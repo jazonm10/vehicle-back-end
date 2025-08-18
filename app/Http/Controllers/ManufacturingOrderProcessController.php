@@ -199,6 +199,88 @@ class ManufacturingOrderProcessController extends Controller
         ->first();
     }
 
+    public function material_assign_serial(Request $request)
+    {
+
+        $mo_id = $request->input('mo_id');
+        $material_id = $request->input('material_id');
+        $serial = $request->input('serial'); // kit serial or sub assembly serial
+
+        $sub_process = ManufacturingOrderSubProcess::find($material_id);
+
+        if (!$sub_process) {
+            return response([
+                "errors" => [
+                    "material_id" => [
+                        $sub_process->name . " is not found!"
+                    ]
+                ],
+                "message" => $sub_process->name . " is not found!"
+            ], 422);
+        }
+
+        if ($sub_process->is_kit_list) {
+            $kit_serial_result = KitItemSerialNumber::where('kit_list_part_serial_number', $serial)
+            ->whereIn('kit_list_item_serial_number_status_id', [1, 2])
+            ->whereHas('kit_list_item', function ($query) use ($sub_process, $mo_id) {
+                $ipn_number = $sub_process->ipn_number;
+                $ipn_number = preg_replace('/\s+/', '', $ipn_number);
+                $ipn_number = explode("/", $ipn_number);
+
+                $query->whereIn('ipn', $ipn_number);
+                // $query->where('mo_id', $mo_id);
+                $query->when($mo_id, fn($q) => $q->where('mo_id', $mo_id));
+            })
+            ->with(['kit_list_item'])
+            ->first();
+
+            if (!$kit_serial_result) {
+                return response([
+                    "errors" => [
+                        "serial" => [
+                            $serial . " is not found!"
+                        ]
+                    ],
+                    "message" => $serial . " is not found!"
+                ], 422);
+            }
+
+            if ($kit_serial_result->kit_list_item_serial_number_status_id === 1) {
+
+                $update_quantity = DB::table('manufacturing_order_sub_processes')
+                ->where('id', $sub_process->id)
+                ->where('serial_count', '>', 0)
+                ->update([
+                    'serial_count' => DB::raw('serial_count - 1')
+                ]);
+
+                if ($update_quantity) {
+                    $kit_serial_result->update([
+                        'kit_list_item_serial_number_status_id' => 2,
+                    ]);
+
+                    ManufacturingOrderSerial::create([
+                        'manufacturing_order_sub_process_id' => $material_id,
+                        'serial_number' => $serial,
+                        'name' => $kit_serial_result->kit_list_item->name
+                    ]);
+                }
+            }
+        }
+
+        $serial = ManufacturingOrderSerial::where('serial_number', $kit_serial)
+            ->with(['process'])
+            ->first();
+
+
+
+        $process_id = $request->input('process_id');
+
+        return ManufacturingOrderProcess::where('id', $process_id)
+        ->with(['status', 'sub_process', 'duration'])
+        ->first();
+    }
+
     /**
      * Display the specified resource.
      */
