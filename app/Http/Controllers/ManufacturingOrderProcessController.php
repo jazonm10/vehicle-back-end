@@ -4,7 +4,12 @@ namespace App\Http\Controllers;
 
 use App\Models\ManufacturingOrderStation;
 use App\Models\ManufacturingOrderProcess;
+use App\Models\ManufacturingOrderSubProcess;
 use App\Models\ManufacturingOrderProcessDuration;
+use App\Models\KitItemSerialNumber;
+use App\Models\ManufacturingOrderSerial;
+
+use Illuminate\Support\Facades\DB;
 
 use Illuminate\Http\Request;
 
@@ -206,7 +211,9 @@ class ManufacturingOrderProcessController extends Controller
         $material_id = $request->input('material_id');
         $serial = $request->input('serial'); // kit serial or sub assembly serial
 
-        $sub_process = ManufacturingOrderSubProcess::find($material_id);
+        $sub_process = ManufacturingOrderSubProcess::where('id', $material_id)
+        ->with(['serial'])
+        ->first();
 
         if (!$sub_process) {
             return response([
@@ -242,6 +249,7 @@ class ManufacturingOrderProcessController extends Controller
                         ]
                     ],
                     "message" => $serial . " is not found!"
+                    // "sub_process" => $sub_process
                 ], 422);
             }
 
@@ -264,20 +272,22 @@ class ManufacturingOrderProcessController extends Controller
                         'serial_number' => $serial,
                         'name' => $kit_serial_result->kit_list_item->name
                     ]);
+                } else {
+                    return response([
+                        "errors" => [
+                            "serial_quantity" => [
+                                "all serial_quantity already scanned!"
+                            ]
+                        ],
+                        "message" => 'All Serial Quantity already scanned!',
+                        "data" => []
+                    ], 422);
                 }
             }
         }
 
-        $serial = ManufacturingOrderSerial::where('serial_number', $kit_serial)
-            ->with(['process'])
-            ->first();
-
-
-
-        $process_id = $request->input('process_id');
-
-        return ManufacturingOrderProcess::where('id', $process_id)
-        ->with(['status', 'sub_process', 'duration'])
+        return ManufacturingOrderSubProcess::where('id', $material_id)
+        ->with(['serial'])
         ->first();
     }
 
