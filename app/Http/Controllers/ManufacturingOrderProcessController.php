@@ -76,7 +76,7 @@ class ManufacturingOrderProcessController extends Controller
         // ];
 
         return ManufacturingOrderStation::where('serial_number', $serial_number)
-        ->when($sequence_number, fn($q) => $q->where('id', $sequence_number))
+        ->when($sequence_number, fn($q) => $q->where('sequence_number', $sequence_number))
         ->with(['process'])
         ->orderByDesc('id')
         ->get();
@@ -100,9 +100,14 @@ class ManufacturingOrderProcessController extends Controller
         }
 
         $process = ManufacturingOrderProcess::where('id', $process_id)
+        ->with(['station'])
         // ->with(['status', 'duration'])
         // ->with(['n'])
         ->first();
+
+
+
+        $station = $process->station;
 
         if (!$process) {
             return response([
@@ -150,6 +155,13 @@ class ManufacturingOrderProcessController extends Controller
                     'start_time' => now()
                 ]);
             }
+
+            if ($station->manufacturing_order_station_status_id == 1) {
+                ManufacturingOrderStation::where('id', $station->id)
+                    ->update([
+                        'manufacturing_order_station_status_id' => 2
+                    ]);
+            }
         }
 
         if ($status == 'PAUSE_TIME') {
@@ -185,6 +197,19 @@ class ManufacturingOrderProcessController extends Controller
                 ->update([
                     'manufacturing_order_process_status_id' => 3,
                     'end_time' => now()
+                ]);
+            }
+
+            $process = ManufacturingOrderProcess::where('id', $process_id)
+                ->with(['station'])
+                ->first();
+
+            $station = $process->station;
+
+            if ($station->process_list_count == 0) {
+                ManufacturingOrderStation::where('id', $station->id)
+                ->update([
+                    'manufacturing_order_station_status_id' => 3
                 ]);
             }
         }
@@ -283,6 +308,11 @@ class ManufacturingOrderProcessController extends Controller
                         "data" => []
                     ], 422);
                 }
+            } else {
+                $serial_result = ManufacturingOrderStation::where('serial_number', $kit_serial)
+                    // ->where('mo_id', $station->mo_id)
+                    ->when($mo_id, fn($q) => $q->where('mo_id', $mo_id))
+                    ->first();
             }
         }
 

@@ -22,7 +22,7 @@ class ManufacturingOrderSubProcessController extends Controller
         $process_id = $request->input('process_id');
 
         return ManufacturingOrderProcess::where('id', $process_id)
-        ->with(['status', 'sub_process'])
+        ->with(['status', 'sub_process', 'duration'])
         ->first();
     }
 

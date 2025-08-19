@@ -15,31 +15,16 @@ class ManufacturingOrderStationStatusSeeder extends Seeder
     {
         ManufacturingOrderStationStatus::truncate();
         $status = [
-            [
-                'name' => 'OPEN',
-                'description' => 'N/A',
-                'color' => '#21BA45'
-            ],
-            [
-                'name' => 'ABI',
-                'description' => 'N/A',
-                'color' => '#C10015'
-            ],
-            [
-                'name' => 'DONE',
-                'description' => 'N/A',
-                'color' => '#1976D2'
-            ],
-            [
-                'name' => 'PROCESSING',
-                'description' => 'N/A',
-                'color' => '#F2C037'
-            ]
+            ['name' => 'Open',       'color' => '#3B82F6'], // blue-500
+            ['name' => 'Processing', 'color' => '#F59E0B'], // amber-500
+            ['name' => 'Completed',  'color' => '#10B981'], // green-500
+            ['name' => 'Pause',      'color' => '#6B7280'], // gray-500
+            ['name' => 'Cancelled',  'color' => '#EF4444'], // red-500
         ];
         foreach ($status as $key=>$value) {
             $data = [
                 'name' => $value['name'],
-                'description' => $value['description'],
+                'description' => null,
                 'color' => $value['color']
             ];
             ManufacturingOrderStationStatus::create($data);

@@ -28,6 +28,12 @@ class ManufacturingOrderStation extends Model
         'is_build_america_buy_america'
     ];
 
+    public function process_list()
+    {
+        return $this->hasMany('App\Models\ManufacturingOrderProcess', 'manufacturing_order_station_id', 'id')
+        ->whereIn('manufacturing_order_process_status_id', [1, 2, 4, 5]);
+    }
+
     public function process()
     {
         return $this->hasMany('App\Models\ManufacturingOrderProcess', 'manufacturing_order_station_id', 'id')

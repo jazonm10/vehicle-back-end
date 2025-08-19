@@ -26,7 +26,7 @@ class ManufacturingOrderProcess extends Model
     public function station()
     {
         return $this->hasOne('App\Models\ManufacturingOrderStation', 'id', 'manufacturing_order_station_id')
-        ->with([]);
+        ->withCount(['process_list']);
     }
 
     public function duration()
