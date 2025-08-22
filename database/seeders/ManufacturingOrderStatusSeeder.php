@@ -16,19 +16,19 @@ class ManufacturingOrderStatusSeeder extends Seeder
         ManufacturingOrderStatus::truncate();
         $status = [
             [
-                'name' => 'OPEN',
+                'name' => 'Open',
                 'description' => 'N/A',
-                'color' => '#21BA45'
+                'color' => '#3B82F6'
             ],
             [
-                'name' => 'ON PROCESS',
+                'name' => 'On Process',
                 'description' => 'N/A',
-                'color' => '#fdd835'
+                'color' => '#F59E0B'
             ],
             [
-                'name' => 'COMPLETE',
+                'name' => 'Completed',
                 'description' => 'N/A',
-                'color' => '#21BA45'
+                'color' => '#10B981'
             ]
         ];
         foreach ($status as $key=>$value) {
