@@ -87,6 +87,7 @@ class ManufacturingOrderProcessController extends Controller
         $status = $request->input('status', 'START_TIME');
         $process_id = $request->input('process_id');
         $remarks = $request->input('remarks', 'No Remarks');
+        $employee_rfid = $request->input('employee_rfid');
 
         if (!in_array($status, ['START_TIME', 'PAUSE_TIME', 'END_TIME'])) {
             return response([
@@ -196,6 +197,7 @@ class ManufacturingOrderProcessController extends Controller
                 ManufacturingOrderProcessDuration::where('id', $latest->id)
                 ->update([
                     'manufacturing_order_process_status_id' => 3,
+                    'manage_user_stop' => $employee_rfid,
                     'end_time' => now()
                 ]);
             }
