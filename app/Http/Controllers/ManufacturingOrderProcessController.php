@@ -8,6 +8,7 @@ use App\Models\ManufacturingOrderSubProcess;
 use App\Models\ManufacturingOrderProcessDuration;
 use App\Models\KitItemSerialNumber;
 use App\Models\ManufacturingOrderSerial;
+use App\Models\TorqueRecord;
 
 use Illuminate\Support\Facades\DB;
 
@@ -321,6 +322,34 @@ class ManufacturingOrderProcessController extends Controller
         return ManufacturingOrderSubProcess::where('id', $material_id)
         ->with(['serial'])
         ->first();
+    }
+
+    public function material_assign_torque(Request $request)
+    {
+        $material_id = $request->input('material_id');
+        $id = $request->input('id'); // kit serial or sub assembly serial
+
+        $torque_item = TorqueRecordItem::with(['torque'])->find($id);
+
+        if (!$torque_item) {
+            return response([
+                "errors" => [
+                    "serial" => [
+                        "Torque record is not found!"
+                    ]
+                ],
+                "message" => "Torque record is not found!"
+            ], 422);
+        }
+
+        $sub_process = ManufacturingOrderSubProcess::find($material_id);
+        $sub_process->update([
+            'machine_tool_torque_range' => $torque_item->min . '-' . $torque_item->max . 'Nm',
+            'machine_tool_torque_name' => $torque_item->torque_name,
+            'machine_tool_torque_value' => $torque_item->value
+        ]);
+
+        return ManufacturingOrderSubProcess::with(['serial'])->find($material_id);
     }
 
     /**

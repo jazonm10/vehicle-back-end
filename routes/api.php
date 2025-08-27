@@ -150,3 +150,4 @@ Route::post('/view-sub-process', [ManufacturingOrderProcessController::class, 'v
 Route::post('/process', [ManufacturingOrderProcessController::class, 'process']);
 // Route::post('/assign-serial', [ManufacturingOrderProcessController::class, 'assign-serial']);
 Route::post('/material_assign_serial', [ManufacturingOrderProcessController::class, 'material_assign_serial']);
+Route::post('/material_assign_torque', [ManufacturingOrderProcessController::class, 'material_assign_torque']);

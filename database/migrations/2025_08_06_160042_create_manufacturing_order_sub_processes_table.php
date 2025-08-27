@@ -24,6 +24,7 @@ return new class extends Migration
             $table->boolean('is_kit_list')->default(true);
             $table->string('invoice_serial_number')->nullable();
             $table->string('harness_serial_number')->nullable();
+            $table->string('machine_tool_torque_range')->nullable();
             $table->string('machine_tool_torque_name')->nullable();
             $table->string('machine_tool_torque_value')->nullable();
             $table->timestamps();

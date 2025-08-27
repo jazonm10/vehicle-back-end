@@ -22,6 +22,7 @@ class ManufacturingOrderSubProcess extends Model
         'is_kit_list',
         'invoice_serial_number',
         'harness_serial_number',
+        'machine_tool_torque_range',
         'machine_tool_torque_name',
         'machine_tool_torque_value'
     ];
