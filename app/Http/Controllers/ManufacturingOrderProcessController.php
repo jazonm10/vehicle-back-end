@@ -347,12 +347,12 @@ class ManufacturingOrderProcessController extends Controller
                 "message" => "Torque record is not found!"
             ], 422);
         }
-
+        $value = json_decode($torque_item->value);
         $sub_process = ManufacturingOrderSubProcess::find($material_id);
         $sub_process->update([
             'machine_tool_torque_range' => $torque_item->min . '-' . $torque_item->max . 'Nm',
             'machine_tool_torque_name' => $torque_item->torque_record->torque_name,
-            'machine_tool_torque_value' => $torque_item->value
+            'machine_tool_torque_value' => end($value)
         ]);
 
         return ManufacturingOrderSubProcess::with(['serial'])->find($material_id);
