@@ -9,6 +9,7 @@ use App\Models\ManufacturingOrderProcessDuration;
 use App\Models\KitItemSerialNumber;
 use App\Models\ManufacturingOrderSerial;
 use App\Models\TorqueRecord;
+use App\Models\TorqueRecordItem;
 
 use Illuminate\Support\Facades\DB;
 
