@@ -20,6 +20,8 @@ class ManufacturingOrderSubProcess extends Model
         'serial_quantity',
         'serial_count',
         'is_kit_list',
+        'is_serial',
+        'is_torque',
         'invoice_serial_number',
         'harness_serial_number',
         'machine_tool_torque_range',

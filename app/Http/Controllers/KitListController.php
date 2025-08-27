@@ -600,6 +600,8 @@ class KitListController extends Controller implements HasMiddleware
                                 'manufacturing_order_process_status_id' => 1,
                                 'name' => $sub_process_value['name'],
                                 'ipn_number' => $sub_process_value['ipn_number'],
+                                'is_torque' => $sub_process_value['is_torque'],
+                                'is_serial' => $sub_process_value['is_serial'],
                                 'is_kit_list' => $sub_process_value['is_kit_list'],
                                 'serial_quantity' => $sub_process_value['serial_quantity'],
                                 'serial_count' => $sub_process_value['serial_quantity']
