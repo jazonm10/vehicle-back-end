@@ -327,9 +327,14 @@ class ManufacturingOrderProcessController extends Controller
     public function material_assign_torque(Request $request)
     {
         $material_id = $request->input('material_id');
-        $id = $request->input('id'); // kit serial or sub assembly serial
+        $name = $request->input('name'); // kit serial or sub assembly serial
 
-        $torque_item = TorqueRecordItem::with(['torque'])->find($id);
+        $torque_item = TorqueRecordItem::with(['torque_record'])
+            ->whereHas('torque_record', function ($query) {
+                $query->whereDate('created_at', date('Y-m-d'));
+                $query->where('torque_name', $name);
+            })
+            ->first();
 
         if (!$torque_item) {
             return response([
@@ -345,7 +350,7 @@ class ManufacturingOrderProcessController extends Controller
         $sub_process = ManufacturingOrderSubProcess::find($material_id);
         $sub_process->update([
             'machine_tool_torque_range' => $torque_item->min . '-' . $torque_item->max . 'Nm',
-            'machine_tool_torque_name' => $torque_item->torque_name,
+            'machine_tool_torque_name' => $torque_item->torque_record->torque_name,
             'machine_tool_torque_value' => $torque_item->value
         ]);
 
