@@ -313,7 +313,7 @@ class ManufacturingOrderProcessController extends Controller
                     ], 422);
                 }
             } else {
-                $serial_result = ManufacturingOrderStation::where('serial_number', $kit_serial)
+                $serial_result = ManufacturingOrderStation::where('serial_number', $serial)
                     // ->where('mo_id', $station->mo_id)
                     ->when($mo_id, fn($q) => $q->where('mo_id', $mo_id))
                     ->first();
