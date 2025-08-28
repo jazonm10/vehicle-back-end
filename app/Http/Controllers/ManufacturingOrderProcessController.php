@@ -293,7 +293,7 @@ class ManufacturingOrderProcessController extends Controller
                             "kit_serial already used!"
                         ]
                     ],
-                    "message" => 'Already used in '. $serial->process->station->mo_id,
+                    "message" => 'Already used !',
                     "data" => $serial
                 ], 422);
             }
