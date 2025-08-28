@@ -37,7 +37,7 @@ class ManufacturingOrderStation extends Model
     public function process()
     {
         return $this->hasMany('App\Models\ManufacturingOrderProcess', 'manufacturing_order_station_id', 'id')
-        ->with(['status', 'duration']);
+        ->with(['status', 'duration', 'sub_process']);
     }
 
     public function duration()
