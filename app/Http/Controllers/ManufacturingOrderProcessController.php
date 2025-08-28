@@ -282,6 +282,22 @@ class ManufacturingOrderProcessController extends Controller
                 ], 422);
             }
 
+            if ($kit_serial_result->kit_list_item_serial_number_status_id === 2) {
+                $serial = ManufacturingOrderSerial::where('serial_number', $serial)
+                ->with(['process'])
+                ->first();
+
+                return response([
+                    "errors" => [
+                        "kit_serial" => [
+                            "kit_serial already used!"
+                        ]
+                    ],
+                    "message" => 'Already used in '. $serial->process->station->mo_id,
+                    "data" => $serial
+                ], 422);
+            }
+
             if ($kit_serial_result->kit_list_item_serial_number_status_id === 1) {
 
                 $update_quantity = DB::table('manufacturing_order_sub_processes')
