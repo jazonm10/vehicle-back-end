@@ -315,7 +315,8 @@ class ManufacturingOrderProcessController extends Controller
                     ManufacturingOrderSerial::create([
                         'manufacturing_order_sub_process_id' => $material_id,
                         'serial_number' => $serial,
-                        'name' => $kit_serial_result->kit_list_item->name
+                        'ipn' => $kit_serial_result->kit_list_item->ipn,
+                        'name' => $kit_serial_result->kit_list_item->description
                     ]);
                 } else {
                     return response([
@@ -347,8 +348,9 @@ class ManufacturingOrderProcessController extends Controller
         $name = $request->input('name'); // kit serial or sub assembly serial
 
         $torque_item = TorqueRecordItem::whereHas('torque_record', function ($query) use ($name) {
-                $query->whereDate('created_at', date('Y-m-d'))
-                ->where('torque_name', $name);
+                // $query->whereDate('created_at', date('Y-m-d'))
+                // ->where('torque_name', $name);
+                $query->where('torque_name', $name);
             })
             ->with(['torque_record'])
             ->first();

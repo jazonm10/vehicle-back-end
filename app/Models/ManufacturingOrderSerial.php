@@ -12,6 +12,7 @@ class ManufacturingOrderSerial extends Model
 
     protected $fillable = [
         'manufacturing_order_sub_process_id',
+        'ipn',
         'name',
         'serial_number'
     ];

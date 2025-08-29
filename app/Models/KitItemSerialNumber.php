@@ -25,9 +25,9 @@ class KitItemSerialNumber extends Model
 
     public function kit_list_item()
     {
-        return $this->hasOne('App\Models\KitListItem', 'id', 'kit_list_item_id')->select('id', 'ipn', 'mo_id');
+        return $this->hasOne('App\Models\KitListItem', 'id', 'kit_list_item_id')->select('id', 'ipn', 'mo_id', 'description');
     }
-    
+
     public function type()
     {
         return $this->hasOne('App\Models\KitItemSerialNumberType', 'id', 'kit_list_item_serial_number_type_id');
