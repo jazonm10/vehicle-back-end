@@ -7,6 +7,9 @@ use App\Models\KitListItem;
 use App\Models\KitItemSerialNumber;
 use App\Models\KitListItemLog;
 
+use App\Models\KitListReceived;
+use App\Models\KitListReceivedItem;
+
 use App\Models\ManufacturingOrderHeader;
 use App\Models\ManufacturingOrder;
 use App\Models\Product;
@@ -210,6 +213,13 @@ class KitListController extends Controller implements HasMiddleware
         ]);
         $result->save();
 
+        $received = KitListReceived::create([
+            'kit_list_id' => $result->id,
+            'kit_list_received_status_id' => 1,
+            'received_by' => 1
+            // 'received_by' => auth()->user()->id
+        ]);
+
         $manufacturing_order_header = ManufacturingOrderHeader::create([
             'kit_list_id' => $result->id,
             'manufacturing_order_header_status_id' => 1,
@@ -263,6 +273,15 @@ class KitListController extends Controller implements HasMiddleware
                         "track" => $value["track"],
                         "rack" => $value["rack"],
                         "comment" => $value["comment"]
+                    ]);
+
+                    KitListReceivedItem::create([
+                        'kit_list_received_id' => $received->id,
+                        'kit_list_item_id' => $res_item->id,
+                        'kit_list_received_item_status_id' => 1,
+                        'received_quantity' => 0,
+                        'short_quantity' => 0,
+                        'actual_quantity' => 0
                     ]);
 
                     // auto generate kit serial

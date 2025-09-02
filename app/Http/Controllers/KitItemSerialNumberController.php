@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\KitListItem;
 use App\Models\KitItemSerialNumber;
 use App\Models\KitItemSerialNumberLog;
+
+use App\Models\KitListReceivedItem;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
 
@@ -214,6 +216,11 @@ class KitItemSerialNumberController extends Controller
             'short_quantity' => $short_quantity,
             'kitted' => $kit_quantity,
             'comment' => $comment
+        ]);
+
+        $kit_list_received_item = KitListReceivedItem::where('kit_list_item_id', $kit_list_item_id)->first();
+        $kit_list_received_item->update([
+            'actual_quantity' => $kit_quantity
         ]);
 
         if (!empty($kit_list_item_serial)) {
