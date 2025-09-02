@@ -212,7 +212,7 @@ class KitItemSerialNumberController extends Controller
         $kit_list_item->update([
             'kit_list_item_status_id' => $kit_list_item_status_id,
             'short_quantity' => $short_quantity,
-            'kit_quantity' => $kit_quantity,
+            'kitted' => $kit_quantity,
             'comment' => $comment
         ]);
 
