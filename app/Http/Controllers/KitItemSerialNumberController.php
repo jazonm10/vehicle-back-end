@@ -203,10 +203,10 @@ class KitItemSerialNumberController extends Controller
         $kit_quantity = $request->input('kit_quantity');
         $comment = $request->input('comment');
 
-        $exist = $this->validate_serial($kit_list_item_serial);
-        if (!empty($exist)) {
-            return response($exist, 422);
-        }
+        // $exist = $this->validate_serial($kit_list_item_serial);
+        // if (!empty($exist)) {
+        //     return response($exist, 422);
+        // }
 
         $kit_list_item = KitListItem::find($kit_list_item_id);
         $kit_list_item->update([
