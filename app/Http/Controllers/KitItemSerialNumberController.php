@@ -219,23 +219,26 @@ class KitItemSerialNumberController extends Controller
         if (!empty($kit_list_item_serial)) {
             foreach ($kit_list_item_serial as $key=>$value) {
 
-                // if (KitItemSerialNumber::where('kit_list_part_serial_number', $value['kit_list_part_serial_number'])) {
+                $serial = KitItemSerialNumber::where('kit_list_item_id' => $value['kit_list_item_id'])
+                ->where('kit_list_part_serial_number', $value['kit_list_part_serial_number'])
+                ->first();
 
-                // }
-                $kit_list_item_serial_number = KitItemSerialNumber::create([
-                    'kit_list_item_id' => $value['kit_list_item_id'],
-                    'kit_list_part_serial_number' => $value['kit_list_part_serial_number'],
-                    'kit_list_item_serial_number_status_id' => 1,
-                    'is_scan' => 0
-                ]);
+                if (!$serial) {
+                    $kit_list_item_serial_number = KitItemSerialNumber::create([
+                        'kit_list_item_id' => $value['kit_list_item_id'],
+                        'kit_list_part_serial_number' => $value['kit_list_part_serial_number'],
+                        'kit_list_item_serial_number_status_id' => 1,
+                        'is_scan' => 0
+                    ]);
 
-                KitItemSerialNumberLog::create([
-                    'kit_list_item_serial_number_id' => $kit_list_item_serial_number->id,
-                    'kit_list_item_serial_number_status_id' => 1,
-                    'remarks' => '',
-                    'job' => '[]',
-                    'manage_user' => 1
-                ]);
+                    KitItemSerialNumberLog::create([
+                        'kit_list_item_serial_number_id' => $kit_list_item_serial_number->id,
+                        'kit_list_item_serial_number_status_id' => 1,
+                        'remarks' => '',
+                        'job' => '[]',
+                        'manage_user' => 1
+                    ]);
+                }
             }
         }
 
