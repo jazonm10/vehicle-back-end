@@ -219,7 +219,7 @@ class KitItemSerialNumberController extends Controller
         if (!empty($kit_list_item_serial)) {
             foreach ($kit_list_item_serial as $key=>$value) {
 
-                $serial = KitItemSerialNumber::where('kit_list_item_id' => $value['kit_list_item_id'])
+                $serial = KitItemSerialNumber::where('kit_list_item_id', $value['kit_list_item_id'])
                 ->where('kit_list_part_serial_number', $value['kit_list_part_serial_number'])
                 ->first();
 
