@@ -12,7 +12,7 @@ use Illuminate\Http\Request;
 
 class KitListItemController extends Controller implements HasMiddleware
 {
-    public static function middleware () 
+    public static function middleware ()
     {
         return [
             new Middleware('auth:sanctum', except: ['index', 'show', 'store', 'scan', 'scan_bulk'])
@@ -20,7 +20,7 @@ class KitListItemController extends Controller implements HasMiddleware
     }
     /**
      * Get all kit list item
-     * 
+     *
      * @OA\Get(
      *     path="/api/kit-list-item",
      *     summary="",
@@ -51,7 +51,7 @@ class KitListItemController extends Controller implements HasMiddleware
      */
     public function index(Request $request)
     {
-        
+
         $relation = [];
 
 
@@ -102,7 +102,7 @@ class KitListItemController extends Controller implements HasMiddleware
 
     /**
      * Get a specific kit list
-     * 
+     *
      * @OA\Get(
      *     path="/api/kit-list-item/{id}",
      *     summary="",
@@ -119,7 +119,7 @@ class KitListItemController extends Controller implements HasMiddleware
     public function show($id)
     {
         $result = KitListItem::with(['serial', 'status', 'history'])->find($id);
-        
+
         if (!$result) {
             return response()->json(['message' => 'Data not found'], 404);
         }
@@ -137,7 +137,7 @@ class KitListItemController extends Controller implements HasMiddleware
 
     /**
      * Update a kit list item
-     * 
+     *
      * @OA\Put(
      *     path="/api/kit-list-item/{id}",
      *     summary="",
@@ -201,45 +201,56 @@ class KitListItemController extends Controller implements HasMiddleware
 
     public function scan_bulk(Request $request)
     {
-        $kit_list_items = $request->input('kit_list_items');
+        $kit_list_id = $request->input('kit_list_id');
 
-        if ($kit_list_items) {
+        if ($kit_list_id) {
+            $kitListResponse = KitList::find($request->input('kit_list_id'));
+            $kitListResponse->update([
+                'kit_list_status_id' => $request->input('kit_list_status_id')
+            ]);
 
-            $kit_list_id = $request->input('kit_list_id');
-
-            if ($kit_list_id) {
-                $kitListResponse = KitList::find($request->input('kit_list_id'));
-                $kitListResponse->update([
-                    'kit_list_status_id' => $request->input('kit_list_status_id')
-                ]);
-            }
-
-            if (!empty($kit_list_items)) {
-                foreach ($kit_list_items as $key=>$value) {
-                    $id = $value['id'];
-                    if ($id) {
-                        $kitListItemResponse = KitListItem::find($id);
-                        $kitListItemResponse->update($value);
-                    }
-
-                    if (isset($value['kit_list_item_status_id'])) {
-                        KitListItemLog::create([
-                            'kit_list_item_id' => $value['id'],
-                            'kit_list_item_status_id' => $value['kit_list_item_status_id'],
-                            'remarks' => $value['comment'],
-                            'job' => '[]',
-                            'manage_user' => 1
-                        ]);
-                    }
-                }
-            }
+            return $kitListResponse;
         }
 
-        if ($kit_list_items) {
-            return response($kit_list_items, 201);
-        } else {
-            return response('Their seems to be a problem, with the request.', 500);
-        }
+        // $kit_list_items = $request->input('kit_list_items');
+
+        // if ($kit_list_items) {
+
+        //     $kit_list_id = $request->input('kit_list_id');
+
+        //     if ($kit_list_id) {
+        //         $kitListResponse = KitList::find($request->input('kit_list_id'));
+        //         $kitListResponse->update([
+        //             'kit_list_status_id' => $request->input('kit_list_status_id')
+        //         ]);
+        //     }
+
+        //     if (!empty($kit_list_items)) {
+        //         foreach ($kit_list_items as $key=>$value) {
+        //             $id = $value['id'];
+        //             if ($id) {
+        //                 $kitListItemResponse = KitListItem::find($id);
+        //                 $kitListItemResponse->update($value);
+        //             }
+
+        //             if (isset($value['kit_list_item_status_id'])) {
+        //                 KitListItemLog::create([
+        //                     'kit_list_item_id' => $value['id'],
+        //                     'kit_list_item_status_id' => $value['kit_list_item_status_id'],
+        //                     'remarks' => $value['comment'],
+        //                     'job' => '[]',
+        //                     'manage_user' => 1
+        //                 ]);
+        //             }
+        //         }
+        //     }
+        // }
+
+        // if ($kit_list_items) {
+        //     return response($kit_list_items, 201);
+        // } else {
+        //     return response('Their seems to be a problem, with the request.', 500);
+        // }
     }
 
     public function scan(Request $request)
