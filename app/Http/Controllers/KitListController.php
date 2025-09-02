@@ -206,7 +206,7 @@ class KitListController extends Controller implements HasMiddleware
             "bom_revision_number" => $data["bom_revision_number"],
             "order_quantity" => $data["order_quantity"],
             "order_date" => $data["order_date"],
-            'is_build_america_buy_america' => $data["is_build_america_buy_america"]
+            'is_build_america_buy_america' => $product->is_build_america_buy_america
         ]);
         $result->save();
 

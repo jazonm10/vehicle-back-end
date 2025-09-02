@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\KitListItem;
 use App\Models\KitItemSerialNumber;
 use App\Models\KitItemSerialNumberLog;
 use Illuminate\Routing\Controllers\HasMiddleware;
@@ -11,7 +12,7 @@ use Illuminate\Http\Request;
 
 class KitItemSerialNumberController extends Controller
 {
-    public static function middleware () 
+    public static function middleware ()
     {
         return [
             new Middleware('auth:sanctum', except: ['index', 'show', 'store', 'save_serial'])
@@ -19,7 +20,7 @@ class KitItemSerialNumberController extends Controller
     }
     /**
      * Get all kit list item
-     * 
+     *
      * @OA\Get(
      *     path="/api/kit-list-item-serial",
      *     summary="",
@@ -54,7 +55,7 @@ class KitItemSerialNumberController extends Controller
 
     /**
      * View Serial List By mo_id, ipn, kit_list_item_id
-     * 
+     *
      * @OA\Get(
      *     path="/api/serial/view-serial",
      *     summary="",
@@ -109,7 +110,7 @@ class KitItemSerialNumberController extends Controller
 
     }
 
-    
+
 
     /**
      * Show the form for creating a new resource.
@@ -129,7 +130,7 @@ class KitItemSerialNumberController extends Controller
 
     /**
      * Get a specific kit list item serial
-     * 
+     *
      * @OA\Get(
      *     path="/api/kit-list-item-serial/{id}",
      *     summary="",
@@ -168,10 +169,10 @@ class KitItemSerialNumberController extends Controller
     {
         //
     }
-    
+
     /**
      * Create Serial
-     * 
+     *
      * @OA\Post(
      *     path="/api/serial/save-serial",
      *     summary="add serial",
@@ -186,7 +187,7 @@ class KitItemSerialNumberController extends Controller
      *                   @OA\Items(
      *                     @OA\Property(property="kit_list_item_id", type="number",),
      *                     @OA\Property(property="kit_list_part_serial_number", type="string")
-     *                   )  
+     *                   )
      *             )
      *         )
      *     ),
@@ -196,18 +197,29 @@ class KitItemSerialNumberController extends Controller
     public function save_serial(Request $request)
     {
         $kit_list_item_serial = $request->input('kit_list_item_serial');
+        $kit_list_item_id = $request->input('kit_list_item_id');
+        $short_quantity = $request->input('short_quantity');
+        $kit_quantity = $request->input('kit_quantity');
+        $comment = $request->input('comment');
 
         $exist = $this->validate_serial($kit_list_item_serial);
         if (!empty($exist)) {
             return response($exist, 422);
         }
 
+        $kit_list_item = KitListItem::find($kit_list_item_id);
+        $kit_list_item->update([
+            'short_quantity' => $short_quantity,
+            'kit_quantity' => $kit_quantity,
+            'comment' => $comment
+        ]);
+
         if (!empty($kit_list_item_serial)) {
             foreach ($kit_list_item_serial as $key=>$value) {
 
-                if (KitItemSerialNumber::where('kit_list_part_serial_number', $value['kit_list_part_serial_number'])) {
-                    
-                }
+                // if (KitItemSerialNumber::where('kit_list_part_serial_number', $value['kit_list_part_serial_number'])) {
+
+                // }
                 $kit_list_item_serial_number = KitItemSerialNumber::create([
                     'kit_list_item_id' => $value['kit_list_item_id'],
                     'kit_list_part_serial_number' => $value['kit_list_part_serial_number'],
@@ -256,7 +268,7 @@ class KitItemSerialNumberController extends Controller
 
     /**
      * Update Serial
-     * 
+     *
      * @OA\Post(
      *     path="/api/serial/scan-serial",
      *     summary="scan serial and update",
@@ -271,7 +283,7 @@ class KitItemSerialNumberController extends Controller
      *                   @OA\Items(
      *                     @OA\Property(property="id", type="number",),
      *                     @OA\Property(property="is_scan", type="number", example=1)
-     *                   )  
+     *                   )
      *             )
      *         )
      *     ),
