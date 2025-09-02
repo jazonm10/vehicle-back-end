@@ -198,6 +198,7 @@ class KitItemSerialNumberController extends Controller
     {
         $kit_list_item_serial = $request->input('kit_list_item_serial');
         $kit_list_item_id = $request->input('kit_list_item_id');
+        $kit_list_item_status_id = $request->input('kit_list_item_status_id');
         $short_quantity = $request->input('short_quantity');
         $kit_quantity = $request->input('kit_quantity');
         $comment = $request->input('comment');
@@ -209,6 +210,7 @@ class KitItemSerialNumberController extends Controller
 
         $kit_list_item = KitListItem::find($kit_list_item_id);
         $kit_list_item->update([
+            'kit_list_item_status_id' => $kit_list_item_status_id,
             'short_quantity' => $short_quantity,
             'kit_quantity' => $kit_quantity,
             'comment' => $comment
