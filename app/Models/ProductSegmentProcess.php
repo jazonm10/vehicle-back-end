@@ -20,4 +20,9 @@ class ProductSegmentProcess extends Model
     {
         return $this->hasMany('App\Models\ProductSegmentSubProcess', 'product_segment_process_id', 'id');
     }
+
+    public function product_sub_process()
+    {
+        return $this->hasMany('App\Models\ProductSegmentSubProcess', 'product_segment_process_id', 'id');
+    }
 }

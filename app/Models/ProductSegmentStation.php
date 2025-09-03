@@ -24,4 +24,10 @@ class ProductSegmentStation extends Model
         return $this->hasMany('App\Models\ProductSegmentProcess', 'product_segment_station_id', 'id')
         ->with(['sub_process']);
     }
+
+    public function product_process()
+    {
+        return $this->hasMany('App\Models\ProductSegmentProcess', 'product_segment_station_id', 'id')
+        ->with(['product_sub_process']);
+    }
 }

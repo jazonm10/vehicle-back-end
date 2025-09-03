@@ -22,4 +22,11 @@ class Product extends Model
     {
         return $this->hasMany('App\Models\ProductSegment', 'product_id', 'id');
     }
+
+
+    public function product_segment()
+    {
+        return $this->hasMany('App\Models\ProductSegment', 'product_id', 'id')
+        ->with(['product_station']);
+    }
 }

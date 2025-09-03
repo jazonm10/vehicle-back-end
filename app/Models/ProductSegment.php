@@ -25,4 +25,10 @@ class ProductSegment extends Model
     {
         return $this->hasMany('App\Models\ProductSegmentStation', 'product_segment_id', 'id');
     }
+
+    public function product_station()
+    {
+        return $this->hasMany('App\Models\ProductSegmentStation', 'product_segment_id', 'id')
+        ->with(['product_process']);
+    }
 }

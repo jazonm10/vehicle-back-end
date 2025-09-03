@@ -134,7 +134,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/manufacturing-order-view-process', [ManufacturingOrderProcessController::class, 'view_process']);
     Route::get('/manufacturing-order-view-sub-process', [ManufacturingOrderSubProcessController::class, 'view_sub_process']);
 
-
+    Route::post('/product-clone', [ProductController::class, 'clone']);
 });
 
 
@@ -161,3 +161,4 @@ Route::prefix('kit-list-received')->group(function () {
     Route::post('/scan', [KitListReceivedController::class, 'scan']);
     Route::post('/process', [KitListReceivedController::class, 'process']);
 });
+

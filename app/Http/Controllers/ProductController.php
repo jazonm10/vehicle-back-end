@@ -13,7 +13,7 @@ class ProductController extends Controller implements HasMiddleware
     public static function middleware ()
     {
         return [
-            new Middleware('auth:sanctum', except: ['index', 'show', 'store'])
+            new Middleware('auth:sanctum', except: ['index', 'show', 'store', 'clone'])
         ];
     }
     /**
@@ -164,6 +164,41 @@ class ProductController extends Controller implements HasMiddleware
     public function edit(Product $product)
     {
         //
+    }
+
+    public function clone(Request $request)
+    {
+        $product = Product::with(['product_segment'])
+        ->find($request->id);
+
+        $new = $product->replicate();
+        $new->bom_revision_number = $product->bom_revision_number + 1;
+        $new->save();
+
+        foreach ($product->product_segment as $segment) {
+            $newSegment = $segment->replicate();
+            $newSegment->product_id = $new->id; // link to new order
+            $newSegment->save();
+
+            foreach ($segment->product_station as $station) {
+                $newStation = $station->replicate();
+                $newStation->product_segment_id = $newSegment->id; // link to new order
+                $newStation->save();
+
+                foreach ($station->product_process as $process) {
+                    $newProcess = $process->replicate();
+                    $newProcess->product_segment_station_id = $newStation->id; // link to new order
+                    $newProcess->save();
+
+                    foreach ($process->product_sub_process as $sub_process) {
+                        $newSubProcess = $sub_process->replicate();
+                        $newSubProcess->product_segment_process_id = $newProcess->id; // link to new order
+                        $newSubProcess->save();
+                    }
+                }
+            }
+        }
+
     }
 
     /**
