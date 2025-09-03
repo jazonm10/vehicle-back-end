@@ -71,12 +71,18 @@ class KitListReceivedController extends Controller
                     'received_date' => now(),
                     'received_by' => 1 // auth()->user()->id
                 ]);
-                return $kitListReceived;
+                // return $kitListReceived;
+                return [
+                    'message' => 'success'
+                ];
             }
             $kitListReceived->update([
                 'kit_list_received_status_id' => $request->input('kit_list_received_status_id')
             ]);
-            return $kitListReceived;
+            // return $kitListReceived;
+            return [
+                'message' => 'success'
+            ];
         }
     }
 
