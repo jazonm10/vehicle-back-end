@@ -65,7 +65,7 @@ class KitListReceivedController extends Controller
 
         $kitListReceived = KitListReceived::find($request->input('id'));
         if ($status) {
-            if ($status == 3) {
+            if ($status == 2) {
                 $kitListReceived->update([
                     'kit_list_received_status_id' => $request->input('kit_list_received_status_id'),
                     'received_date' => now(),
@@ -98,15 +98,15 @@ class KitListReceivedController extends Controller
         } else {
             $id = $request->input('id');
             if (!$id) {
-            return response([
-                "errors" => [
-                    "kit_list_received_item_id" => [
-                        "id not found!"
-                    ]
-                ],
-                "message" => 'id not found!'
-            ], 422);
-        }
+                return response([
+                    "errors" => [
+                        "kit_list_received_item_id" => [
+                            "id not found!"
+                        ]
+                    ],
+                    "message" => 'id not found!'
+                ], 422);
+            }
             $KitListReceivedItem = KitListReceivedItem::find($id);
             $KitListReceivedItem->update([
                 'kit_list_received_item_status_id' => $request->input('kit_list_received_item_status_id'),
