@@ -24,11 +24,12 @@ class KitListReceived extends Model
 
     public function status()
     {
-        return $this->belongsTo(KitListReceivedStatus::class);
+        return $this->belongsTo(KitListReceivedStatus::class, 'kit_list_received_status_id');
     }
 
     public function items()
     {
-        return $this->hasMany(KitListReceivedItem::class);
+        return $this->hasMany(KitListReceivedItem::class)
+        ->with(['kit_list_item', 'status']);
     }
 }

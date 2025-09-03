@@ -27,7 +27,7 @@ class KitListReceivedItem extends Model
 
     public function status()
     {
-        return $this->belongsTo(KitListReceivedItemStatus::class);
+        return $this->belongsTo(KitListReceivedItemStatus::class, 'kit_list_received_item_status_id');
     }
 
     public function kit_list_item()

@@ -21,7 +21,8 @@ use App\Http\Controllers\{
 use App\Http\Controllers\{
     KitListController,
     KitListItemController,
-    KitItemSerialNumberController
+    KitItemSerialNumberController,
+    KitListReceivedController
 };
 
 use App\Http\Controllers\{
@@ -79,6 +80,8 @@ Route::prefix('user-permission')->middleware(['auth:sanctum'])->group(function (
 Route::prefix('user-password')->middleware(['auth:sanctum'])->group(function () {
     Route::put('/{user}', [UserController::class, 'manage_password']);
 });
+
+
 
 
 Route::apiResource('item', ItemController::class);
@@ -151,3 +154,10 @@ Route::post('/process', [ManufacturingOrderProcessController::class, 'process'])
 // Route::post('/assign-serial', [ManufacturingOrderProcessController::class, 'assign-serial']);
 Route::post('/material_assign_serial', [ManufacturingOrderProcessController::class, 'material_assign_serial']);
 Route::post('/material_assign_torque', [ManufacturingOrderProcessController::class, 'material_assign_torque']);
+
+
+Route::prefix('kit-list-received')->group(function () {
+    Route::post('/received', [KitListReceivedController::class, 'received']);
+    Route::post('/scan', [KitListReceivedController::class, 'scan']);
+    Route::post('/process', [KitListReceivedController::class, 'process']);
+});

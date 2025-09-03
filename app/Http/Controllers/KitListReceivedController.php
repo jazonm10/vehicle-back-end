@@ -82,16 +82,28 @@ class KitListReceivedController extends Controller
 
     public function received(Request $request)
     {
-        $KitListReceivedItem = KitListReceivedItem::find($request->input('id'));
+        $id = $request->input('id');
+        $KitListReceivedItem = KitListReceivedItem::find($id);
         $KitListReceivedItem->update([
             'kit_list_received_item_status_id' => $request->input('kit_list_received_item_status_id'),
             'actual_quantity' => $request->input('actual_quantity'),
             'short_quantity' => $request->input('short_quantity'),
             'received_quantity' => $request->input('received_quantity'),
-            'comment' => $request->input('comment'),
-
+            'comment' => $request->input('comment')
         ]);
         return $KitListReceivedItem;
+    }
+
+    public function scan(Request $request)
+    {
+        $mo_id = $request->input('mo_id');
+
+        $respond = KitListReceived::whereHas('kitList', function ($query) use ($mo_id)  {
+            $query->where('mo_id', $mo_id);
+        });
+
+        return $respond->with(['kitList', 'status', 'items'])
+        ->get();
     }
 
     /**

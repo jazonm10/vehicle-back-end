@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('kit_list_receives', function (Blueprint $table) {
+        Schema::create('kit_list_receiveds', function (Blueprint $table) {
             $table->id();
             $table->integer('kit_list_id');
             $table->integer('kit_list_received_status_id');

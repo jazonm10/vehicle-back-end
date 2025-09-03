@@ -19,6 +19,8 @@ use App\Models\KitListItem;
 use App\Models\KitListItemLog;
 use App\Models\KitItemSerialNumber;
 
+use App\Models\KitListReceived;
+use App\Models\KitListReceivedItem;
 
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
@@ -483,6 +485,9 @@ class ManufacturingOrderController extends Controller implements HasMiddleware
         KitListItem::truncate();
         KitListItemLog::truncate();
         KitItemSerialNumber::truncate();
+
+        KitListReceived::truncate();
+        KitListReceivedItem::truncate();
     }
     /**
      * Display the specified resource.
