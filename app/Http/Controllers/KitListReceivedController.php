@@ -66,10 +66,10 @@ class KitListReceivedController extends Controller
         $kitListReceived = KitListReceived::find($request->input('id'));
         if ($status) {
             if ($status == 3) {
-               $kitListReceived->update([
+                $kitListReceived->update([
                     'kit_list_received_status_id' => $request->input('kit_list_received_status_id'),
                     'received_date' => now(),
-                    'received_by' => auth()->user()->id
+                    'received_by' => 1 // auth()->user()->id
                 ]);
                 return $kitListReceived;
             }
@@ -82,16 +82,41 @@ class KitListReceivedController extends Controller
 
     public function received(Request $request)
     {
-        $id = $request->input('id');
-        $KitListReceivedItem = KitListReceivedItem::find($id);
-        $KitListReceivedItem->update([
-            'kit_list_received_item_status_id' => $request->input('kit_list_received_item_status_id'),
-            'actual_quantity' => $request->input('actual_quantity'),
-            'short_quantity' => $request->input('short_quantity'),
-            'received_quantity' => $request->input('received_quantity'),
-            'comment' => $request->input('comment')
-        ]);
-        return $KitListReceivedItem;
+        $items = $request->input('items');
+
+        if (!empty($items)) {
+            foreach ($kit_list_items as $key=>$value) {
+                $KitListReceivedItem = KitListReceivedItem::find($value['id']);
+                $KitListReceivedItem->update([
+                    'kit_list_received_item_status_id' => $request->input('kit_list_received_item_status_id'),
+                    'actual_quantity' => $request->input('actual_quantity'),
+                    'short_quantity' => $request->input('short_quantity'),
+                    'received_quantity' => $request->input('received_quantity'),
+                    'comment' => $request->input('comment')
+                ]);
+            }
+        } else {
+            $id = $request->input('id');
+            if (!$id) {
+            return response([
+                "errors" => [
+                    "kit_list_received_item_id" => [
+                        "id not found!"
+                    ]
+                ],
+                "message" => 'id not found!'
+            ], 422);
+        }
+            $KitListReceivedItem = KitListReceivedItem::find($id);
+            $KitListReceivedItem->update([
+                'kit_list_received_item_status_id' => $request->input('kit_list_received_item_status_id'),
+                'actual_quantity' => $request->input('actual_quantity'),
+                'short_quantity' => $request->input('short_quantity'),
+                'received_quantity' => $request->input('received_quantity'),
+                'comment' => $request->input('comment')
+            ]);
+            return $KitListReceivedItem;
+        }
     }
 
     public function scan(Request $request)
