@@ -88,11 +88,11 @@ class KitListReceivedController extends Controller
             foreach ($items as $key=>$value) {
                 $KitListReceivedItem = KitListReceivedItem::find($value['id']);
                 $KitListReceivedItem->update([
-                    'kit_list_received_item_status_id' => $request->input('kit_list_received_item_status_id'),
-                    'actual_quantity' => $request->input('actual_quantity'),
-                    'short_quantity' => $request->input('short_quantity'),
-                    'received_quantity' => $request->input('received_quantity'),
-                    'comment' => $request->input('comment')
+                    'kit_list_received_item_status_id' => $value['kit_list_received_item_status_id'],
+                    'actual_quantity' => $value['actual_quantity'],
+                    'short_quantity' => $value['short_quantity'],
+                    'received_quantity' => $value['received_quantity'],
+                    'comment' => $value['comment']
                 ]);
             }
         } else {
