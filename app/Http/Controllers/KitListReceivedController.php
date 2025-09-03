@@ -115,6 +115,10 @@ class KitListReceivedController extends Controller
             ]);
             return $KitListReceivedItem;
         }
+
+        return [
+            'message' => 'success'
+        ];
     }
 
     public function scan(Request $request)
