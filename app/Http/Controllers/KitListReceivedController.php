@@ -85,7 +85,7 @@ class KitListReceivedController extends Controller
         $items = $request->input('items');
 
         if (!empty($items)) {
-            foreach ($kit_list_items as $key=>$value) {
+            foreach ($items as $key=>$value) {
                 $KitListReceivedItem = KitListReceivedItem::find($value['id']);
                 $KitListReceivedItem->update([
                     'kit_list_received_item_status_id' => $request->input('kit_list_received_item_status_id'),
