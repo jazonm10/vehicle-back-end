@@ -172,7 +172,7 @@ class ProductController extends Controller implements HasMiddleware
         ->find($request->id);
 
         $new = $product->replicate();
-        $new->bom_revision_number = $product->bom_revision_number + 1;
+        $new->bom_revision_number = sprintf("%02d", ((int) $product->bom_revision_number + 1));
         $new->save();
 
         foreach ($product->product_segment as $segment) {
