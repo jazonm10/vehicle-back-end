@@ -25,4 +25,12 @@ class ProductSegmentProcess extends Model
     {
         return $this->hasMany('App\Models\ProductSegmentSubProcess', 'product_segment_process_id', 'id');
     }
+
+    protected static function booted()
+    {
+
+        static::deleting(function ($productSegmentProcess) {
+            $productSegmentProcess->product_sub_process()->delete();
+        });
+    }
 }

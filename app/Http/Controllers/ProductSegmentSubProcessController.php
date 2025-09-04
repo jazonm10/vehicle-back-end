@@ -103,6 +103,6 @@ class ProductSegmentSubProcessController extends Controller
      */
     public function destroy(ProductSegmentSubProcess $productSegmentSubProcess)
     {
-        //
+        $productSegmentSubProcess->delete();
     }
 }

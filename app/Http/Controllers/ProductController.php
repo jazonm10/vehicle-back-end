@@ -13,7 +13,7 @@ class ProductController extends Controller implements HasMiddleware
     public static function middleware ()
     {
         return [
-            new Middleware('auth:sanctum', except: ['index', 'show', 'store', 'clone'])
+            new Middleware('auth:sanctum', except: ['index', 'show', 'store', 'clone', 'destroy'])
         ];
     }
     /**
@@ -260,6 +260,6 @@ class ProductController extends Controller implements HasMiddleware
      */
     public function destroy(Product $product)
     {
-        //
+        $product->delete();
     }
 }

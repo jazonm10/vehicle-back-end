@@ -116,7 +116,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::apiResource('manufacturing-order-station', ManufacturingOrderStationController::class);
     Route::apiResource('manufacturing-order-process', ManufacturingOrderProcessController::class);
 
-    Route::apiResource('product', ProductController::class);
+    // Route::apiResource('product', ProductController::class);
     Route::apiResource('product-segment', ProductSegmentController::class);
     Route::apiResource('product-segment-station', ProductSegmentStationController::class);
     Route::apiResource('product-segment-process', ProductSegmentProcessController::class);
@@ -139,7 +139,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/product-clone', [ProductController::class, 'clone']);
 });
 
-
+Route::apiResource('product', ProductController::class);
 
 
 Route::apiResource('dashboard', DashboardController::class);

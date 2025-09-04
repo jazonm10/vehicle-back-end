@@ -29,4 +29,20 @@ class Product extends Model
         return $this->hasMany('App\Models\ProductSegment', 'product_id', 'id')
         ->with(['product_station']);
     }
+
+    protected static function booted()
+    {
+        static::deleting(function ($product) {
+            foreach ($product->product_segment as $segment) {
+                foreach ($segment->product_station as $station) {
+                    foreach ($station->product_process as $process) {
+                        $process->product_sub_process()->delete();
+                    }
+                    $station->product_process()->delete();
+                }
+                $segment->product_station()->delete();
+            }
+            $product->product_segment()->delete();
+        });
+    }
 }

@@ -114,6 +114,6 @@ class ProductSegmentStationController extends Controller
      */
     public function destroy(ProductSegmentStation $productSegmentStation)
     {
-        //
+        $productSegmentStation->delete();
     }
 }
