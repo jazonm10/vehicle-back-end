@@ -134,8 +134,12 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/manufacturing-order-view-process', [ManufacturingOrderProcessController::class, 'view_process']);
     Route::get('/manufacturing-order-view-sub-process', [ManufacturingOrderSubProcessController::class, 'view_sub_process']);
 
+    Route::apiResource('kit-list-received', KitListReceivedController::class);
+
     Route::post('/product-clone', [ProductController::class, 'clone']);
 });
+
+
 
 
 Route::apiResource('dashboard', DashboardController::class);
