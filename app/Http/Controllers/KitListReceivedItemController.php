@@ -3,17 +3,26 @@
 namespace App\Http\Controllers;
 
 use App\Models\KitListReceivedItem;
-use App\Http\Requests\StoreKitListReceivedItemRequest;
-use App\Http\Requests\UpdateKitListReceivedItemRequest;
+use Illuminate\Http\Request;
 
 class KitListReceivedItemController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        //
+        $filter = $request->input('filter');
+
+        $respond = KitListReceivedItem::whereHas('kit_list_item', function ($query) use ($filter) {
+            $query->where('mo_id', 'like', '%'.$filter.'%')
+            ->orWhere('ipn', 'like', '%'.$filter.'%')
+            ->orWhere('description', 'like', '%'.$filter.'%')
+            ->orWhere('type', 'like', '%'.$filter.'%');
+        });
+
+        return $respond->with(['status', 'kit_list_item'])
+        ->paginate($request->input('per_row'));
     }
 
     /**
@@ -27,7 +36,7 @@ class KitListReceivedItemController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StoreKitListReceivedItemRequest $request)
+    public function store(Request $request)
     {
         //
     }
@@ -51,9 +60,15 @@ class KitListReceivedItemController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateKitListReceivedItemRequest $request, KitListReceivedItem $kitListReceivedItem)
+    public function update(Request $request, KitListReceivedItem $kitListReceivedItem)
     {
-        //
+        $result = KitListReceivedItem::find($kitListReceivedItem->id);
+        $result->update($request->all());
+        if ($result) {
+            return response($result, 201);
+        } else {
+            return response('Their seems to be a problem, with the request.', 500);
+        }
     }
 
     /**

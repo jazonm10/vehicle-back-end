@@ -13,7 +13,8 @@ class ProductSegmentProcess extends Model
     protected $fillable = [
         'product_segment_station_id',
         'name',
-        'description'
+        'description',
+        'cycle_time'
     ];
 
     public function sub_process()

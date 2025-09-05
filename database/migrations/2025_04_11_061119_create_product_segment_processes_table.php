@@ -16,6 +16,7 @@ return new class extends Migration
             $table->integer('product_segment_station_id');
             $table->string('name')->nullable();
             $table->longtext('description')->nullable();
+            $table->string('cycle_time')->nullable();
             $table->timestamps();
         });
     }

@@ -32,4 +32,9 @@ class KitListReceived extends Model
         return $this->hasMany(KitListReceivedItem::class)
         ->with(['kit_list_item', 'status']);
     }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class, 'received_by');
+    }
 }

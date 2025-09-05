@@ -19,9 +19,10 @@ return new class extends Migration
             $table->boolean('is_serial')->default(false);
             $table->boolean('is_active')->default(true);
             $table->boolean('is_kit_list')->default(true);
-            $table->boolean('is_torque')->default(true);
+            $table->boolean('is_torque')->default(false);
             $table->string('ipn_number')->nullable();
             $table->integer('serial_quantity')->nullable();
+            $table->boolean('is_chemical')->default(false);
             $table->timestamps();
         });
     }

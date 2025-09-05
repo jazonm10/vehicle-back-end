@@ -22,7 +22,8 @@ use App\Http\Controllers\{
     KitListController,
     KitListItemController,
     KitItemSerialNumberController,
-    KitListReceivedController
+    KitListReceivedController,
+    KitListReceivedItemController
 };
 
 use App\Http\Controllers\{
@@ -116,7 +117,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::apiResource('manufacturing-order-station', ManufacturingOrderStationController::class);
     Route::apiResource('manufacturing-order-process', ManufacturingOrderProcessController::class);
 
-    // Route::apiResource('product', ProductController::class);
+    Route::apiResource('product', ProductController::class);
     Route::apiResource('product-segment', ProductSegmentController::class);
     Route::apiResource('product-segment-station', ProductSegmentStationController::class);
     Route::apiResource('product-segment-process', ProductSegmentProcessController::class);
@@ -135,11 +136,15 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/manufacturing-order-view-sub-process', [ManufacturingOrderSubProcessController::class, 'view_sub_process']);
 
     Route::apiResource('kit-list-received', KitListReceivedController::class);
+    Route::apiResource('kit-list-received-item', KitListReceivedItemController::class);
 
     Route::post('/product-clone', [ProductController::class, 'clone']);
 });
 
-Route::apiResource('product', ProductController::class);
+
+
+// Route::apiResource('product', ProductController::class);
+// Route::apiResource('kit-list-received-item', KitListReceivedItemController::class);
 
 
 Route::apiResource('dashboard', DashboardController::class);
