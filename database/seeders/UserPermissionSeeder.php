@@ -38,6 +38,10 @@ class UserPermissionSeeder extends Seeder
 
         $torque_tools = ['menu torque tools', 'create torque tools', 'edit torque tools', 'view torque tools'];
 
+        $quality_inspection = ['menu quality inspection', 'create quality inspection', 'edit quality inspection', 'view quality inspection'];
+
+        $manage_license = ['menu license', 'create license', 'edit license', 'view license'];
+
         $setting = ['menu setting', 'create setting', 'edit setting', 'view setting'];
 
         $permissions = array_merge(
@@ -53,10 +57,14 @@ class UserPermissionSeeder extends Seeder
 
             $manufacture_order,
             $manufacture_order_segment,
-            
+
             $torque_tools,
 
-            $setting
+            $quality_inspection,
+
+            $setting,
+
+            $manage_license
         );
 
         foreach ($permissions as $key=>$value) {
@@ -68,6 +76,11 @@ class UserPermissionSeeder extends Seeder
         $permission['admin'] = $permissions;
         $permission['user'] = $permissions;
 
+        $permission['process_engineer'] = $permissions;
+        $permission['operator'] = $permissions;
+        $permission['quality'] = $permissions;
+        $permission['testing'] = $permissions;
+
         $role = Role::create(['name' => 'super_admin', 'guard_name' => 'api']);
         $role->givePermissionTo($permission['super_admin']);
 
@@ -76,6 +89,18 @@ class UserPermissionSeeder extends Seeder
 
         $role = Role::create(['name' => 'user', 'guard_name' => 'api']);
         $role->givePermissionTo($permission['user']);
+
+        $role = Role::create(['name' => 'process_engineer', 'guard_name' => 'api']);
+        $role->givePermissionTo($permission['process_engineer']);
+
+        $role = Role::create(['name' => 'operator', 'guard_name' => 'api']);
+        $role->givePermissionTo($permission['operator']);
+
+        $role = Role::create(['name' => 'quality', 'guard_name' => 'api']);
+        $role->givePermissionTo($permission['quality']);
+
+        $role = Role::create(['name' => 'testing', 'guard_name' => 'api']);
+        $role->givePermissionTo($permission['testing']);
 
         $list_role = Role::all()->pluck('name');
 
@@ -90,6 +115,37 @@ class UserPermissionSeeder extends Seeder
             $user = User::create($data);
             $user->assignRole($value);
             $user->givePermissionTo($permission[$value]);
+
+            // $admin = array_merge(
+            //     $user,
+            //     $setting
+            // );
+            // $operator = array_merge(
+            //     $kit,
+            //     $kit_item,
+            //     $kit_item_serial,
+
+            //     $product,
+            //     $product_segment,
+            //     $product_segment_process,
+
+            //     $manufacture_order,
+            //     $manufacture_order_segment,
+
+            //     $torque_tools
+            // );
+            // if ($value == 'operator') {
+            //     $user->revokePermissionTo(array_merge(
+            //         $admin,
+            //         $quality_inspection
+            //     ));
+            // }
+            // if ($value == 'operator') {
+            //     $user->revokePermissionTo(array_merge(
+            //         $operator,
+            //         $quality_inspection
+            //     ));
+            // }
 
             $profile = Profile::create([
                 'user_id' => $user->id,
