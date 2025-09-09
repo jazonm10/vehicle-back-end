@@ -14,12 +14,18 @@ class KitListReceivedItemController extends Controller
     {
         $filter = $request->input('filter');
 
+        $received_id = $request->input('received_id');
+
         $respond = KitListReceivedItem::whereHas('kit_list_item', function ($query) use ($filter) {
             $query->where('mo_id', 'like', '%'.$filter.'%')
             ->orWhere('ipn', 'like', '%'.$filter.'%')
             ->orWhere('description', 'like', '%'.$filter.'%')
             ->orWhere('type', 'like', '%'.$filter.'%');
         });
+
+        if ($received_id) {
+            $respond->where('kit_list_received_id', $received_id);
+        }
 
         return $respond->with(['status', 'kit_list_item'])
         ->paginate($request->input('per_row'));
@@ -44,9 +50,20 @@ class KitListReceivedItemController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(KitListReceivedItem $kitListReceivedItem)
+    public function show($id)
     {
-        //
+        // $filter = $request->input('filter');
+
+        // $respond = KitListReceivedItem::whereHas('kit_list_item', function ($query) use ($filter) {
+        //     $query->where('mo_id', 'like', '%'.$filter.'%')
+        //     ->orWhere('ipn', 'like', '%'.$filter.'%')
+        //     ->orWhere('description', 'like', '%'.$filter.'%')
+        //     ->orWhere('type', 'like', '%'.$filter.'%');
+        // })
+        // ->where('kit_list_received_id', $id);
+
+        // return $respond->with(['status', 'kit_list_item'])
+        // ->paginate($request->input('per_row'));
     }
 
     /**
