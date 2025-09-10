@@ -45,13 +45,19 @@ class User extends Authenticatable
     public function settings()
     {
         return $this->hasOne('App\Models\UserSetting', 'user_id', 'id');
-    } 
+    }
 
     public function profile()
     {
         return $this->hasOne('App\Models\Profile', 'user_id', 'id')
         ->with(['media']);
-    } 
+    }
+
+    public function employee()
+    {
+        return $this->hasOne('App\Models\Employee', 'user_id', 'id')
+        ->with(['licenses']);
+    }
 
     /**
      * Get the attributes that should be cast.
@@ -67,7 +73,7 @@ class User extends Authenticatable
     }
 
     public static function default_permission () {
-        
+
         $user = ['menu user', 'create user', 'edit user', 'view user', 'manage user password', 'manage user permission'];
 
         $appointment = ['menu appointment', 'create appointment', 'edit appointment', 'view appointment'];
@@ -82,4 +88,6 @@ class User extends Authenticatable
 
         return $permission;
     }
+
+
 }

@@ -13,10 +13,9 @@ return new class extends Migration
     {
         Schema::create('employees', function (Blueprint $table) {
             $table->id();
-            $table->integer('kit_list_id');
-            $table->integer('kit_list_received_status_id');
-            $table->timestamp('received_date')->nullable();
-            $table->integer('received_by');
+            $table->integer('user_id');
+            $table->string('employee_id_no');
+            $table->integer('department_id');
             $table->timestamps();
         });
     }

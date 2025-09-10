@@ -171,3 +171,20 @@ Route::prefix('kit-list-received')->group(function () {
     Route::post('/process', [KitListReceivedController::class, 'process']);
 });
 
+
+
+use App\Http\Controllers\{
+    LicenseController,
+    EmployeeController,
+    EmployeeLicenseController
+};
+
+
+Route::middleware('auth:sanctum')->group(function () {
+    Route::apiResource('licenses', LicenseController::class);
+    Route::apiResource('employees', EmployeeController::class);
+    Route::apiResource('employee-license', EmployeeLicenseController::class);
+});
+
+
+Route::post('/employee-access', [EmployeeController::class, 'employee_access'])->middleware(['throttle:5,1']);

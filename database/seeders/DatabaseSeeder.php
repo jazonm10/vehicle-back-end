@@ -36,5 +36,7 @@ class DatabaseSeeder extends Seeder
 
         $this->call(KitListReceivedStatusSeeder::class);
         $this->call(KitListReceivedItemStatusSeeder::class);
+
+        $this->call(LicenseSeeder::class);
     }
 }

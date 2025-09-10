@@ -10,6 +10,7 @@ use Spatie\Permission\Models\Permission;
 
 use App\Models\User;
 use App\Models\Profile;
+use App\Models\Employee;
 use App\Models\UserSetting;
 
 use Illuminate\Support\Facades\Hash;
@@ -41,6 +42,7 @@ class UserPermissionSeeder extends Seeder
         $quality_inspection = ['menu quality inspection', 'create quality inspection', 'edit quality inspection', 'view quality inspection'];
 
         $manage_license = ['menu license', 'create license', 'edit license', 'view license'];
+        $manage_employee_license = ['menu employee license', 'create employee license', 'edit employee license', 'view employee license'];
 
         $setting = ['menu setting', 'create setting', 'edit setting', 'view setting'];
 
@@ -64,7 +66,8 @@ class UserPermissionSeeder extends Seeder
 
             $setting,
 
-            $manage_license
+            $manage_license,
+            $manage_employee_license
         );
 
         foreach ($permissions as $key=>$value) {
@@ -110,11 +113,20 @@ class UserPermissionSeeder extends Seeder
             $data = [
                 'name' => $value,
                 'email' => $value . '@btcpower.com',
-                'password' => Hash::make('password')
+                'password' => Hash::make('password'),
+                'rfid_no' => $faker->unique()->ean8
             ];
             $user = User::create($data);
             $user->assignRole($value);
             $user->givePermissionTo($permission[$value]);
+
+            if (!in_array($value, ['super_admin', 'admin'])) {
+                Employee::create([
+                    'user_id' => $user->id,
+                    'employee_id_no' => $faker->unique()->ean8,
+                    'department_id' => 1
+                ]);
+            }
 
             // $admin = array_merge(
             //     $user,
