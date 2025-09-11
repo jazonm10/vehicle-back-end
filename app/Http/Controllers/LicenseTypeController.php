@@ -3,17 +3,25 @@
 namespace App\Http\Controllers;
 
 use App\Models\LicenseType;
-use App\Http\Requests\StoreLicenseTypeRequest;
-use App\Http\Requests\UpdateLicenseTypeRequest;
+
+use Illuminate\Http\Request;
 
 class LicenseTypeController extends Controller
 {
+    public static function middleware ()
+    {
+        return [
+            new Middleware('auth:sanctum', except: ['clean'])
+        ];
+    }
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        //
+        $filter = $request->input('filter');
+        $respond = LicenseType::where('name', 'like', '%'.$filter.'%');
+        return $respond->paginate($request->input('per_row'));
     }
 
     /**
