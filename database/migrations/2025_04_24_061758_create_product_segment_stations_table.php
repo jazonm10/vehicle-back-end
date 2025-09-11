@@ -19,6 +19,7 @@ return new class extends Migration
             $table->longtext('description')->nullable();
             $table->string('product_code')->nullable();
             $table->boolean('is_serial')->default(false);
+            $table->integer('license_id')->nullable();
             $table->timestamps();
         });
     }

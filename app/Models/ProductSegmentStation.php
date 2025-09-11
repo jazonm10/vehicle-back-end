@@ -16,7 +16,8 @@ class ProductSegmentStation extends Model
         'name',
         'product_code',
         'description',
-        'is_serial'
+        'is_serial',
+        'license_id'
     ];
 
     public function process()

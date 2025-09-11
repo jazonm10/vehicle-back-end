@@ -28,6 +28,7 @@ return new class extends Migration
             $table->integer('assign_process_id')->nullable();
             $table->string('work_number')->nullable();
             $table->boolean('is_build_america_buy_america')->default(true);
+            $table->integer('license_id')->nullable();
             $table->timestamps();
         });
     }

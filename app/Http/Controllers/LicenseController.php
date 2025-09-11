@@ -40,7 +40,8 @@ class LicenseController extends Controller
     {
         $fields = $request->validate([
             'name' => 'required|unique:licenses|max:255',
-            'license_no' => 'required|unique:licenses|max:255'
+            'license_no' => 'required|unique:licenses|max:255',
+            'license_type_id' => 'required'
         ]);
 
         $result = new License($request->all());
