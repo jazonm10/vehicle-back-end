@@ -19,7 +19,7 @@ use Illuminate\Support\Facades\Hash;
 
 class UserController extends Controller implements HasMiddleware
 {
-    public static function middleware () 
+    public static function middleware ()
     {
         return [
             new Middleware('auth:sanctum', except: [])
@@ -42,7 +42,7 @@ class UserController extends Controller implements HasMiddleware
                 $query->whereRaw("CONCAT(first_name, ' ', last_name) like '%" . $filter . "%'");
                 });
         });
-        
+
         return $user->with(['profile', 'roles', 'permissions'])
         ->paginate($request->input('per_row'));
     }
@@ -173,15 +173,24 @@ class UserController extends Controller implements HasMiddleware
     }
 
     public function role(Request $request)
-    {   
-        $result = Role::where('id', '!=', 1);
-        if ($request->input('id')) {
-            $result->where('id', '=', $request->input('id'));
+    {
+        $type = $request->input('type');
+
+        if ($type) {
+            if ($type === 'employee') {
+                return Role::whereNotIn('id', [1, 2, 3])->get();
+            }
+        } else {
+            $result = Role::where('id', '!=', 1);
+            if ($request->input('id')) {
+                $result->where('id', '=', $request->input('id'));
+            }
+            if ($request->input('permissions')) {
+                $result->with('permissions');
+            }
+            return $result->get();
         }
-        if ($request->input('permissions')) {
-            $result->with('permissions');
-        }
-        return $result->get();
+
     }
 
     public function manage_permission (Request $request, $id) {
