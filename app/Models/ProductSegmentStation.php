@@ -26,6 +26,11 @@ class ProductSegmentStation extends Model
         ->with(['sub_process']);
     }
 
+    public function license()
+    {
+        return $this->belongsTo('App\Models\License', 'license_id');
+    }
+
     public function product_process()
     {
         return $this->hasMany('App\Models\ProductSegmentProcess', 'product_segment_station_id', 'id')
@@ -41,4 +46,6 @@ class ProductSegmentStation extends Model
             $productSegmentStation->product_process()->delete();
         });
     }
+
+
 }

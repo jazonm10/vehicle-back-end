@@ -522,6 +522,7 @@ class KitListController extends Controller implements HasMiddleware
                     'sequence_number' => $segment_value['sequence_number'],
                     'manufacturing_order_segment_status_id' => 1,
                     'name' => $segment_value['name'],
+                    'license_id' => $segment_value['license_id'],
                     'is_build_america_buy_america' => $is_build_america_buy_america
                 ]);
                 // $is_any = $segment_value['is_any'];

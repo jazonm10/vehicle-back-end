@@ -29,7 +29,7 @@ class ProductSegmentStationController extends Controller
             $respond->where('product_segment_id', $product_segment_id);
         }
 
-        return $respond->with(['process'])->orderBy('id', 'asc')->get();
+        return $respond->with(['process', 'license'])->orderBy('id', 'asc')->get();
     }
 
     /**
@@ -69,6 +69,7 @@ class ProductSegmentStationController extends Controller
             'name' => $request->name,
             'description' => $request->description,
             'product_code' => $request->product_code,
+            'license_id' => $request->license_id,
             'is_serial' => $request->is_serial
         ]);
 
