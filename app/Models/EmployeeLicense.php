@@ -23,6 +23,7 @@ class EmployeeLicense extends Model
 
     public function license()
     {
-        return $this->belongsTo(License::class);
+        return $this->belongsTo(License::class, 'license_id')
+        ->with(['license_type']);
     }
 }

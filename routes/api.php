@@ -183,7 +183,7 @@ use App\Http\Controllers\{
 Route::middleware('auth:sanctum')->group(function () {
     Route::apiResource('licenses', LicenseController::class);
     Route::apiResource('employees', EmployeeController::class);
-    Route::apiResource('employee-license', EmployeeLicenseController::class);
+    Route::apiResource('employee-licenses', EmployeeLicenseController::class);
 });
 
 
