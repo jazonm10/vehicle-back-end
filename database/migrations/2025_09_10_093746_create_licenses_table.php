@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('name')->nullable();
             $table->string('license_no')->nullable();
+            $table->integer('license_type_id')->nullable();
             $table->timestamps();
         });
     }

@@ -12,8 +12,6 @@ class EmployeeLicense extends Model
 
     protected $fillable = [
         'employee_id',
-        'name',
-        'license_no',
         'license_id',
         'is_active'
     ];

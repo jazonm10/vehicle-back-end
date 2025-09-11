@@ -29,7 +29,8 @@ class Employee extends Model
 
     public function licenses()
     {
-        return $this->hasMany(EmployeeLicense::class);
+        return $this->hasMany(EmployeeLicense::class)
+        ->with(['license_type']);
     }
 
 }

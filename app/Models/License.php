@@ -12,6 +12,12 @@ class License extends Model
 
     protected $fillable = [
         'name',
-        'license_no'
+        'license_no',
+        'license_type_id'
     ];
+
+    public function license_type()
+    {
+        return $this->belongsTo(LicenseType::class, 'license_type_id');
+    }
 }
