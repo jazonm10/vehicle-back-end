@@ -151,8 +151,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::apiResource('dashboard', DashboardController::class);
 
-    Route::get('/mo-clean', [ManufacturingOrderController::class, 'clean']);
-    Route::get('/torque-clean', [TorqueToolController::class, 'clean']);
+
 
     Route::post('/scan-mo', [ManufacturingOrderController::class, 'scan']);
     Route::post('/scan-serial', [ManufacturingOrderStationController::class, 'scan']);
@@ -171,6 +170,9 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('/process', [KitListReceivedController::class, 'process']);
     });
 });
+
+    Route::get('/mo-clean', [ManufacturingOrderController::class, 'clean']);
+    Route::get('/torque-clean', [TorqueToolController::class, 'clean']);
 
 use App\Http\Controllers\{
     LicenseController,

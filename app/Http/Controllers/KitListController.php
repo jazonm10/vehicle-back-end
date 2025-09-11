@@ -522,7 +522,6 @@ class KitListController extends Controller implements HasMiddleware
                     'sequence_number' => $segment_value['sequence_number'],
                     'manufacturing_order_segment_status_id' => 1,
                     'name' => $segment_value['name'],
-                    'license_id' => $segment_value['license_id'],
                     'is_build_america_buy_america' => $is_build_america_buy_america
                 ]);
                 // $is_any = $segment_value['is_any'];
@@ -568,7 +567,8 @@ class KitListController extends Controller implements HasMiddleware
                             'is_serial' => $station_value['is_serial'] ?? 0,
                             'serial_number' => $product_ref_code,
                             'top_level_serial_number' => $mo_product_ref_code,
-                            'is_build_america_buy_america' => $is_build_america_buy_america
+                            'is_build_america_buy_america' => $is_build_america_buy_america,
+                            'license_id' => $station_value['license_id']
                         ]);
                     } else {
                         $station_result = ManufacturingOrderStation::create([
@@ -584,7 +584,8 @@ class KitListController extends Controller implements HasMiddleware
                             'is_serial' => $station_value['is_serial'] ?? 0,
                             'serial_number' => $mo_product_ref_code,
                             'top_level_serial_number' => $mo_product_ref_code,
-                            'is_build_america_buy_america' => $is_build_america_buy_america
+                            'is_build_america_buy_america' => $is_build_america_buy_america,
+                            'license_id' => $station_value['license_id']
                         ]);
                     }
 
