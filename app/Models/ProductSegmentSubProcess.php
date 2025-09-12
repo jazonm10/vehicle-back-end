@@ -20,6 +20,7 @@ class ProductSegmentSubProcess extends Model
         'is_kit_list',
         'is_torque',
         'serial_quantity',
-        'ipn_number'
+        'ipn_number',
+        'is_chemical'
     ];
 }

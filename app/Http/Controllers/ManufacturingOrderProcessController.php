@@ -383,6 +383,21 @@ class ManufacturingOrderProcessController extends Controller
         return ManufacturingOrderSubProcess::with(['serial'])->find($material_id);
     }
 
+    public function material_assign_chemical(Request $request)
+    {
+        $material_id = $request->input('material_id');
+        $chemical_name = $request->input('chemical_name');
+        $chemical_expiration = $request->input('chemical_expiration');
+
+        $sub_process = ManufacturingOrderSubProcess::find($material_id);
+        $sub_process->update([
+            'chemical_name' => $chemical_name,
+            'chemical_expiration' => $chemical_expiration
+        ]);
+
+        return ManufacturingOrderSubProcess::with(['serial'])->find($material_id);
+    }
+
     /**
      * Display the specified resource.
      */

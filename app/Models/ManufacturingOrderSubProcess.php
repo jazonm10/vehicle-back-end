@@ -26,7 +26,10 @@ class ManufacturingOrderSubProcess extends Model
         'harness_serial_number',
         'machine_tool_torque_range',
         'machine_tool_torque_name',
-        'machine_tool_torque_value'
+        'machine_tool_torque_value',
+        'is_chemical',
+        'chemical_name',
+        'chemical_expiration',
     ];
 
     public function serial()

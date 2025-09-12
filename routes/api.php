@@ -181,6 +181,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/process', [ManufacturingOrderProcessController::class, 'process']);
     Route::post('/material_assign_serial', [ManufacturingOrderProcessController::class, 'material_assign_serial']);
     Route::post('/material_assign_torque', [ManufacturingOrderProcessController::class, 'material_assign_torque']);
+    Route::post('/material_assign_chemical', [ManufacturingOrderProcessController::class, 'material_assign_chemical']);
     // end test
 
     Route::get('/mo-clean', [ManufacturingOrderController::class, 'clean']);

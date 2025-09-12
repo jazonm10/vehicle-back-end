@@ -29,6 +29,9 @@ return new class extends Migration
             $table->string('machine_tool_torque_range')->nullable();
             $table->string('machine_tool_torque_name')->nullable();
             $table->string('machine_tool_torque_value')->nullable();
+            $table->boolean('is_chemical')->default(true);
+            $table->string('chemical_name')->nullable();
+            $table->timestamp('chemical_expiration')->nullable();
             $table->timestamps();
         });
     }
