@@ -307,7 +307,14 @@ class ManufacturingOrderProcessController extends Controller
                     'serial_count' => DB::raw('serial_count - 1')
                 ]);
 
-                if ($update_quantity) {
+                $received_items = DB::table('kit_list_received_items')
+                ->where('kit_list_item_id', $kit_serial_result->kit_list_item_id)
+                ->whereColumn('used_quantity', '<', 'received_quantity') // compare two columns
+                ->update([
+                    'used_quantity' => DB::raw('used_quantity + 1')
+                ]);
+
+                if ($received_items) {
                     $kit_serial_result->update([
                         'kit_list_item_serial_number_status_id' => 2,
                     ]);

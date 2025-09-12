@@ -279,16 +279,16 @@ class KitListController extends Controller implements HasMiddleware
                         'kit_list_received_id' => $received->id,
                         'kit_list_item_id' => $res_item->id,
                         'kit_list_received_item_status_id' => 1,
-                        'received_quantity' => 0,
+                        'received_quantity' => $value["mo_quantity"],
                         'short_quantity' => 0,
-                        'actual_quantity' => 0,
+                        'actual_quantity' => $value["mo_quantity"],
                         'used_quantity' => 0
                     ]);
 
                     // auto generate kit serial
                     // $mo_quantity = (int) $value["mo_quantity"];
                     // $serialized = $value["track"];
-                    // // if ($serialized == 'Serialized') {
+                    // if ($serialized == 'Serialized') {
                     // if (in_array($serialized, ['Serialized', 'Common Item - Not Tracked'])) {
                     //     for ($i = 0; $i < 10; $i++) {
 
