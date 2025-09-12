@@ -26,6 +26,7 @@ return new class extends Migration
             // $table->string('machine_tool_torque_name')->nullable();
             // $table->string('machine_tool_torque_value')->nullable();
             $table->boolean('is_build_america_buy_america')->default(true);
+            $table->string('cycle_time')->nullable();
             $table->timestamps();
         });
     }

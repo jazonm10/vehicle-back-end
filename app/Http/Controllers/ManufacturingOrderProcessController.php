@@ -79,7 +79,7 @@ class ManufacturingOrderProcessController extends Controller
 
         return ManufacturingOrderStation::where('serial_number', $serial_number)
         ->when($sequence_number, fn($q) => $q->where('sequence_number', $sequence_number))
-        ->with(['process'])
+        ->with(['process', 'license'])
         ->orderByDesc('id')
         ->get();
     }

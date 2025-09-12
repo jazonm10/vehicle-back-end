@@ -57,7 +57,8 @@ class ProductSegmentProcessController extends Controller
             'description' => $request->description,
             'serial_quantity' => $request->serial_quantity,
             'product_code' => $request->product_code,
-            'is_serial' => $request->is_serial
+            'is_serial' => $request->is_serial,
+            'cycle_time' => $request->cycle_time
         ]);
 
         if ($result) {

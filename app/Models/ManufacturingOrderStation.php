@@ -47,6 +47,11 @@ class ManufacturingOrderStation extends Model
         ->with(['status']);
     }
 
+    public function license()
+    {
+        return $this->belongsTo('App\Models\License', 'license_id');
+    }
+
     public function status()
     {
         return $this->hasOne('App\Models\ManufacturingOrderStationStatus', 'id', 'manufacturing_order_station_status_id');
