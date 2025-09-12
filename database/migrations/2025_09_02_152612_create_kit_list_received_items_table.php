@@ -19,6 +19,7 @@ return new class extends Migration
             $table->integer('actual_quantity');
             $table->integer('short_quantity');
             $table->integer('received_quantity');
+            $table->integer('used_quantity');
             $table->longtext('comment')->nullable();
             $table->timestamps();
         });

@@ -281,7 +281,8 @@ class KitListController extends Controller implements HasMiddleware
                         'kit_list_received_item_status_id' => 1,
                         'received_quantity' => 0,
                         'short_quantity' => 0,
-                        'actual_quantity' => 0
+                        'actual_quantity' => 0,
+                        'used_quantity' => 0
                     ]);
 
                     // auto generate kit serial

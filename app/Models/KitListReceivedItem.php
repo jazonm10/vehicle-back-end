@@ -17,6 +17,7 @@ class KitListReceivedItem extends Model
         'actual_quantity',
         'short_quantity',
         'received_quantity',
+        'used_quantity',
         'comment'
     ];
 
