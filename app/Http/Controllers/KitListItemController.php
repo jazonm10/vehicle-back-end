@@ -62,12 +62,18 @@ class KitListItemController extends Controller implements HasMiddleware
 
         $kit_list_id = $request->input('kit-list-id');
 
+        $track = $request->input('track');
+
         $respond = KitListItem::where(function ($query) use ($filter) {
             $query->where('mo_id', 'like', '%'.$filter.'%')
             ->orWhere('ipn', 'like', '%'.$filter.'%')
             ->orWhere('description', 'like', '%'.$filter.'%')
             ->orWhere('type', 'like', '%'.$filter.'%');
         });
+
+        if ($track) {
+            $respond->where('track', $track);
+        }
 
         if ($kit_list_id) {
             $respond->where('kit_list_id', $kit_list_id);
