@@ -22,7 +22,7 @@ class LicenseController extends Controller
 
         $filter = $request->input('filter');
         $respond = License::where('name', 'like', '%'.$filter.'%');
-        return $respond->with(['license_type'])->paginate($request->input('per_row'));
+        return $respond->with(['license_type', 'department'])->paginate($request->input('per_row'));
     }
 
     /**

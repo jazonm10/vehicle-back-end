@@ -15,6 +15,12 @@ return new class extends Migration
             $table->id();
             $table->integer('employee_id');
             $table->integer('license_id')->nullable();
+            $table->string('license_type')->nullable();
+            $table->string('license_code')->nullable();
+            $table->integer('license_count')->nullable();
+            $table->integer('license_no')->nullable();
+            $table->boolean('approved')->nullable();
+            $table->timestamp('approve_date')->nullable();
             $table->boolean('is_active')->default(false);
             $table->timestamps();
         });

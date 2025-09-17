@@ -191,7 +191,8 @@ use App\Http\Controllers\{
     LicenseController,
     LicenseTypeController,
     EmployeeController,
-    EmployeeLicenseController
+    EmployeeLicenseController,
+    DepartmentController
 };
 
 
@@ -199,6 +200,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::apiResource('licenses', LicenseController::class);
     Route::apiResource('license-types', LicenseTypeController::class);
     Route::apiResource('employees', EmployeeController::class);
+    Route::apiResource('departments', DepartmentController::class);
     Route::apiResource('employee-licenses', EmployeeLicenseController::class);
 });
 

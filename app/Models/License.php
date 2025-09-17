@@ -11,13 +11,21 @@ class License extends Model
     use HasFactory;
 
     protected $fillable = [
+        'department_id',
         'name',
-        'license_no',
-        'license_type_id'
+        'license_type_id',
+        'code',
+        'training_requirements',
+        'license_approval_requirements'
     ];
 
     public function license_type()
     {
         return $this->belongsTo(LicenseType::class, 'license_type_id');
+    }
+
+    public function department()
+    {
+        return $this->belongsTo(Department::class, 'department_id');
     }
 }

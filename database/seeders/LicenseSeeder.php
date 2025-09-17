@@ -7,6 +7,8 @@ use Illuminate\Database\Seeder;
 
 use App\Models\License;
 use App\Models\LicenseType;
+use App\Models\LicenseProduct;
+use App\Models\Department;
 
 class LicenseSeeder extends Seeder
 {
@@ -18,136 +20,62 @@ class LicenseSeeder extends Seeder
 
         License::truncate();
         LicenseType::truncate();
+        LicenseProduct::truncate();
+        Department::truncate();
+
+        $product = [
+            [
+                'name' => 'Gen 4 Tower, 180kW'
+            ],
+            [
+                'name' => 'L2'
+            ],
+            [
+                'name' => 'Gen 4 EA Dispenser Public Dispenser Gen 4 Tower'
+            ],
+            [
+                'name' => 'Gen 4 Public EA Dispenser Gen 4.1 Tower'
+            ]
+        ];
+
+        foreach ($product as $p) {
+            LicenseProduct::create($p);
+        }
 
         $type = [
             [
-                'name' => 'Sub Assembly'
+                'name' => 'AP'
             ],
             [
-                'name' => 'Pre Assembly'
-            ],
-            [
-                'name' => 'Rain Test'
-            ],
-            [
-                'name' => 'Main Assembly'
-            ],
+                'name' => 'LI'
+            ]
         ];
 
         foreach ($type as $t) {
             LicenseType::create($t);
         }
 
-        $item = [
-            [
-                'name' => 'Left Panel',
-                'license_no' => 'SUB-0000-LP',
-                'license_type_id' => 1
-            ],
-            [
-                'name' => 'Right Panel',
-                'license_no' => 'SUB-0000-RP',
-                'license_type_id' => 1
-            ],
-            [
-                'name' => 'Holster',
-                'license_no' => 'SUB-0000-H',
-                'license_type_id' => 1
-            ],
-            [
-                'name' => 'LCD Display',
-                'license_no' => 'SUB-0000-LD',
-                'license_type_id' => 1
-            ],
-            [
-                'name' => 'Cooling Unit and Motor Pump',
-                'license_no' => 'SUB-0000-CM',
-                'license_type_id' => 1
-            ],
-            [
-                'name' => 'Stiffener Bracket',
-                'license_no' => 'SUB-0000-SB',
-                'license_type_id' => 1
-            ],
-            [
-                'name' => 'Payment System',
-                'license_no' => 'SUB-0000-PS',
-                'license_type_id' => 1
-            ],
-            [
-                'name' => 'Door Panel',
-                'license_no' => 'SUB-0000-DP',
-                'license_type_id' => 1
-            ],
-            [
-                'name' => 'Display Fan',
-                'license_no' => 'SUB-0000-DF',
-                'license_type_id' => 1
-            ],
-            [
-                'name' => 'Busbar Bracket',
-                'license_no' => 'SUB-0000-BB',
-                'license_type_id' => 1
-            ],
-            [
-                'name' => 'Board Panel',
-                'license_no' => 'SUB-0000-BP',
-                'license_type_id' => 1
-            ],
-            [
-                'name' => 'Station 1',
-                'license_no' => 'PRE-0000-S1',
-                'license_type_id' => 2
-            ],
-            [
-                'name' => 'Station 2',
-                'license_no' => 'PRE-0000-S2',
-                'license_type_id' => 2
-            ],
-            [
-                'name' => 'Station 3',
-                'license_no' => 'PRE-0000-S3',
-                'license_type_id' => 2
-            ],
-            [
-                'name' => 'Station 1',
-                'license_no' => 'RAIN-0000-S1',
-                'license_type_id' => 3
-            ],
-            [
-                'name' => 'Station 1',
-                'license_no' => 'MAIN-0000-S1',
-                'license_type_id' => 4
-            ],
-            [
-                'name' => 'Station 2',
-                'license_no' => 'MAIN-0000-S2',
-                'license_type_id' => 4
-            ],
-            [
-                'name' => 'Station 3',
-                'license_no' => 'MAIN-0000-S3',
-                'license_type_id' => 4
-            ],
-            [
-                'name' => 'Station 4',
-                'license_no' => 'MAIN-0000-S4',
-                'license_type_id' => 4
-            ],
-            [
-                'name' => 'Station 5',
-                'license_no' => 'MAIN-0000-S5',
-                'license_type_id' => 4
-            ],
-            [
-                'name' => 'Station 6',
-                'license_no' => 'MAIN-0000-S6',
-                'license_type_id' => 4
-            ]
-        ];
+        $license = public_path() . "/license-template.json";
+        $license = file_get_contents($license);
+        $license = json_decode($license, true);
 
-        foreach ($item as $key => $value) {
-            License::create($value);
+        foreach ($license as $key => $value) {
+            $department = Department::where('name', $value['process_owner'])->first();
+
+            if (!$department) {
+                $department = Department::create([
+                    'name' => $value['process_owner']
+                ]);
+            }
+
+            License::create([
+                'department_id' => $department->id,
+                'name' => $value['process_description'],
+                'license_type_id' => $value['license_type'],
+                'code' => $value['license_code'],
+                'training_requirements' => $value['training_requirements'],
+                'license_approval_requirements' => $value['license_approval_requirements']
+            ]);
         }
     }
 }

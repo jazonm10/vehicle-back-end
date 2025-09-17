@@ -13,9 +13,12 @@ return new class extends Migration
     {
         Schema::create('licenses', function (Blueprint $table) {
             $table->id();
+            $table->string('department_id')->nullable();
             $table->string('name')->nullable();
-            $table->string('license_no')->nullable();
             $table->integer('license_type_id')->nullable();
+            $table->string('code')->nullable();
+            $table->string('training_requirements')->nullable();
+            $table->string('license_approval_requirements')->nullable();
             $table->timestamps();
         });
     }

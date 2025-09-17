@@ -44,6 +44,9 @@ class UserPermissionSeeder extends Seeder
         $manage_license = ['menu license', 'create license', 'edit license', 'view license'];
         $manage_employee_license = ['menu employee license', 'create employee license', 'edit employee license', 'view employee license'];
 
+        $employee = ['menu employee', 'create employee', 'edit employee', 'view employee'];
+        $department = ['menu department', 'create department', 'edit department', 'view department'];
+
         $setting = ['menu setting', 'create setting', 'edit setting', 'view setting'];
 
         $permissions = array_merge(
@@ -67,7 +70,10 @@ class UserPermissionSeeder extends Seeder
             $setting,
 
             $manage_license,
-            $manage_employee_license
+            $manage_employee_license,
+
+            $employee,
+            $department
         );
 
         foreach ($permissions as $key=>$value) {
