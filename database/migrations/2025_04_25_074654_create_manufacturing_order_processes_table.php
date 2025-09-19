@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('name')->nullable();
             $table->boolean('is_build_america_buy_america')->default(true);
             $table->boolean('is_quality')->default(true);
-            $table->boolean('quality_validated')->default(true);
+            $table->boolean('quality_validated')->default(false);
             $table->string('cycle_time')->nullable();
             $table->timestamps();
         });

@@ -108,6 +108,159 @@ class ManufacturingOrderProcessController extends Controller
         // ->with(['n'])
         ->first();
 
+        $check_point = ManufacturingOrderProcess::where('manufacturing_order_station_id', $process->manufacturing_order_station_id)
+        ->where('id', '<', $process_id)
+        ->where('is_quality', 1)
+        ->orderByDesc('id')
+        ->first();
+
+        if ($check_point) {
+            if (!$check_point->quality_validated) {
+                return response([
+                    "errors" => [],
+                    "message" => "please wait for " . $check_point->name . " required for quality inspection!",
+                    "data" => $check_point
+                ], 422);
+            }
+        }
+
+        $station = $process->station;
+
+        if (!$process) {
+            return response([
+                "errors" => [
+                    "process_id" => [
+                        $process_id . " is not found!"
+                    ]
+                ],
+                "message" => $process_id . " is not found!"
+            ], 422);
+        }
+
+        if ($process->manufacturing_order_process_status_id == 3) {
+            return response([
+                "errors" => [
+                    "process_name" => [
+                        $process->name . " is already completed!"
+                    ]
+                ],
+                "message" => $process->name . " is already completed!"
+            ], 422);
+        }
+
+        $latest = ManufacturingOrderProcessDuration::where('manufacturing_order_process_id', $process_id)
+        ->orderByDesc('id')
+        ->first();
+
+        if ($status == 'START_TIME') {
+            if (!$latest) {
+                $process->update([
+                    'manufacturing_order_process_status_id' => 2
+                ]);
+                ManufacturingOrderProcessDuration::create([
+                    'manufacturing_order_process_id' => $process_id,
+                    'manufacturing_order_process_status_id' => 2,
+                    'start_time' => now()
+                ]);
+            } elseif ($latest->end_time) {
+                $process->update([
+                    'manufacturing_order_process_status_id' => 2
+                ]);
+                ManufacturingOrderProcessDuration::create([
+                    'manufacturing_order_process_id' => $process_id,
+                    'manufacturing_order_process_status_id' => 2,
+                    'start_time' => now()
+                ]);
+            }
+
+            if ($station->manufacturing_order_station_status_id == 1) {
+                ManufacturingOrderStation::where('id', $station->id)
+                    ->update([
+                        'manufacturing_order_station_status_id' => 2
+                    ]);
+            }
+        }
+
+        if ($status == 'PAUSE_TIME') {
+
+            $process->update([
+                'manufacturing_order_process_status_id' => 4
+            ]);
+            ManufacturingOrderProcessDuration::where('id', $latest->id)
+            ->update([
+                'manufacturing_order_process_status_id' => 4,
+                'end_time' => now(),
+                'remarks' => $remarks
+            ]);
+        }
+
+        if ($status == 'END_TIME') {
+
+            if ($process->manufacturing_order_process_status_id == 4) {
+                $process->update([
+                    'manufacturing_order_process_status_id' => 3
+                ]);
+                ManufacturingOrderProcessDuration::create([
+                    'manufacturing_order_process_id' => $process_id,
+                    'manufacturing_order_process_status_id' => 3,
+                    'start_time' => now(),
+                    'end_time' => now()
+                ]);
+            } else {
+                $process->update([
+                    'manufacturing_order_process_status_id' => 3
+                ]);
+                ManufacturingOrderProcessDuration::where('id', $latest->id)
+                ->update([
+                    'manufacturing_order_process_status_id' => 3,
+                    'manage_user_stop' => $employee_rfid,
+                    'end_time' => now()
+                ]);
+            }
+
+            $process = ManufacturingOrderProcess::where('id', $process_id)
+                ->with(['station'])
+                ->first();
+
+            $station = $process->station;
+
+            if ($station->process_list_count == 0) {
+                ManufacturingOrderStation::where('id', $station->id)
+                ->update([
+                    'manufacturing_order_station_status_id' => 3
+                ]);
+            }
+        }
+
+        return ManufacturingOrderProcess::where('id', $process_id)
+        ->with(['status', 'duration'])
+        ->first();
+    }
+
+    public function process_backup(Request $request)
+    {
+        $status = $request->input('status', 'START_TIME');
+        $process_id = $request->input('process_id');
+        $remarks = $request->input('remarks', 'No Remarks');
+        $employee_rfid = $request->input('employee_rfid');
+
+        if (!in_array($status, ['START_TIME', 'PAUSE_TIME', 'END_TIME'])) {
+            return response([
+                "errors" => [
+                    "status" => [
+                        $status . " is not found!"
+                    ]
+                ],
+                "message" => $status . " is not found!"
+            ], 422);
+        }
+
+        $process = ManufacturingOrderProcess::where('id', $process_id)
+        ->with(['station'])
+        // ->with(['status', 'duration'])
+        // ->with(['n'])
+        ->first();
+
 
 
         $station = $process->station;

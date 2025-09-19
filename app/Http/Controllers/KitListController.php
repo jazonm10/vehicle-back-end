@@ -608,6 +608,7 @@ class KitListController extends Controller implements HasMiddleware
                             'manufacturing_order_process_status_id' => 1,
                             'name' => $process_value['name'],
                             'is_build_america_buy_america' => $is_build_america_buy_america,
+                            'is_quality' => $process_value['is_quality'],
                             'cycle_time' => $process_value['cycle_time']
                         ]);
 

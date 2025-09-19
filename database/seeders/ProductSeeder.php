@@ -60,7 +60,8 @@ class ProductSeeder extends Seeder
                     foreach ($process as $key=>$v) {
                         $product_process = ProductSegmentProcess::create([
                             'product_segment_station_id' => $product_station->id,
-                            'name' => $v['name']
+                            'name' => $v['name'],
+                            'is_quality' => $v['is_quality'] ?? 0
                         ]);
                         $checkList = $v['check_list'];
                         foreach ($checkList as $keyCheckList=>$valCheckList) {
