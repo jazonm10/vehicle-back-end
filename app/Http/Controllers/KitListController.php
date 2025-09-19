@@ -17,6 +17,7 @@ use App\Models\ManufacturingOrderSegment;
 use App\Models\ManufacturingOrderStation;
 use App\Models\ManufacturingOrderProcess;
 use App\Models\ManufacturingOrderSubProcess;
+use App\Models\ManufacturingOrderProcessCheckList;
 
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
@@ -179,7 +180,7 @@ class KitListController extends Controller implements HasMiddleware
         ->with(['segment' => function ($query) {
             $query->with(['station' => function ($query) {
                 $query->with(['process' => function ($query) {
-                    $query->with(['sub_process']);
+                    $query->with(['sub_process', 'check_list']);
                 }]);
             }]);
         }])
@@ -462,9 +463,6 @@ class KitListController extends Controller implements HasMiddleware
 
     public function generate_serial_key($request, $manufacturing_order_header, $product)
     {
-
-
-
         $date = Carbon::now();
         $mo_id = $request->input('mo_id');
         $bom_item = $request->input('bom_item');
@@ -629,6 +627,19 @@ class KitListController extends Controller implements HasMiddleware
                                 'serial_quantity' => $sub_process_value['serial_quantity'],
                                 'serial_count' => $sub_process_value['serial_quantity'],
                                 'is_chemical' => $sub_process_value['is_chemical'],
+                            ]);
+
+                        }
+
+                        $check_list = $process_value['check_list'];
+                        foreach ($check_list as $check_list_key=>$check_list_value) {
+
+                            ManufacturingOrderProcessCheckList::create([
+                                'manufacturing_order_id' => $manufacture_order->id,
+                                'manufacturing_order_station_id' => $station_result->id,
+                                'manufacturing_order_process_id' => $process_result->id,
+                                'manufacturing_order_process_check_list_status_id' => 1,
+                                'check_items' => $check_list_value['check_items']
                             ]);
 
                         }

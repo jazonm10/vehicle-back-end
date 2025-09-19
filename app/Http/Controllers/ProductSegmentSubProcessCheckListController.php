@@ -3,17 +3,20 @@
 namespace App\Http\Controllers;
 
 use App\Models\ProductSegmentSubProcessCheckList;
-use App\Http\Requests\StoreProductSegmentSubProcessCheckListRequest;
-use App\Http\Requests\UpdateProductSegmentSubProcessCheckListRequest;
+
+use Illuminate\Http\Request;
 
 class ProductSegmentSubProcessCheckListController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        //
+
+        $filter = $request->input('filter');
+        $respond = ProductSegmentSubProcessCheckList::where('check_items', 'like', '%'.$filter.'%');
+        return $respond->paginate($request->input('per_row'));
     }
 
     /**
@@ -27,9 +30,21 @@ class ProductSegmentSubProcessCheckListController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StoreProductSegmentSubProcessCheckListRequest $request)
+    public function store(Request $request)
     {
-        //
+        $fields = $request->validate([
+            'product_segment_process_id' => 'required',
+            'check_items' => 'required'
+        ]);
+
+        $result = new ProductSegmentSubProcessCheckList($request->all());
+        $result->save();
+
+        if ($result) {
+            return response($result, 201);
+        } else {
+            return response('Their seems to be a problem, with the request.', 500);
+        }
     }
 
     /**
@@ -51,9 +66,15 @@ class ProductSegmentSubProcessCheckListController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateProductSegmentSubProcessCheckListRequest $request, ProductSegmentSubProcessCheckList $productSegmentSubProcessCheckList)
+    public function update(Request $request, ProductSegmentSubProcessCheckList $productSegmentSubProcessCheckList)
     {
-        //
+        $result = ProductSegmentSubProcessCheckList::find($productSegmentSubProcessCheckList->id);
+        $result->update($request->all());
+        if ($result) {
+            return response($result, 201);
+        } else {
+            return response('Their seems to be a problem, with the request.', 500);
+        }
     }
 
     /**

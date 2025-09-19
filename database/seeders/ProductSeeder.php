@@ -9,6 +9,7 @@ use App\Models\ProductSegment;
 use App\Models\ProductSegmentStation;
 use App\Models\ProductSegmentProcess;
 use App\Models\ProductSegmentSubProcess;
+use App\Models\ProductSegmentProcessCheckList;
 
 class ProductSeeder extends Seeder
 {
@@ -22,6 +23,7 @@ class ProductSeeder extends Seeder
         ProductSegmentStation::truncate();
         ProductSegmentProcess::truncate();
         ProductSegmentSubProcess::truncate();
+        ProductSegmentProcessCheckList::truncate();
 
         $product = public_path() . "/product.json";
         $product = file_get_contents($product);
@@ -60,6 +62,13 @@ class ProductSeeder extends Seeder
                             'product_segment_station_id' => $product_station->id,
                             'name' => $v['name']
                         ]);
+                        $checkList = $v['check_list'];
+                        foreach ($checkList as $keyCheckList=>$valCheckList) {
+                            ProductSegmentProcessCheckList::create([
+                                'product_segment_process_id' => $product_process->id,
+                                'check_items' => $valCheckList
+                            ]);
+                        }
                         $sub_process = $v['sub_process'];
                         foreach ($sub_process as $keySubProcess=>$valSubProcess) {
                             $product_sub_process = ProductSegmentSubProcess::create([

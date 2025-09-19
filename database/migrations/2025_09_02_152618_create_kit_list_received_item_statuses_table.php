@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('kit_list_received_item_statuses', function (Blueprint $table) {
             $table->id();
             $table->string('name')->nullable();
-            $table->longtext('description')->nullable();
+            $table->longText('description')->nullable();
             $table->string('color')->nullable();
             $table->timestamps();
         });

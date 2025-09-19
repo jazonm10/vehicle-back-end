@@ -13,6 +13,8 @@ use App\Models\ManufacturingOrderProcess;
 use App\Models\ManufacturingOrderProcessDuration;
 use App\Models\ManufacturingOrderSerial;
 use App\Models\ManufacturingOrderSubProcess;
+use App\Models\ManufacturingOrderProcessCheckList;
+
 use Illuminate\Http\Request;
 
 use App\Models\KitListItem;
@@ -480,6 +482,7 @@ class ManufacturingOrderController extends Controller implements HasMiddleware
         ManufacturingOrderSerial::truncate();
         ManufacturingOrderSubProcess::truncate();
         ManufacturingOrderProcessDuration::truncate();
+        ManufacturingOrderProcessCheckList::truncate();
 
         KitList::truncate();
         KitListItem::truncate();

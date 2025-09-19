@@ -14,12 +14,23 @@ class ProductSegmentProcess extends Model
         'product_segment_station_id',
         'name',
         'description',
+        'is_quality',
         'cycle_time'
     ];
 
     public function sub_process()
     {
         return $this->hasMany('App\Models\ProductSegmentSubProcess', 'product_segment_process_id', 'id');
+    }
+
+    public function check_list()
+    {
+        return $this->hasMany('App\Models\ProductSegmentProcessCheckList', 'product_segment_process_id', 'id');
+    }
+
+    public function process_check_list()
+    {
+        return $this->hasMany('App\Models\ProductSegmentProcessCheckList', 'product_segment_process_id', 'id');
     }
 
     public function product_sub_process()
