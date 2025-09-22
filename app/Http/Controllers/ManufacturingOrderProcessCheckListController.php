@@ -3,8 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\ManufacturingOrderProcessCheckList;
-use App\Http\Requests\StoreManufacturingOrderProcessCheckListRequest;
-use App\Http\Requests\UpdateManufacturingOrderProcessCheckListRequest;
+use App\Models\ManufacturingOrderStation;
+
+use Illuminate\Http\Request;
 
 class ManufacturingOrderProcessCheckListController extends Controller
 {
@@ -14,6 +15,15 @@ class ManufacturingOrderProcessCheckListController extends Controller
     public function index()
     {
         //
+    }
+
+    public function view_process(Request $request)
+    {
+        $manufacturing_order_station_id = $request->input('manufacturing_order_station_id');
+
+        return ManufacturingOrderStation::where('id', $manufacturing_order_station_id)
+        ->with(['process'])
+        ->first();
     }
 
     /**

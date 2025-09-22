@@ -16,6 +16,7 @@ class ManufacturingOrderProcess extends Model
         'manufacturing_order_process_status_id',
         'name',
         'is_build_america_buy_america',
+        'operator_completed',
         'is_quality',
         'quality_validated',
         'cycle_time'
@@ -35,7 +36,7 @@ class ManufacturingOrderProcess extends Model
     public function duration()
     {
         return $this->hasMany('App\Models\ManufacturingOrderProcessDuration', 'manufacturing_order_process_id', 'id')
-        ->with(['status']);
+        ->with(['status', 'type']);
     }
 
 
@@ -44,4 +45,11 @@ class ManufacturingOrderProcess extends Model
         return $this->hasMany('App\Models\ManufacturingOrderSubProcess', 'manufacturing_order_process_id', 'id')
         ->with(['serial']);
     }
+
+    public function check_list()
+    {
+        return $this->hasMany('App\Models\ManufacturingOrderProcessCheckList', 'manufacturing_order_process_id', 'id')
+        ->with(['status']);
+    }
+
 }

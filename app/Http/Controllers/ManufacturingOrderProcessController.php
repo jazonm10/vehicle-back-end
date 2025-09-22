@@ -6,6 +6,7 @@ use App\Models\ManufacturingOrderStation;
 use App\Models\ManufacturingOrderProcess;
 use App\Models\ManufacturingOrderSubProcess;
 use App\Models\ManufacturingOrderProcessDuration;
+use App\Models\ManufacturingOrderProcessCheckList;
 use App\Models\KitItemSerialNumber;
 use App\Models\ManufacturingOrderSerial;
 use App\Models\TorqueRecord;
@@ -90,6 +91,7 @@ class ManufacturingOrderProcessController extends Controller
         $process_id = $request->input('process_id');
         $remarks = $request->input('remarks', 'No Remarks');
         $employee_rfid = $request->input('employee_rfid');
+        $type_id = $request->input('type_id', 1);
 
         if (!in_array($status, ['START_TIME', 'PAUSE_TIME', 'END_TIME'])) {
             return response([
@@ -108,24 +110,6 @@ class ManufacturingOrderProcessController extends Controller
         // ->with(['n'])
         ->first();
 
-        $check_point = ManufacturingOrderProcess::where('manufacturing_order_station_id', $process->manufacturing_order_station_id)
-        ->where('id', '<', $process_id)
-        ->where('is_quality', 1)
-        ->orderByDesc('id')
-        ->first();
-
-        if ($check_point) {
-            if (!$check_point->quality_validated) {
-                return response([
-                    "errors" => [],
-                    "message" => "please wait for " . $check_point->name . " required for quality inspection!",
-                    "data" => $check_point
-                ], 422);
-            }
-        }
-
-        $station = $process->station;
-
         if (!$process) {
             return response([
                 "errors" => [
@@ -137,16 +121,76 @@ class ManufacturingOrderProcessController extends Controller
             ], 422);
         }
 
-        if ($process->manufacturing_order_process_status_id == 3) {
-            return response([
-                "errors" => [
-                    "process_name" => [
-                        $process->name . " is already completed!"
-                    ]
-                ],
-                "message" => $process->name . " is already completed!"
-            ], 422);
+        if ($type_id == 1) {
+
+            if ($process->operator_completed) {
+                return response([
+                    "errors" => [
+                        "process_name" => [
+                            $process->name . " is already completed!"
+                        ]
+                    ],
+                    "message" => $process->name . " is already completed!"
+                ], 422);
+            }
+
+            $check_point = ManufacturingOrderProcess::where('manufacturing_order_station_id', $process->manufacturing_order_station_id)
+            ->where('id', '<', $process_id)
+            ->where('is_quality', 1)
+            ->orderByDesc('id')
+            ->first();
+
+            if ($check_point) {
+                if (!$check_point->quality_validated) {
+                    return response([
+                        "errors" => [],
+                        "message" => "please wait for " . $check_point->name . " required for quality inspection!",
+                        "data" => $check_point
+                    ], 422);
+                }
+            }
         }
+
+        if ($type_id == 2) {
+            if ($process->quality_validated) {
+                return response([
+                    "errors" => [
+                        "process_name" => [
+                            $process->name . " is already validated!"
+                        ]
+                    ],
+                    "message" => $process->name . " is already validated!"
+                ], 422);
+            }
+
+            $check_point = ManufacturingOrderProcess::where('manufacturing_order_station_id', $process->manufacturing_order_station_id)
+            ->where('id', $process_id)
+            // ->where('manufacturing_order_process_status_id', $process_id)
+            ->where('is_quality', 1)
+            ->orderByDesc('id')
+            ->first();
+
+            if (!$check_point) {
+                return response([
+                    "errors" => [],
+                    "message" => "this is not required for quality inspection!",
+                    "data" => []
+                ], 422);
+            }
+        }
+
+        $station = $process->station;
+
+        // if ($process->operator_completed) {
+        //     return response([
+        //         "errors" => [
+        //             "process_name" => [
+        //                 $process->name . " is already completed!"
+        //             ]
+        //         ],
+        //         "message" => $process->name . " is already completed!"
+        //     ], 422);
+        // }
 
         $latest = ManufacturingOrderProcessDuration::where('manufacturing_order_process_id', $process_id)
         ->orderByDesc('id')
@@ -154,22 +198,38 @@ class ManufacturingOrderProcessController extends Controller
 
         if ($status == 'START_TIME') {
             if (!$latest) {
-                $process->update([
-                    'manufacturing_order_process_status_id' => 2
-                ]);
                 ManufacturingOrderProcessDuration::create([
                     'manufacturing_order_process_id' => $process_id,
                     'manufacturing_order_process_status_id' => 2,
-                    'start_time' => now()
+                    'start_time' => now(),
+                    'manufacturing_order_process_type_id' => $type_id
                 ]);
             } elseif ($latest->end_time) {
-                $process->update([
-                    'manufacturing_order_process_status_id' => 2
-                ]);
+                if ($type_id == 1) {
+                    $process->update([
+                        'manufacturing_order_process_status_id' => 2,
+                        'operator_completed' => false
+                    ]);
+                }
                 ManufacturingOrderProcessDuration::create([
                     'manufacturing_order_process_id' => $process_id,
                     'manufacturing_order_process_status_id' => 2,
-                    'start_time' => now()
+                    'start_time' => now(),
+                    'manufacturing_order_process_type_id' => $type_id
+                ]);
+            }
+
+            if ($type_id == 1) {
+                $process->update([
+                    'manufacturing_order_process_status_id' => 2,
+                    'operator_completed' => 0
+                ]);
+            }
+
+            if ($type_id == 2) {
+                $process->update([
+                    'manufacturing_order_process_status_id' => 2,
+                    'quality_validated' => 0
                 ]);
             }
 
@@ -197,9 +257,6 @@ class ManufacturingOrderProcessController extends Controller
         if ($status == 'END_TIME') {
 
             if ($process->manufacturing_order_process_status_id == 4) {
-                $process->update([
-                    'manufacturing_order_process_status_id' => 3
-                ]);
                 ManufacturingOrderProcessDuration::create([
                     'manufacturing_order_process_id' => $process_id,
                     'manufacturing_order_process_status_id' => 3,
@@ -207,14 +264,26 @@ class ManufacturingOrderProcessController extends Controller
                     'end_time' => now()
                 ]);
             } else {
-                $process->update([
-                    'manufacturing_order_process_status_id' => 3
-                ]);
                 ManufacturingOrderProcessDuration::where('id', $latest->id)
                 ->update([
                     'manufacturing_order_process_status_id' => 3,
                     'manage_user_stop' => $employee_rfid,
                     'end_time' => now()
+                ]);
+            }
+
+
+            if ($type_id == 1) {
+                $process->update([
+                    'manufacturing_order_process_status_id' => 3,
+                    'operator_completed' => 1
+                ]);
+            }
+
+            if ($type_id == 2) {
+                $process->update([
+                    'manufacturing_order_process_status_id' => 3,
+                    'quality_validated' => 1
                 ]);
             }
 
@@ -386,6 +455,20 @@ class ManufacturingOrderProcessController extends Controller
         ->first();
     }
 
+    public function view_check_list(Request $request)
+    {
+
+        $process_id = $request->input('process_id');
+
+        // return ManufacturingOrderProcess::where('id', $process_id)
+        // ->with(['status', 'sub_process', 'duration', 'check_list'])
+        // ->first();
+
+        return ManufacturingOrderProcess::where('id', $process_id)
+        ->with(['status', 'check_list', 'duration'])
+        ->first();
+    }
+
     public function material_assign_serial(Request $request)
     {
 
@@ -549,6 +632,24 @@ class ManufacturingOrderProcessController extends Controller
         ]);
 
         return ManufacturingOrderSubProcess::with(['serial'])->find($material_id);
+    }
+
+
+
+    public function check_list(Request $request)
+    {
+        $id = $request->input('id');
+        $remarks = $request->input('remarks');
+        $status_id = $request->input('status_id', 1);
+
+        $check_list = ManufacturingOrderProcessCheckList::find($id);
+        $check_list->update([
+            'remarks' => $remarks,
+            'manufacturing_order_process_check_list_status_id' => $status_id
+        ]);
+
+        return ManufacturingOrderProcessCheckList::with(['status'])
+        ->find($id);
     }
 
     /**

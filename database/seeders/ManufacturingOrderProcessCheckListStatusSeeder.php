@@ -15,7 +15,8 @@ class ManufacturingOrderProcessCheckListStatusSeeder extends Seeder
     {
         ManufacturingOrderProcessCheckListStatus::truncate();
         $status = [
-            ['name' => 'OK',         'color' => '#3B82F6'], // blue-500
+            ['name' => 'OPEN',       'color' => '#3B82F6'], // blue-500
+            ['name' => 'OK',         'color' => '#10B981'], // green-500
             ['name' => 'NO GOOD',    'color' => '#EF4444'], // red-500
             ['name' => 'CORRECTED',  'color' => '#6B7280']
         ];

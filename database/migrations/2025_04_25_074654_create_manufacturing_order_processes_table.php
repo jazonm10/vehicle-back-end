@@ -18,6 +18,7 @@ return new class extends Migration
             $table->integer('manufacturing_order_process_status_id');
             $table->string('name')->nullable();
             $table->boolean('is_build_america_buy_america')->default(true);
+            $table->boolean('operator_completed')->default(false);
             $table->boolean('is_quality')->default(true);
             $table->boolean('quality_validated')->default(false);
             $table->string('cycle_time')->nullable();

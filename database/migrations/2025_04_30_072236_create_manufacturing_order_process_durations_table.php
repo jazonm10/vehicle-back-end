@@ -15,11 +15,12 @@ return new class extends Migration
             $table->id();
             $table->integer('manufacturing_order_process_id');
             $table->integer('manufacturing_order_process_status_id');
+            $table->integer('manufacturing_order_process_type_id')->nullable();
             $table->timestamp('start_time')->nullable();
-            $table->timestamp('end_time')->nullable();
-            $table->longtext('remarks')->nullable();
             $table->string('manage_user_start')->nullable();
+            $table->timestamp('end_time')->nullable();
             $table->string('manage_user_stop')->nullable();
+            $table->longText('remarks')->nullable();
             $table->timestamps();
         });
     }

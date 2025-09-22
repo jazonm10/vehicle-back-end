@@ -13,12 +13,19 @@ class ManufacturingOrderProcessDuration extends Model
     protected $fillable = [
         'manufacturing_order_process_id',
         'manufacturing_order_process_status_id',
-        'start_time', 'end_time', 'remarks', 'manage_user_start',
+        'manufacturing_order_process_type_id',
+        'start_time', 'end_time', 'remarks',
+        'manage_user_start',
         'manage_user_stop'
     ];
 
     public function status()
     {
         return $this->hasOne('App\Models\ManufacturingOrderProcessStatus', 'id', 'manufacturing_order_process_status_id');
+    }
+
+    public function type()
+    {
+        return $this->hasOne('App\Models\ManufacturingOrderProcessType', 'id', 'manufacturing_order_process_type_id');
     }
 }
