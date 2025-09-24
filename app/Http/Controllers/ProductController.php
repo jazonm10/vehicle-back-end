@@ -195,6 +195,12 @@ class ProductController extends Controller implements HasMiddleware
                         $newSubProcess->product_segment_process_id = $newProcess->id; // link to new order
                         $newSubProcess->save();
                     }
+
+                    foreach ($process->process_check_list as $check_list) {
+                        $newCheckList = $check_list->replicate();
+                        $newCheckList->product_segment_process_id = $newProcess->id; // link to new order
+                        $newCheckList->save();
+                    }
                 }
             }
         }

@@ -37,6 +37,7 @@ class Product extends Model
                 foreach ($segment->product_station as $station) {
                     foreach ($station->product_process as $process) {
                         $process->product_sub_process()->delete();
+                        $process->process_check_list()->delete();
                     }
                     $station->product_process()->delete();
                 }
