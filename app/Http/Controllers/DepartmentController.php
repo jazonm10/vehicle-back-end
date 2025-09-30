@@ -65,9 +65,9 @@ class DepartmentController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Department $department)
+    public function update(Request $request, $id)
     {
-        $result = Department::find($department->id);
+        $result = Department::find($id);
         $result->update($request->all());
         if ($result) {
             return response($result, 201);

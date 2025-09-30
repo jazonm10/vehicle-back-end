@@ -31,6 +31,7 @@ class ProductSeeder extends Seeder
 
         foreach ($product as $key=>$value) {
             $product_template = Product::create([
+                'product_item_id' => 1,
                 'description' => $value['description'],
                 'bom_item' => '201-0246-0' . ($key + 1),
                 'product_code' => $value['product_code'],

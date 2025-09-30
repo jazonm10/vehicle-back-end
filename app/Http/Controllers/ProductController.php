@@ -130,6 +130,7 @@ class ProductController extends Controller implements HasMiddleware
     public function store(Request $request)
     {
         $fields = $request->validate([
+            'product_item_id' => 'required',
             'description' => 'required',
             'bom_item' => 'required',
             'bom_revision_number' => 'required',

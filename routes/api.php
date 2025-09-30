@@ -32,7 +32,8 @@ use App\Http\Controllers\{
     ProductSegmentStationController,
     ProductSegmentProcessController,
     ProductSegmentSubProcessController,
-    ProductSegmentProcessCheckListController
+    ProductSegmentProcessCheckListController,
+    ProductItemsController
 };
 
 use App\Http\Controllers\{
@@ -126,6 +127,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::apiResource('product-segment-process-check-list', ProductSegmentProcessCheckListController::class)->parameters([
         'product-segment-process-check-list' => 'checkList'
     ]);
+    Route::apiResource('product-items', ProductItemsController::class);
 
     Route::apiResource('torque-tools', TorqueToolController::class);
     Route::apiResource('torque-tools-record', TorqueRecordController::class);

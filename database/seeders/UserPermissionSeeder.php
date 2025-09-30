@@ -34,6 +34,8 @@ class UserPermissionSeeder extends Seeder
         $product_segment = ['menu product segment', 'create product segment', 'edit product segment', 'view product segment'];
         $product_segment_process = ['menu product segment process', 'create product segment process', 'edit product segment process', 'view product segment process'];
 
+        $product_item = ['menu product item', 'create product item', 'edit product item', 'view product item'];
+
         $manufacture_order = ['menu manufacture order', 'create manufacture order', 'edit manufacture order', 'view manufacture order'];
         $manufacture_order_segment = ['menu manufacture order segment', 'create manufacture order segment', 'edit manufacture order segment', 'view manufacture order segment'];
 
@@ -59,6 +61,8 @@ class UserPermissionSeeder extends Seeder
             $product,
             $product_segment,
             $product_segment_process,
+
+            $product_item,
 
             $manufacture_order,
             $manufacture_order_segment,

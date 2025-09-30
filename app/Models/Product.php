@@ -11,12 +11,18 @@ class Product extends Model
     use HasFactory;
 
     protected $fillable = [
+        'product_item_id',
         'bom_item',
         'description',
         'bom_revision_number',
         'product_code',
         'is_build_america_buy_america'
     ];
+
+    public function product_item()
+    {
+        return $this->belongsTo('App\Models\ProductItems', 'product_item_id', 'id');
+    }
 
     public function segment()
     {
