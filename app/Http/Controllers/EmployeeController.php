@@ -3,7 +3,17 @@
 namespace App\Http\Controllers;
 
 use App\Models\Employee;
+
+use Spatie\Permission\Models\Role;
+use Spatie\Permission\Models\Permission;
+
 use App\Models\User;
+use App\Models\Profile;
+use App\Models\UserSetting;
+
+use Illuminate\Support\Facades\DB;
+
+use Illuminate\Support\Facades\Hash;
 
 use Illuminate\Http\Request;
 
@@ -26,7 +36,7 @@ class EmployeeController extends Controller
                 $query->whereRaw("CONCAT(first_name, ' ', last_name) like '%" . $filter . "%'");
             });
         });
-        return $respond->with(['user.profile', 'licenses'])
+        return $respond->with(['user.profile', 'licenses', 'department', 'user.roles'])
         ->paginate($request->input('per_row'));
     }
 
@@ -44,15 +54,69 @@ class EmployeeController extends Controller
     public function store(Request $request)
     {
         $fields = $request->validate([
-            'name' => 'required|unique:licenses|max:255',
-            'license_no' => 'required|unique:licenses|max:255'
+            'rfid_no' => 'required|unique:users',
+            'email' => 'required|email|unique:users',
+            'role' => 'required',
+            'first_name' => 'required:max:255',
+            'last_name' => 'required:max:255',
+            'gender' => 'required:max:255',
+            'birth_date' => 'required:max:255',
+            'contact_number' => 'required:max:255'
         ]);
 
-        $result = new Employee($request->all());
-        $result->save();
+        $rfid_no = $request->get('rfid_no');
+        $fields['password'] = Hash::make($rfid_no);
+        $fields['name'] = $rfid_no;
 
-        if ($result) {
-            return response($result, 201);
+        $user = User::create($fields);
+        $user->assignRole($request->get('role', 'process_engineer'));
+        $user->givePermissionTo(User::default_permission());
+        $user->revokePermissionTo(User::default_permission());
+
+        $employee = Employee::create([
+            'user_id' => $user->id,
+            'employee_id_no' => $request->get('employee_id_no'),
+            'department_id' => $request->get('department_id')
+        ]);
+
+        $profile = Profile::create([
+            'user_id' => $user->id,
+            'first_name' => $request->get('first_name'),
+            'middle_name' => $request->get('middle_name'),
+            'last_name' => $request->get('last_name'),
+            'gender' => $request->get('gender'),
+            'birth_date' => $request->get('birth_date'),
+            'contact_number' => $request->get('contact_number'),
+            'permanent_address' => $request->get('permanent_address'),
+            'present_address' => $request->get('present_address')
+        ]);
+
+        $user_setting = UserSetting::create([
+            'user_id' => $user->id,
+            'is_dark' => 0,
+            'theme_header' => '#ffffff',
+            'theme_header_text' => '#002855',
+            'theme_background' => '#ffffff',
+            'theme_button' => '#002855',
+            'theme_button_text' => '#ffffff',
+            'theme_menu' => '#002855',
+            'theme_menu_text' => '#ffffff',
+            'theme_input' => '#002855',
+            'theme_color' => '#ffffff',
+            'theme_background_color' => '#002855',
+            'theme_component_header' => '#002855',
+            'theme_component_header_text' => '#ffffff'
+        ]);
+
+        // Attach image using Spatie MediaLibrary
+        $file = $request->hasFile('file');
+        if ($file) {
+            $profile->addMedia($request->file('file'))
+            ->toMediaCollection('profile', 'profile');
+        }
+
+        if ($user) {
+            return response($user, 201);
         } else {
             return response('Their seems to be a problem, with the request.', 500);
         }

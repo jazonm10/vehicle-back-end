@@ -6,14 +6,31 @@ use App\Models\EmployeeLicense;
 
 use Illuminate\Http\Request;
 
+use Carbon\Carbon;
+
 class EmployeeLicenseController extends Controller
 {
+    public static function middleware ()
+    {
+        return [
+            new Middleware('auth:sanctum', except: ['clean'])
+        ];
+    }
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        //
+        $filter = $request->input('filter');
+        $respond = EmployeeLicense::whereHas('employee', function ($query) use ($filter) {
+            $query->whereHas('user', function ($query) use ($filter) {
+                $query->whereHas('profile', function ($query) use ($filter) {
+                    $query->whereRaw("CONCAT(first_name, ' ', last_name) like '%" . $filter . "%'");
+                });
+            });
+        });
+        return $respond->with(['employee', 'product', 'license'])
+        ->paginate($request->input('per_row'));
     }
 
     /**
@@ -50,6 +67,51 @@ class EmployeeLicenseController extends Controller
             }
         }
     }
+
+    public function check_ref_number($request)
+    {
+        $result = EmployeeLicense::select('license_count')
+        ->where('license_id', $request->license_id)
+        ->where('license_code', $request->license_code)
+        ->orderBy('id', 'desc')
+        ->get();
+
+        if ($result->isEmpty()) {
+            return 1;
+        } else {
+            return $result[0]->license_count + 1;
+        }
+    }
+
+
+    public function generate_license(Request $request)
+    {
+        $fields = $request->validate([
+            // 'name' => 'required|unique:licenses|max:255',
+            // 'license_no' => 'required|unique:licenses|max:255',
+            'employee_id' => 'required',
+            'product_id' => 'required',
+            'license_id' => 'required',
+            'approved_date' => 'required|date',
+            'expiry_date' => 'required|date',
+        ]);
+
+        $items = $request->all();
+        $ref_number = $this->check_ref_number($request);
+        $items['license_no'] = $request->license_type.carbon::now()->format('ymd').'-'.$request->license_code.sprintf("%05s", $ref_number);
+        $items['license_count'] = $ref_number;
+        $items['approved'] = 1;
+        $items['is_active'] = 1;
+
+        $employee = EmployeeLicense::create($items);
+
+        if ($employee) {
+            return response($employee, 201);
+        } else {
+            return response('Their seems to be a problem, with the request.', 500);
+        }
+    }
+
 
     /**
      * Display the specified resource.

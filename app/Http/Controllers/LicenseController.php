@@ -21,7 +21,13 @@ class LicenseController extends Controller
     {
 
         $filter = $request->input('filter');
+        $department_id = $request->input('department_id');
         $respond = License::where('name', 'like', '%'.$filter.'%');
+
+        if ($department_id) {
+            $respond = $respond->where('department_id', $department_id);
+        }
+
         return $respond->with(['license_type', 'department'])->paginate($request->input('per_row'));
     }
 

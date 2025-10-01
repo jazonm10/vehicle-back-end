@@ -14,14 +14,17 @@ return new class extends Migration
         Schema::create('employee_licenses', function (Blueprint $table) {
             $table->id();
             $table->integer('employee_id');
+            $table->integer('product_id')->nullable();
+            $table->string('product_name')->nullable();
             $table->integer('license_id')->nullable();
             $table->string('license_type')->nullable();
             $table->string('license_code')->nullable();
             $table->integer('license_count')->nullable();
-            $table->integer('license_no')->nullable();
+            $table->string('license_no')->nullable();
             $table->boolean('approved')->nullable();
-            $table->timestamp('approve_date')->nullable();
-            $table->boolean('is_active')->default(false);
+            $table->timestamp('approved_date')->nullable();
+            $table->timestamp('expiry_date')->nullable();
+            $table->boolean('is_active')->default(true);
             $table->timestamps();
         });
     }
