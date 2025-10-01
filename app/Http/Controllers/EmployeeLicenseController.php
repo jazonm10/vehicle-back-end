@@ -83,6 +83,17 @@ class EmployeeLicenseController extends Controller
         }
     }
 
+    public function check_if_exist($request)
+    {
+        return EmployeeLicense::where('employee_id', $request->employee_id)
+        ->where('license_id', $request->license_id)
+        ->where('license_code', $request->license_code)
+        ->where('product_id', $request->product_id)
+        ->whereDate('expiry_date', '>=', Carbon::now()->format('Y-m-d'))
+        ->orderBy('id', 'desc')
+        ->first();
+    }
+
 
     public function generate_license(Request $request)
     {
@@ -95,6 +106,13 @@ class EmployeeLicenseController extends Controller
             'approved_date' => 'required|date',
             'expiry_date' => 'required|date',
         ]);
+        $check = $this->check_if_exist($request);
+        if ($check) {
+            return response([
+                "errors" => [],
+                "message" => 'License still active. Expiry date: ' . Carbon::parse($check->expiry_date)->format('Y-m-d')
+            ], 422);
+        }
 
         $items = $request->all();
         $ref_number = $this->check_ref_number($request);
