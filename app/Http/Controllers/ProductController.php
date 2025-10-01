@@ -82,7 +82,9 @@ class ProductController extends Controller implements HasMiddleware
                         }
                     }]);
                 }
-            }]);
+            }, 'product_item']);
+        } else {
+            $respond->with(['product_item']);
         }
 
         return $respond->paginate($request->input('per_row'));
