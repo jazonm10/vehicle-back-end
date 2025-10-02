@@ -27,7 +27,17 @@ class EmployeeLicenseController extends Controller
                 $query->whereHas('profile', function ($query) use ($filter) {
                     $query->whereRaw("CONCAT(first_name, ' ', last_name) like '%" . $filter . "%'");
                 });
+                $query->orWhere('employee_id', 'like', '%'.$filter.'%');
+                $query->orWhere('rfid_no', 'like', '%'.$filter.'%');
             });
+            $query->orWhereHas('department', function ($query) use ($filter) {
+                $query->where('name', 'like', '%'.$filter.'%');
+            });
+        });
+        $respond->orWhere('license_no', 'like', '%'.$filter.'%');
+        $respond->orWhere('product_name', 'like', '%'.$filter.'%');
+        $respond->orWhereHas('license', function ($query) use ($filter) {
+            $query->where('code', 'like', '%'.$filter.'%');
         });
         return $respond->with(['employee', 'product', 'license'])
         ->paginate($request->input('per_row'));

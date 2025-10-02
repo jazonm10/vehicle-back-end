@@ -128,6 +128,23 @@ class ManufacturingOrderController extends Controller implements HasMiddleware
         ->paginate($request->input('per_row'));
     }
 
+    public function view_sub_assembly(Request $request)
+    {
+        $mo_id = $request->input('mo_id');
+
+        $result = ManufacturingOrder::where('mo_id', $mo_id)
+        ->with(['status', 'segment'])->first();
+
+        if ($result) {
+            return $result;
+        }
+
+        return response([
+            "errors" => [],
+            "message" => 'This ' . $mo_id . ' not found!'
+        ], 422);
+    }
+
     public function view_mo(Request $request)
     {
         $filter = $request->input('filter');

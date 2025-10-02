@@ -35,6 +35,9 @@ class EmployeeController extends Controller
             $query->whereHas('profile', function ($query) use ($filter) {
                 $query->whereRaw("CONCAT(first_name, ' ', last_name) like '%" . $filter . "%'");
             });
+            $query->orWhere('employee_id', 'like', '%'.$filter.'%');
+            $query->orWhere('rfid_no', 'like', '%'.$filter.'%');
+
         });
         return $respond->with(['user.profile', 'licenses', 'department', 'user.roles'])
         ->paginate($request->input('per_row'));

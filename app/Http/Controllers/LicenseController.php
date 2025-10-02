@@ -24,6 +24,13 @@ class LicenseController extends Controller
         $department_id = $request->input('department_id');
         $respond = License::where('name', 'like', '%'.$filter.'%');
 
+        $respond->orWhere('code', 'like', '%'.$filter.'%');
+
+        $respond->orWhereHas('license_type', function ($query) use ($filter) {
+            $query->where('name', 'like', '%'.$filter.'%');
+        });
+        $respond->orWhereHas('department', function ($query) use ($filter) { $query->where('name', 'like', '%'.$filter.'%'); });
+
         if ($department_id) {
             $respond = $respond->where('department_id', $department_id);
         }

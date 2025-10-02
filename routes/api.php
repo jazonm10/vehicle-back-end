@@ -176,6 +176,8 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('/scan', [KitListReceivedController::class, 'scan']);
         Route::post('/process', [KitListReceivedController::class, 'process']);
     });
+
+    Route::post('/view-sub-assembly', [ManufacturingOrderController::class, 'view_sub_assembly']);
 });
     // start test
     Route::post('/scan-mo', [ManufacturingOrderController::class, 'scan']);
