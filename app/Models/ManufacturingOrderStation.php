@@ -17,6 +17,7 @@ class ManufacturingOrderStation extends Model
         'manufacturing_order_station_status_id',
         'sequence_number',
         'name',
+        'product_station_id',
         'product_ref_code',
         'product_ref_count',
         'is_serial',
@@ -28,6 +29,12 @@ class ManufacturingOrderStation extends Model
         'is_build_america_buy_america',
         'license_id'
     ];
+
+    public function product_station()
+    {
+        return $this->belongsTo('App\Models\ProductSegmentStation', 'product_station_id')
+        ->with(['media']);
+    }
 
     public function process_list()
     {

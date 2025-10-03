@@ -73,6 +73,12 @@ class ProductSegmentStationController extends Controller
             'is_serial' => $request->is_serial
         ]);
 
+        $file = $request->hasFile('file');
+        if ($file) {
+            $result->addMedia($request->file('file'))
+            ->toMediaCollection('product-station', 'product-station');
+        }
+
         if ($result) {
             return response($result, 201);
         } else {
@@ -101,8 +107,17 @@ class ProductSegmentStationController extends Controller
      */
     public function update(Request $request, ProductSegmentStation $productSegmentStation)
     {
+
         $result = ProductSegmentStation::find($productSegmentStation->id);
         $result->update($request->all());
+
+        $file = $request->hasFile('file');
+        if ($file) {
+            $result->clearMediaCollection('product-station'); // Delete old image
+            $result->addMedia($request->file('file'))
+            ->toMediaCollection('product-station', 'product-station'); // Add new image
+        }
+
         if ($result) {
             return response($result, 201);
         } else {

@@ -19,6 +19,7 @@ return new class extends Migration
             $table->integer('manufacturing_order_segment_sequence_number');
             $table->integer('manufacturing_order_station_status_id');
             $table->string('name')->nullable();
+            $table->integer('product_station_id')->nullable();
             $table->string('product_ref_code')->nullable();
             $table->integer('product_ref_count')->nullable();
             $table->boolean('is_serial')->default(true);

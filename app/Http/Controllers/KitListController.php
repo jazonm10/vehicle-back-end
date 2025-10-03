@@ -561,6 +561,7 @@ class KitListController extends Controller implements HasMiddleware
                             'sequence_number' => $station_value['sequence_number'],
                             'mo_id' => $mo_id,
                             'name' => $station_value['name'],
+                            'product_station_id' => $station_value['id'],
                             'product_ref_code' => $product_code,
                             'product_ref_count' => $count, // 1
                             'is_serial' => $station_value['is_serial'] ?? 0,
@@ -578,6 +579,7 @@ class KitListController extends Controller implements HasMiddleware
                             'sequence_number' => $station_value['sequence_number'],
                             'mo_id' => $mo_id,
                             'name' => $station_value['name'],
+                            'product_station_id' => $station_value['id'],
                             'product_ref_code' => $mo_product_code,
                             'product_ref_count' => $mo_product_count, // 1
                             'is_serial' => $station_value['is_serial'] ?? 0,

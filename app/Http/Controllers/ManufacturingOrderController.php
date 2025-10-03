@@ -223,7 +223,7 @@ class ManufacturingOrderController extends Controller implements HasMiddleware
             ->where('serial_number', 'like', '%'.$filter.'%')
             ->where('sequence_number', $sequence_number)
             ->where('manufacturing_order_segment_sequence_number', 1)
-            ->with(['status', 'process'])
+            ->with(['status', 'process', 'product_station'])
             // ->orderBy('sequence_number')
             ->get();
     }

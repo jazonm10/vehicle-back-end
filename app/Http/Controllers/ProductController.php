@@ -146,6 +146,12 @@ class ProductController extends Controller implements HasMiddleware
             'is_build_america_buy_america' => $request->is_build_america_buy_america ?? 0
         ]);
 
+        $file = $request->hasFile('file');
+        if ($file) {
+            $result->addMedia($request->file('file'))
+            ->toMediaCollection('product', 'product');
+        }
+
         if ($result) {
             return response($result, 201);
         } else {
@@ -257,6 +263,14 @@ class ProductController extends Controller implements HasMiddleware
     {
         $result = Product::find($product->id);
         $result->update($request->all());
+
+        $file = $request->hasFile('file');
+        if ($file) {
+            $result->clearMediaCollection('product'); // Delete old image
+            $result->addMedia($request->file('file'))
+            ->toMediaCollection('product', 'product'); // Add new image
+        }
+
         if ($result) {
             return response($result, 201);
         } else {
