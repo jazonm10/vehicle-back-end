@@ -152,6 +152,18 @@ class ManufacturingOrderProcessController extends Controller
         }
 
         if ($type_id == 2) {
+
+            if (!$process->operator_completed) {
+                return response([
+                    "errors" => [
+                        "process_name" => [
+                            $process->name . " is not completed by operator!"
+                        ]
+                    ],
+                    "message" => $process->name . " is not completed by operator!"
+                ], 422);
+            }
+
             if ($process->quality_validated) {
                 return response([
                     "errors" => [
