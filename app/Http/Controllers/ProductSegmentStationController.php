@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\ProductSegmentStation;
 
+use Spatie\MediaLibrary\MediaCollections\Models\Media;
+
 use Illuminate\Http\Request;
 
 class ProductSegmentStationController extends Controller
@@ -29,7 +31,7 @@ class ProductSegmentStationController extends Controller
             $respond->where('product_segment_id', $product_segment_id);
         }
 
-        return $respond->with(['process', 'license'])->orderBy('id', 'asc')->get();
+        return $respond->with(['process', 'license', 'media'])->orderBy('id', 'asc')->get();
     }
 
     /**
@@ -131,5 +133,17 @@ class ProductSegmentStationController extends Controller
     public function destroy(ProductSegmentStation $productSegmentStation)
     {
         $productSegmentStation->delete();
+    }
+
+
+    // public function download($request)
+    // {
+    //     return Media::find($request->id);
+    //     return response()->download($mediaItem->getPath(), $mediaItem->file_name);
+    // }
+
+    public function download(Media $mediaItem)
+    {
+        return response()->download($mediaItem->getPath(), $mediaItem->file_name);
     }
 }
