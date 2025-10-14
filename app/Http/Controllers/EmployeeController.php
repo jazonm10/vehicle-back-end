@@ -74,11 +74,11 @@ class EmployeeController extends Controller
         $roles = ["process_engineer", "quality"];
 
         if (in_array($role, $roles)) {
-            $fields['password'] = Hash::make($rfid_no);
-            $fields['name'] = $rfid_no;
-        } else {
             $fields['password'] = Hash::make($request->get('employee_id_no'));
             $fields['name'] = $request->get('employee_id_no');
+        } else {
+            $fields['password'] = Hash::make($rfid_no);
+            $fields['name'] = $rfid_no;
         }
 
         $user = User::create($fields);
