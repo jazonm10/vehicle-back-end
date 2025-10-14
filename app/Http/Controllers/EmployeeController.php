@@ -67,9 +67,19 @@ class EmployeeController extends Controller
             'contact_number' => 'required:max:255'
         ]);
 
+        $role = $request->get('role', 'process_engineer');
+
         $rfid_no = $request->get('rfid_no');
-        $fields['password'] = Hash::make($rfid_no);
-        $fields['name'] = $rfid_no;
+
+        $roles = ["process_engineer", "quality"];
+
+        if (in_array($role, $roles)) {
+            $fields['password'] = Hash::make($rfid_no);
+            $fields['name'] = $rfid_no;
+        } else {
+            $fields['password'] = Hash::make($request->get('employee_id_no'));
+            $fields['name'] = $request->get('employee_id_no');
+        }
 
         $user = User::create($fields);
         $user->assignRole($request->get('role', 'process_engineer'));
