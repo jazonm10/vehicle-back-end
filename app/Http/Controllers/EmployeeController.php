@@ -74,7 +74,7 @@ class EmployeeController extends Controller
         $user = User::create($fields);
         $user->assignRole($request->get('role', 'process_engineer'));
         $user->givePermissionTo(User::default_permission());
-        $user->revokePermissionTo(User::default_permission());
+        // $user->revokePermissionTo(User::default_permission());
 
         $employee = Employee::create([
             'user_id' => $user->id,
