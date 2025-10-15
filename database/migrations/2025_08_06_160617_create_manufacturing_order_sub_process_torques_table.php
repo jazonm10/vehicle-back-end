@@ -13,6 +13,11 @@ return new class extends Migration
     {
         Schema::create('manufacturing_order_sub_process_torques', function (Blueprint $table) {
             $table->id();
+            $table->integer('manufacturing_order_sub_process_id');
+            $table->integer('product_segment_sub_process_id');
+            $table->string('torque_name')->nullable();
+            $table->decimal('min', 4, 2);
+            $table->decimal('max', 4, 2);
             $table->timestamps();
         });
     }

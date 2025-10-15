@@ -45,6 +45,10 @@ class Product extends Model implements HasMedia
             foreach ($product->product_segment as $segment) {
                 foreach ($segment->product_station as $station) {
                     foreach ($station->product_process as $process) {
+                        foreach ($process->product_sub_process as $sub_process) {
+                            $sub_process->product_sub_process()->delete();
+                            $sub_process->product_segment_sub_process_internal_part_numbers()->delete();
+                        }
                         $process->product_sub_process()->delete();
                         $process->process_check_list()->delete();
                     }

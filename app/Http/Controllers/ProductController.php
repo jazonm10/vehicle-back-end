@@ -200,6 +200,16 @@ class ProductController extends Controller implements HasMiddleware
                     $newProcess->save();
 
                     foreach ($process->product_sub_process as $sub_process) {
+                        foreach ($sub_process->product_sub_process_internal_part_numbers as $part_number) {
+                            $newPartNumber = $part_number->replicate();
+                            $newPartNumber->product_segment_sub_process_id = $newSubProcess->id; // link to new order
+                            $newPartNumber->save();
+                        }
+                        foreach ($sub_process->product_segment_sub_process_torques as $torque) {
+                            $newTorque = $torque->replicate();
+                            $newTorque->product_segment_sub_process_id = $newSubProcess->id; // link to new order
+                            $newTorque->save();
+                        }
                         $newSubProcess = $sub_process->replicate();
                         $newSubProcess->product_segment_process_id = $newProcess->id; // link to new order
                         $newSubProcess->save();

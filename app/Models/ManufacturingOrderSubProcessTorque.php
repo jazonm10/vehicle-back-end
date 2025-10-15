@@ -9,4 +9,13 @@ class ManufacturingOrderSubProcessTorque extends Model
 {
     /** @use HasFactory<\Database\Factories\ManufacturingOrderSubProcessTorqueFactory> */
     use HasFactory;
+
+    protected $fillable = [
+        'manufacturing_order_sub_process_id',
+        'product_segment_sub_process_id',
+        'torque_name',
+        'min',
+        'max',
+        'value'
+    ];
 }

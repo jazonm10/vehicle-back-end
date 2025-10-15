@@ -18,7 +18,11 @@ class ProductSegmentSubProcessController extends Controller
         $product_segment_process_id = $request->input('product_segment_process_id');
 
         $respond = ProductSegmentSubProcess::where(function ($query) use ($filter) {
-            $query->where('name', 'like', '%'.$filter.'%');
+            // $query->where('name', 'like', '%'.$filter.'%');
+            $query->whereHas('product_segment_sub_process_internal_part_numbers', function ($query) use ($filter) {
+                $query->where('ipn_number', 'like', '%'.$filter.'%');
+                $query->orWhere('description', 'like', '%'.$filter.'%');
+            });
         });
 
         if ($id) {
@@ -29,7 +33,8 @@ class ProductSegmentSubProcessController extends Controller
             $respond->where('product_segment_process_id', $product_segment_process_id);
         }
 
-        return $respond->orderBy('id', 'asc')->get();
+        return $respond->with(['product_segment_sub_process_torques',
+        'product_segment_sub_process_internal_part_numbers'])->orderBy('id', 'asc')->get();
     }
 
     /**
@@ -45,15 +50,15 @@ class ProductSegmentSubProcessController extends Controller
      */
     public function store(Request $request)
     {
-        $fields = $request->validate([
-            'product_segment_process_id' => 'required',
-            'name' => 'required'
-        ]);
+        // $fields = $request->validate([
+        //     'product_segment_process_id' => 'required',
+        //     'name' => 'required'
+        // ]);
 
         $result = ProductSegmentSubProcess::create([
             'product_segment_process_id' => $request->product_segment_process_id,
-            'name' => $request->name,
-            'ipn_number' => $request->ipn_number,
+            // 'name' => $request->name,
+            // 'ipn_number' => $request->ipn_number,
             'description' => $request->description,
             'serial_quantity' => $request->serial_quantity,
             'product_code' => $request->product_code,
@@ -61,6 +66,14 @@ class ProductSegmentSubProcessController extends Controller
             'is_torque' => $request->is_torque,
             'is_chemical' => $request->is_chemical
         ]);
+
+        if ($request->product_segment_sub_process_torques) {
+            $result->product_segment_sub_process_torques()->createMany($request->product_segment_sub_process_torques);
+        }
+
+        if ($request->product_segment_sub_process_internal_part_numbers) {
+            $result->product_segment_sub_process_internal_part_numbers()->createMany($request->product_segment_sub_process_internal_part_numbers);
+        }
 
         if ($result) {
             return response($result, 201);
@@ -92,6 +105,18 @@ class ProductSegmentSubProcessController extends Controller
 
         $result = ProductSegmentSubProcess::find($productSegmentSubProcess->id);
         $result->update($request->all());
+
+        if ($request->product_segment_sub_process_torques) {
+            $result->product_segment_sub_process_torques()->delete();
+            $result->product_segment_sub_process_torques()->createMany($request->product_segment_sub_process_torques);
+        }
+
+        if ($request->product_segment_sub_process_internal_part_numbers) {
+            $result->product_segment_sub_process_internal_part_numbers()->delete();
+            $result->product_segment_sub_process_internal_part_numbers()->createMany($request->product_segment_sub_process_internal_part_numbers);
+        }
+
+
         if ($result) {
             return response($result, 201);
         } else {

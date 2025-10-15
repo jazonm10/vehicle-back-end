@@ -23,4 +23,14 @@ class ProductSegmentSubProcess extends Model
         'ipn_number',
         'is_chemical'
     ];
+
+    public function product_segment_sub_process_torques()
+    {
+        return $this->hasMany(ProductSegmentSubProcessTorque::class);
+    }
+
+    public function product_segment_sub_process_internal_part_numbers()
+    {
+        return $this->hasMany(ProductSegmentSubProcessInternalPartNumber::class);
+    }
 }

@@ -80,9 +80,36 @@ class ProductSeeder extends Seeder
                                 'serial_quantity' => $valSubProcess['serial_quantity'],
                                 'is_kit_list' => $valSubProcess['is_kit_list'] ?? 0,
                                 'is_torque' => $valSubProcess['is_torque'] ?? 0,
+                                'is_serial' => 1,
                                 'description' => '',
                                 'is_active' => 1
                             ]);
+
+                            $product_sub_process->product_segment_sub_process_internal_part_numbers()->create([
+                                'product_segment_sub_process_id' => $product_sub_process->id,
+                                'ipn_number' => $valSubProcess['ipn_number'],
+                                'description' => $valSubProcess['name']
+                            ]);
+
+                            // $internal_part_number = $valSubProcess['internal_part_number'];
+                            // foreach ($internal_part_number as $keyInternalPartNumber=>$valInternalPartNumber) {
+                            //     $product_sub_process->product_segment_sub_process_internal_part_numbers()->create([
+                            //         'product_segment_sub_process_id' => $product_sub_process->id,
+                            //         'ipn_number' => $valInternalPartNumber['ipn_number'],
+                            //         'description' => $valInternalPartNumber['description']
+                            //     ]);
+                            // }
+
+                            // $torque = $valSubProcess['torque'];
+                            // foreach ($torque as $keyTorque=>$valTorque) {
+                            //     $product_sub_process->product_segment_sub_process_torques()->create([
+                            //         'product_segment_sub_process_id' => $product_sub_process->id,
+                            //         'torque_name' => $valTorque['name'],
+                            //         'min' => $valTorque['min'],
+                            //         'max' => $valTorque['max']
+                            //     ]);
+                            // }
+
                         }
                     }
                 }
