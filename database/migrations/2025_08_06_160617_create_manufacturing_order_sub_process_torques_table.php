@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('torque_name')->nullable();
             $table->decimal('min', 4, 2);
             $table->decimal('max', 4, 2);
+            $table->decimal('value', 4, 2);
             $table->timestamps();
         });
     }
