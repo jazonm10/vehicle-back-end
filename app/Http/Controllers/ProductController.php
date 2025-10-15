@@ -194,13 +194,21 @@ class ProductController extends Controller implements HasMiddleware
                 $newStation->product_segment_id = $newSegment->id; // link to new order
                 $newStation->save();
 
+                foreach ($station->getMedia('product-station') as $media) {
+                    $media->copy($newStation, $media->collection_name);
+                }
+
                 foreach ($station->product_process as $process) {
                     $newProcess = $process->replicate();
                     $newProcess->product_segment_station_id = $newStation->id; // link to new order
                     $newProcess->save();
 
                     foreach ($process->product_sub_process as $sub_process) {
-                        foreach ($sub_process->product_sub_process_internal_part_numbers as $part_number) {
+                        $newSubProcess = $sub_process->replicate();
+                        $newSubProcess->product_segment_process_id = $newProcess->id; // link to new order
+                        $newSubProcess->save();
+
+                        foreach ($sub_process->product_segment_sub_process_internal_part_numbers as $part_number) {
                             $newPartNumber = $part_number->replicate();
                             $newPartNumber->product_segment_sub_process_id = $newSubProcess->id; // link to new order
                             $newPartNumber->save();
@@ -210,9 +218,6 @@ class ProductController extends Controller implements HasMiddleware
                             $newTorque->product_segment_sub_process_id = $newSubProcess->id; // link to new order
                             $newTorque->save();
                         }
-                        $newSubProcess = $sub_process->replicate();
-                        $newSubProcess->product_segment_process_id = $newProcess->id; // link to new order
-                        $newSubProcess->save();
                     }
 
                     foreach ($process->process_check_list as $check_list) {

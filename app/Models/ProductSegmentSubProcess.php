@@ -26,11 +26,13 @@ class ProductSegmentSubProcess extends Model
 
     public function product_segment_sub_process_torques()
     {
-        return $this->hasMany(ProductSegmentSubProcessTorque::class);
+        return $this->hasMany('App\Models\ProductSegmentSubProcessTorque', 'product_segment_sub_process_id', 'id');
+        // return $this->hasMany(ProductSegmentSubProcessTorque::class);
     }
 
     public function product_segment_sub_process_internal_part_numbers()
     {
-        return $this->hasMany(ProductSegmentSubProcessInternalPartNumber::class);
+        return $this->hasMany('App\Models\ProductSegmentSubProcessInternalPartNumber', 'product_segment_sub_process_id', 'id');
+        // return $this->hasMany(ProductSegmentSubProcessInternalPartNumber::class);
     }
 }
