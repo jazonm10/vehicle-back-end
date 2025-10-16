@@ -106,14 +106,47 @@ class ProductSegmentSubProcessController extends Controller
         $result = ProductSegmentSubProcess::find($productSegmentSubProcess->id);
         $result->update($request->all());
 
-        if ($request->product_segment_sub_process_torques) {
-            $result->product_segment_sub_process_torques()->delete();
-            $result->product_segment_sub_process_torques()->createMany($request->product_segment_sub_process_torques);
+        if ($request->filled('product_segment_sub_process_torques')) {
+            $newTorques = collect($request->product_segment_sub_process_torques);
+            $existingTorques = $result->product_segment_sub_process_torques;
+
+            // Loop through new ones
+            foreach ($newTorques as $torqueData) {
+                if (isset($torqueData['id'])) {
+                    // Existing record — check for changes
+                    $torque = $existingTorques->firstWhere('id', $torqueData['id']);
+
+                    if ($torque) {
+                        $torque->fill($torqueData);
+                        if ($torque->isDirty()) {
+                            $torque->save();
+                        }
+                    }
+                } else {
+                    // New record — create it
+                    $result->product_segment_sub_process_torques()->create($torqueData);
+                }
+            }
         }
 
-        if ($request->product_segment_sub_process_internal_part_numbers) {
-            $result->product_segment_sub_process_internal_part_numbers()->delete();
-            $result->product_segment_sub_process_internal_part_numbers()->createMany($request->product_segment_sub_process_internal_part_numbers);
+        if ($request->filled('product_segment_sub_process_internal_part_numbers')) {
+            $newParts = collect($request->product_segment_sub_process_internal_part_numbers);
+            $existingParts = $result->product_segment_sub_process_internal_part_numbers;
+
+            foreach ($newParts as $partData) {
+                if (isset($partData['id'])) {
+                    $part = $existingParts->firstWhere('id', $partData['id']);
+
+                    if ($part) {
+                        $part->fill($partData);
+                        if ($part->isDirty()) {
+                            $part->save();
+                        }
+                    }
+                } else {
+                    $result->product_segment_sub_process_internal_part_numbers()->create($partData);
+                }
+            }
         }
 
 

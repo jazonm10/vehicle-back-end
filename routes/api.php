@@ -33,7 +33,9 @@ use App\Http\Controllers\{
     ProductSegmentProcessController,
     ProductSegmentSubProcessController,
     ProductSegmentProcessCheckListController,
-    ProductItemsController
+    ProductItemsController,
+    ProductSegmentSubProcessInternalPartNumberController,
+    ProductSegmentSubProcessTorqueController
 };
 
 use App\Http\Controllers\{
@@ -124,6 +126,12 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::apiResource('product-segment-station', ProductSegmentStationController::class);
     Route::apiResource('product-segment-process', ProductSegmentProcessController::class);
     Route::apiResource('product-segment-sub-process', ProductSegmentSubProcessController::class);
+    Route::apiResource('product-segment-sub-process-internal-part-number', ProductSegmentSubProcessInternalPartNumberController::class)->parameters([
+        'product-segment-sub-process-internal-part-number' => 'ipn'
+    ]);
+    Route::apiResource('product-segment-sub-process-torque', ProductSegmentSubProcessTorqueController::class)->parameters([
+        'product-segment-sub-process-torque' => 'torque'
+    ]);
     Route::apiResource('product-segment-process-check-list', ProductSegmentProcessCheckListController::class)->parameters([
         'product-segment-process-check-list' => 'checkList'
     ]);

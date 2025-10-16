@@ -18,6 +18,7 @@ class ProductSegmentSubProcess extends Model
         'is_serial',
         'is_active',
         'is_kit_list',
+        'sub_assembly_serial',
         'is_torque',
         'serial_quantity',
         'ipn_number',
@@ -34,5 +35,14 @@ class ProductSegmentSubProcess extends Model
     {
         return $this->hasMany('App\Models\ProductSegmentSubProcessInternalPartNumber', 'product_segment_sub_process_id', 'id');
         // return $this->hasMany(ProductSegmentSubProcessInternalPartNumber::class);
+    }
+
+    protected static function booted()
+    {
+
+        static::deleting(function ($productSegmentSubProcess) {
+            $productSegmentSubProcess->product_segment_sub_process_torques()->delete();
+            $productSegmentSubProcess->product_segment_sub_process_internal_part_numbers()->delete();
+        });
     }
 }

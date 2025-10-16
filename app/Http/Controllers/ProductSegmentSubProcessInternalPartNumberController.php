@@ -59,8 +59,8 @@ class ProductSegmentSubProcessInternalPartNumberController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(ProductSegmentSubProcessInternalPartNumber $productSegmentSubProcessInternalPartNumber)
+    public function destroy(ProductSegmentSubProcessInternalPartNumber $ipn)
     {
-        //
+        $ipn->delete();
     }
 }

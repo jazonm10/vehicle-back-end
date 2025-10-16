@@ -59,8 +59,8 @@ class ProductSegmentSubProcessTorqueController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(ProductSegmentSubProcessTorque $productSegmentSubProcessTorque)
+    public function destroy(ProductSegmentSubProcessTorque $torque)
     {
-        //
+        $torque->delete();
     }
 }
