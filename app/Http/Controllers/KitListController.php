@@ -16,8 +16,11 @@ use App\Models\Product;
 use App\Models\ManufacturingOrderSegment;
 use App\Models\ManufacturingOrderStation;
 use App\Models\ManufacturingOrderProcess;
-use App\Models\ManufacturingOrderSubProcess;
 use App\Models\ManufacturingOrderProcessCheckList;
+
+use App\Models\ManufacturingOrderSubProcess;
+use App\Models\ManufacturingOrderSubProcessInternalPartNumber;
+use App\Models\ManufacturingOrderSubProcessTorque;
 
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
@@ -180,7 +183,12 @@ class KitListController extends Controller implements HasMiddleware
         ->with(['segment' => function ($query) {
             $query->with(['station' => function ($query) {
                 $query->with(['process' => function ($query) {
-                    $query->with(['sub_process', 'check_list']);
+                    $query->with(['sub_process' => function ($query) {
+                        $query->with([
+                            'product_segment_sub_process_torques',
+                            'product_segment_sub_process_internal_part_numbers'
+                        ]);
+                    }, 'check_list']);
                 }]);
             }]);
         }])
@@ -194,6 +202,17 @@ class KitListController extends Controller implements HasMiddleware
                     ]
                 ],
                 "message" => 'Product Template Not Found!'
+            ], 422);
+        }
+
+        if ($product->product_status_id === 1) {
+            return response([
+                "errors" => [
+                    "product_template_id" => [
+                        "product template is not release!"
+                    ]
+                ],
+                "message" => 'Product Template Not Release!'
             ], 422);
         }
 
@@ -287,20 +306,19 @@ class KitListController extends Controller implements HasMiddleware
                     ]);
 
                     // auto generate kit serial
-                    // $mo_quantity = (int) $value["mo_quantity"];
-                    // $serialized = $value["track"];
-                    // if ($serialized == 'Serialized') {
-                    // if (in_array($serialized, ['Serialized', 'Common Item - Not Tracked'])) {
-                    //     for ($i = 0; $i < 10; $i++) {
+                    $mo_quantity = (int) $value["mo_quantity"];
+                    $serialized = $value["track"];
+                    if (in_array($serialized, ['Serialized', 'Common Item - Not Tracked'])) {
+                        for ($i = 0; $i < 10; $i++) {
 
-                    //         KitItemSerialNumber::create([
-                    //             'kit_list_item_id' => $res_item->id,
-                    //             'kit_list_item_serial_number_status_id' => 1,
-                    //             'kit_list_part_serial_number' => $this->generateSerial(),
-                    //             'is_scan' => 1
-                    //         ]);
-                    //     }
-                    // }
+                            KitItemSerialNumber::create([
+                                'kit_list_item_id' => $res_item->id,
+                                'kit_list_item_serial_number_status_id' => 1,
+                                'kit_list_part_serial_number' => $this->generateSerial(),
+                                'is_scan' => 1
+                            ]);
+                        }
+                    }
 
                     KitListItemLog::create([
                         'kit_list_item_id' => $result['id'],
@@ -348,6 +366,7 @@ class KitListController extends Controller implements HasMiddleware
         }
 
         $product = Product::where('bom_item', $request->input('bom_item'))
+        ->where('bom_revision_number', $request->input('bom_revision_number'))
         ->with(['segment' => function ($query) {
             $query->with(['station' => function ($query) {
                 $query->with(['process']);
@@ -365,6 +384,8 @@ class KitListController extends Controller implements HasMiddleware
                 "message" => 'Product Template Not Found!'
             ], 422);
         }
+
+
 
         $data = $request->all();
 
@@ -425,17 +446,17 @@ class KitListController extends Controller implements HasMiddleware
                     ]);
 
 
-                    // $mo_quantity = (int) $value["mo_quantity"];
+                    $mo_quantity = 10;
 
-                    // for ($i = 0; $i < $mo_quantity; $i++) {
+                    for ($i = 0; $i < $mo_quantity; $i++) {
 
-                    //     KitItemSerialNumber::create([
-                    //         'kit_list_item_id' => $res_item->id,
-                    //         'kit_list_item_serial_number_status_id' => 1,
-                    //         'kit_list_part_serial_number' => $this->generateSerial(),
-                    //         'is_scan' => 1
-                    //     ]);
-                    // }
+                        KitItemSerialNumber::create([
+                            'kit_list_item_id' => $res_item->id,
+                            'kit_list_item_serial_number_status_id' => 1,
+                            'kit_list_part_serial_number' => $this->generateSerial(),
+                            'is_scan' => 1
+                        ]);
+                    }
 
                     KitListItemLog::create([
                         'kit_list_item_id' => $result['id'],
@@ -617,7 +638,7 @@ class KitListController extends Controller implements HasMiddleware
                         $sub_process = $process_value['sub_process'];
                         foreach ($sub_process as $sub_process_key=>$sub_process_value) {
 
-                            ManufacturingOrderSubProcess::create([
+                            $sub_process_result = ManufacturingOrderSubProcess::create([
                                 'manufacturing_order_id' => $manufacture_order->id,
                                 'manufacturing_order_station_id' => $station_result->id,
                                 'manufacturing_order_process_id' => $process_result->id,
@@ -631,6 +652,29 @@ class KitListController extends Controller implements HasMiddleware
                                 'serial_count' => $sub_process_value['serial_quantity'],
                                 'is_chemical' => $sub_process_value['is_chemical'],
                             ]);
+
+                            $part_number = $sub_process_value['product_segment_sub_process_internal_part_numbers'];
+                            $torque = $sub_process_value['product_segment_sub_process_torques'];
+
+                            foreach ($part_number as $partKey=>$partValue) {
+                                ManufacturingOrderSubProcessInternalPartNumber::create([
+                                    'manufacturing_order_sub_process_id' => $sub_process_result->id,
+                                    'product_segment_sub_process_id' => $sub_process_value['id'],
+                                    'ipn_number' => $partValue['ipn_number'],
+                                    'description' => $partValue['description']
+                                ]);
+                            }
+
+                            foreach ($torque as $torqueKey=>$torqueValue) {
+                                ManufacturingOrderSubProcessTorque::create([
+                                    'manufacturing_order_sub_process_id' => $sub_process_result->id,
+                                    'product_segment_sub_process_id' => $sub_process_value['id'],
+                                    'torque_name' => $torqueValue['torque_name'],
+                                    'min' => $torqueValue['min'],
+                                    'max' => $torqueValue['max'],
+                                    'value' => 0
+                                ]);
+                            }
 
                         }
 

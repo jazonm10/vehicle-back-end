@@ -43,5 +43,6 @@ class DatabaseSeeder extends Seeder
         $this->call(LicenseSeeder::class);
 
         $this->call(ProductItemsSeeder::class);
+        $this->call(ProductStatusSeeder::class);
     }
 }

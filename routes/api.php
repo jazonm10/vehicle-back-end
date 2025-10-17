@@ -153,6 +153,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::apiResource('kit-list-received-item', KitListReceivedItemController::class);
 
     Route::post('/product-clone', [ProductController::class, 'clone']);
+    Route::post('/product-release', [ProductController::class, 'release']);
     Route::get('/product-station-file-download/{mediaItem}/download', [ProductSegmentStationController::class, 'download']);
 });
 

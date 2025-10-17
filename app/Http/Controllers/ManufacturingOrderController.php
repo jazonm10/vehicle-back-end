@@ -12,8 +12,11 @@ use App\Models\ManufacturingOrderStationDuration;
 use App\Models\ManufacturingOrderProcess;
 use App\Models\ManufacturingOrderProcessDuration;
 use App\Models\ManufacturingOrderSerial;
-use App\Models\ManufacturingOrderSubProcess;
 use App\Models\ManufacturingOrderProcessCheckList;
+
+use App\Models\ManufacturingOrderSubProcess;
+use App\Models\ManufacturingOrderSubProcessInternalPartNumber;
+use App\Models\ManufacturingOrderSubProcessTorque;
 
 use Illuminate\Http\Request;
 
@@ -498,9 +501,11 @@ class ManufacturingOrderController extends Controller implements HasMiddleware
         ManufacturingOrderStationDuration::truncate();
         ManufacturingOrderSerial::truncate();
         ManufacturingOrderSubProcess::truncate();
+        ManufacturingOrderSubProcessInternalPartNumber::truncate();
+
         ManufacturingOrderProcessDuration::truncate();
         ManufacturingOrderProcessCheckList::truncate();
-
+        ManufacturingOrderSubProcessTorque::truncate();
         KitList::truncate();
         KitListItem::truncate();
         KitListItemLog::truncate();

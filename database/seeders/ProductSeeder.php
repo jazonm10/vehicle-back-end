@@ -35,7 +35,8 @@ class ProductSeeder extends Seeder
                 'description' => $value['description'],
                 'bom_item' => '201-0246-0' . ($key + 1),
                 'product_code' => $value['product_code'],
-                'bom_revision_number' => '01'
+                'bom_revision_number' => '01',
+                'product_status_id' => 1
             ]);
 
             $segment = $value['segment'];
@@ -75,13 +76,10 @@ class ProductSeeder extends Seeder
                         foreach ($sub_process as $keySubProcess=>$valSubProcess) {
                             $product_sub_process = ProductSegmentSubProcess::create([
                                 'product_segment_process_id' => $product_process->id,
-                                'name' => $valSubProcess['name'],
-                                'ipn_number' => $valSubProcess['ipn_number'],
                                 'serial_quantity' => $valSubProcess['serial_quantity'],
                                 'is_kit_list' => $valSubProcess['is_kit_list'] ?? 0,
                                 'is_torque' => $valSubProcess['is_torque'] ?? 0,
                                 'is_serial' => 1,
-                                'description' => '',
                                 'is_active' => 1
                             ]);
 

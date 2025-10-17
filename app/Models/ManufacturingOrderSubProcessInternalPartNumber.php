@@ -14,6 +14,7 @@ class ManufacturingOrderSubProcessInternalPartNumber extends Model
         'manufacturing_order_sub_process_id',
         'product_segment_sub_process_id',
         'ipn_number',
-        'description'
+        'description',
+        'is_used'
     ];
 }

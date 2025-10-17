@@ -14,12 +14,12 @@ return new class extends Migration
         Schema::create('products', function (Blueprint $table) {
             $table->id();
             $table->integer('product_item_id')->nullable();
+            $table->integer('product_status_id')->nullable();
             $table->string('bom_item');
             $table->string('description')->nullable();
             $table->string('bom_revision_number')->nullable();
             $table->string('product_code')->nullable();
             $table->boolean('is_build_america_buy_america')->default(true);
-            $table->string('license_no')->nullable();
             $table->timestamps();
         });
     }

@@ -14,9 +14,6 @@ return new class extends Migration
         Schema::create('product_segment_sub_processes', function (Blueprint $table) {
             $table->id();
             $table->integer('product_segment_process_id');
-            $table->string('name')->nullable();
-            $table->string('ipn_number')->nullable();
-            $table->longtext('description')->nullable();
             $table->boolean('is_serial')->default(false);
             $table->boolean('is_active')->default(true);
             $table->boolean('is_kit_list')->default(true);

@@ -84,7 +84,7 @@ class ProductController extends Controller implements HasMiddleware
                 }
             }, 'product_item']);
         } else {
-            $respond->with(['product_item']);
+            $respond->with(['product_item', 'status']);
         }
 
         return $respond->paginate($request->input('per_row'));
@@ -175,12 +175,24 @@ class ProductController extends Controller implements HasMiddleware
         //
     }
 
+    public function release(Request $request)
+    {
+        $product = Product::find($request->id);
+        if ($product) {
+            $product->update([
+                'product_status_id' => 2
+            ]);
+        }
+        return $product;
+    }
+
     public function clone(Request $request)
     {
         $product = Product::with(['product_segment'])
         ->find($request->id);
 
         $new = $product->replicate();
+        $new->product_status_id = 1;
         $new->bom_revision_number = sprintf("%02d", ((int) $product->bom_revision_number + 1));
         $new->save();
 

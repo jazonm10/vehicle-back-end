@@ -489,7 +489,7 @@ class ManufacturingOrderProcessController extends Controller
         $serial = $request->input('serial'); // kit serial or sub assembly serial
 
         $sub_process = ManufacturingOrderSubProcess::where('id', $material_id)
-        ->with(['serial'])
+        ->with(['serial', 'internal_part_number'])
         ->first();
 
         if (!$sub_process) {
@@ -507,13 +507,13 @@ class ManufacturingOrderProcessController extends Controller
             $kit_serial_result = KitItemSerialNumber::where('kit_list_part_serial_number', $serial)
             ->whereIn('kit_list_item_serial_number_status_id', [1, 2])
             ->whereHas('kit_list_item', function ($query) use ($sub_process, $mo_id) {
-                $ipn_number = $sub_process->ipn_number;
-                $ipn_number = preg_replace('/\s+/', '', $ipn_number);
-                $ipn_number = explode("/", $ipn_number);
+                $ipn_number = $sub_process->internal_part_number->pluck('ipn_number')->toArray();
+                // $ipn_number = preg_replace('/\s+/', '', $ipn_number);
+                // $ipn_number = explode("/", $ipn_number);
 
                 $query->whereIn('ipn', $ipn_number);
                 // $query->where('mo_id', $mo_id);
-                $query->when($mo_id, fn($q) => $q->where('mo_id', $mo_id));
+                // $query->when($mo_id, fn($q) => $q->where('mo_id', $mo_id));
             })
             ->with(['kit_list_item'])
             ->first();
@@ -531,9 +531,9 @@ class ManufacturingOrderProcessController extends Controller
             }
 
             if ($kit_serial_result->kit_list_item_serial_number_status_id === 2) {
-                $serial = ManufacturingOrderSerial::where('serial_number', $serial)
-                ->with(['process'])
-                ->first();
+                // $serial = ManufacturingOrderSerial::where('serial_number', $serial)
+                // ->with(['process'])
+                // ->first();
 
                 return response([
                     "errors" => [
@@ -541,8 +541,8 @@ class ManufacturingOrderProcessController extends Controller
                             "kit_serial already used!"
                         ]
                     ],
-                    "message" => 'Already used !',
-                    "data" => $serial
+                    "message" => $serial . ' is already used !',
+                    "data" => $sub_process
                 ], 422);
             }
 

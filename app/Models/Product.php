@@ -15,6 +15,7 @@ class Product extends Model implements HasMedia
 
     protected $fillable = [
         'product_item_id',
+        'product_status_id',
         'bom_item',
         'description',
         'bom_revision_number',
@@ -37,6 +38,11 @@ class Product extends Model implements HasMedia
     {
         return $this->hasMany('App\Models\ProductSegment', 'product_id', 'id')
         ->with(['product_station']);
+    }
+
+    public function status()
+    {
+        return $this->hasOne('App\Models\ProductStatus', 'id', 'product_status_id');
     }
 
     protected static function booted()

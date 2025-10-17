@@ -13,15 +13,12 @@ class ProductSegmentSubProcess extends Model
 
     protected $fillable = [
         'product_segment_process_id',
-        'name',
-        'description',
         'is_serial',
         'is_active',
         'is_kit_list',
         'sub_assembly_serial',
         'is_torque',
         'serial_quantity',
-        'ipn_number',
         'is_chemical'
     ];
 

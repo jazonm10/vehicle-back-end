@@ -17,6 +17,7 @@ return new class extends Migration
             $table->integer('product_segment_sub_process_id');
             $table->string('ipn_number')->nullable();
             $table->longText('description')->nullable();
+            $table->boolean('is_used')->default(false);
             $table->timestamps();
         });
     }

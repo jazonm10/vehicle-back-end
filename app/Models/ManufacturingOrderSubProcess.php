@@ -15,22 +15,33 @@ class ManufacturingOrderSubProcess extends Model
         'manufacturing_order_station_id',
         'manufacturing_order_process_id',
         'manufacturing_order_process_status_id',
-        'name',
-        'ipn_number',
         'serial_quantity',
         'serial_count',
         'is_kit_list',
+        'sub_assembly_serial',
         'is_serial',
         'is_torque',
         'invoice_serial_number',
         'harness_serial_number',
-        'machine_tool_torque_range',
-        'machine_tool_torque_name',
-        'machine_tool_torque_value',
         'is_chemical',
         'chemical_name',
         'chemical_expiration',
     ];
+
+    public function internal_part_number()
+    {
+        return $this->hasMany('App\Models\ManufacturingOrderSubProcessInternalPartNumber', 'manufacturing_order_sub_process_id', 'id');
+    }
+
+    public function manufacture_order_sub_process_internal_part_number()
+    {
+        return $this->hasMany('App\Models\ManufacturingOrderSubProcessInternalPartNumber', 'manufacturing_order_sub_process_id', 'id');
+    }
+
+    public function manufacture_order_sub_process_torque()
+    {
+        return $this->hasMany('App\Models\ManufacturingOrderSubProcessTorque', 'manufacturing_order_sub_process_id', 'id');
+    }
 
     public function serial()
     {
