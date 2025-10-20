@@ -601,7 +601,7 @@ class ManufacturingOrderProcessController extends Controller
         }
 
         return ManufacturingOrderSubProcess::where('id', $material_id)
-        ->with(['serial'])
+        ->with(['serial', 'internal_part_number'])
         ->first();
     }
 
