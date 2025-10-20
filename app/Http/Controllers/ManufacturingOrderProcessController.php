@@ -12,6 +12,9 @@ use App\Models\ManufacturingOrderSerial;
 use App\Models\TorqueRecord;
 use App\Models\TorqueRecordItem;
 
+use App\Models\ManufacturingOrderSubProcessInternalPartNumber;
+use App\Models\ManufacturingOrderSubProcessTorque;
+
 use Illuminate\Support\Facades\DB;
 
 use Illuminate\Http\Request;
@@ -555,6 +558,16 @@ class ManufacturingOrderProcessController extends Controller
             }
 
             if ($kit_serial_result->kit_list_item_serial_number_status_id === 1) {
+
+                // $sub_process->update(
+                //     "is_used" => 1
+                // );
+
+                $internal_part_number = ManufacturingOrderSubProcessInternalPartNumber::where('manufacturing_order_sub_process_id', $material_id)
+                ->where('ipn_number', $kit_serial_result->kit_list_item->ipn);
+                $internal_part_number->update([
+                    "is_used" => 1
+                ]);
 
                 $update_quantity = DB::table('manufacturing_order_sub_processes')
                 ->where('id', $sub_process->id)
