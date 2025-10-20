@@ -43,7 +43,7 @@ class ManufacturingOrderProcess extends Model
     public function sub_process()
     {
         return $this->hasMany('App\Models\ManufacturingOrderSubProcess', 'manufacturing_order_process_id', 'id')
-        ->with(['serial']);
+        ->with(['serial', 'torque', 'internal_part_number']);
     }
 
     public function check_list()

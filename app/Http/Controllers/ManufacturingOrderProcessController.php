@@ -143,7 +143,11 @@ class ManufacturingOrderProcessController extends Controller
             if ($check_point) {
                 if (!$check_point->quality_validated) {
                     return response([
-                        "errors" => [],
+                        "errors" => [
+                            "check_point" => [
+                                $check_point->name . " required for quality inspection!"
+                            ]
+                        ],
                         "message" => "please wait for " . $check_point->name . " required for quality inspection!",
                         "data" => $check_point
                     ], 422);
@@ -184,7 +188,11 @@ class ManufacturingOrderProcessController extends Controller
 
             if (!$check_point) {
                 return response([
-                    "errors" => [],
+                    "errors" => [
+                        "quality_inspection" => [
+                            "this is not required for quality inspection!"
+                        ]
+                    ],
                     "message" => "this is not required for quality inspection!",
                     "data" => []
                 ], 422);

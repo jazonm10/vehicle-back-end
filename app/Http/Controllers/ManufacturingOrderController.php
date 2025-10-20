@@ -143,7 +143,11 @@ class ManufacturingOrderController extends Controller implements HasMiddleware
         }
 
         return response([
-            "errors" => [],
+            "errors" => [
+                "mo_id" => [
+                    $mo_id . ' not found!'
+                ]
+            ],
             "message" => 'This ' . $mo_id . ' not found!'
         ], 422);
     }

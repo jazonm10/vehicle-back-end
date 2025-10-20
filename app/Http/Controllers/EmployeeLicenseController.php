@@ -119,7 +119,11 @@ class EmployeeLicenseController extends Controller
         $check = $this->check_if_exist($request);
         if ($check) {
             return response([
-                "errors" => [],
+                "errors" => [
+                    "expiry_date" => [
+                        'License still active. Expiry date: ' . Carbon::parse($check->expiry_date)->format('Y-m-d')
+                    ]
+                ],
                 "message" => 'License still active. Expiry date: ' . Carbon::parse($check->expiry_date)->format('Y-m-d')
             ], 422);
         }

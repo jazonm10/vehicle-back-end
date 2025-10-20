@@ -33,6 +33,11 @@ class ManufacturingOrderSubProcess extends Model
         return $this->hasMany('App\Models\ManufacturingOrderSubProcessInternalPartNumber', 'manufacturing_order_sub_process_id', 'id');
     }
 
+    public function torque()
+    {
+        return $this->hasMany('App\Models\ManufacturingOrderSubProcessTorque', 'manufacturing_order_sub_process_id', 'id');
+    }
+
     public function manufacture_order_sub_process_internal_part_number()
     {
         return $this->hasMany('App\Models\ManufacturingOrderSubProcessInternalPartNumber', 'manufacturing_order_sub_process_id', 'id');
