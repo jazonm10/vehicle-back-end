@@ -18,6 +18,8 @@ return new class extends Migration
             $table->boolean('is_active')->default(true);
             $table->boolean('is_kit_list')->default(true);
             $table->string('sub_assembly_serial')->nullable();
+            $table->string('description')->nullable();
+            $table->string('ipn_number')->nullable();
             $table->boolean('is_torque')->default(false);
             $table->integer('serial_quantity')->nullable();
             $table->boolean('is_chemical')->default(false);

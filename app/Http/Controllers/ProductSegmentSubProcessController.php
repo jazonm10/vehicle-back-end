@@ -19,10 +19,11 @@ class ProductSegmentSubProcessController extends Controller
 
         $respond = ProductSegmentSubProcess::where(function ($query) use ($filter) {
             // $query->where('name', 'like', '%'.$filter.'%');
-            $query->whereHas('product_segment_sub_process_internal_part_numbers', function ($query) use ($filter) {
-                $query->where('ipn_number', 'like', '%'.$filter.'%');
-                $query->orWhere('description', 'like', '%'.$filter.'%');
-            });
+            // $query->whereHas('product_segment_sub_process_internal_part_numbers', function ($query) use ($filter) {
+            //     $query->where('ipn_number', 'like', '%'.$filter.'%');
+            //     $query->orWhere('description', 'like', '%'.$filter.'%');
+            // });
+            // $query->orWhere('sub_assembly_serial', 'like', '%'.$filter.'%');
         });
 
         if ($id) {

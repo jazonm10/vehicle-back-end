@@ -19,7 +19,9 @@ class ProductSegmentSubProcess extends Model
         'sub_assembly_serial',
         'is_torque',
         'serial_quantity',
-        'is_chemical'
+        'is_chemical',
+        'description',
+        'ipn_number'
     ];
 
     public function product_segment_sub_process_torques()
