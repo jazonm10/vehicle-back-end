@@ -642,14 +642,34 @@ class ManufacturingOrderProcessController extends Controller
             ], 422);
         }
         $value = json_decode($torque_item->value);
-        $sub_process = ManufacturingOrderSubProcess::find($material_id);
-        $sub_process->update([
-            'machine_tool_torque_range' => $torque_item->min . '-' . $torque_item->max . 'Nm',
-            'machine_tool_torque_name' => $torque_item->torque_record->torque_name,
-            'machine_tool_torque_value' => end($value)
-        ]);
+        // $sub_process = ManufacturingOrderSubProcess::find($material_id);
+        // $sub_process->update([
+        //     'machine_tool_torque_range' => $torque_item->min . '-' . $torque_item->max . 'Nm',
+        //     'machine_tool_torque_name' => $torque_item->torque_record->torque_name,
+        //     'machine_tool_torque_value' => end($value)
+        // ]);
 
-        return ManufacturingOrderSubProcess::with(['serial'])->find($material_id);
+        $torque = ManufacturingOrderSubProcessTorque::where('manufacturing_order_sub_process_id', $material_id)
+        ->where('torque_name', $name)
+        ->first();
+
+        if (!$torque) {
+            return response([
+                "errors" => [
+                    "serial" => [
+                        "Torque record is not match in this material!"
+                    ]
+                ],
+                "message" => "Torque record is not match in this material!"
+            ], 422);
+
+        }
+
+        // $torque->update([
+        //     'value' => end($value)
+        // ]);
+
+        return ManufacturingOrderSubProcess::with(['serial', 'torque'])->find($material_id);
     }
 
     public function material_assign_chemical(Request $request)

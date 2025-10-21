@@ -8,6 +8,8 @@ use Illuminate\Support\Facades\DB;
 
 use App\Models\TorqueRecord;
 use App\Models\TorqueRecordItem;
+use App\Models\TorqueTool;
+
 
 class TorqueRecordItemSeeder extends Seeder
 {
@@ -19,23 +21,39 @@ class TorqueRecordItemSeeder extends Seeder
 
         TorqueRecordItem::truncate();
         TorqueRecord::truncate();
+        TorqueTool::truncate();
+
         $torqueTemplates = [
             [
-                'name' => 'Low Torque',
+                'name' => 'TW1',
                 'min' => 1.50,
                 'max' => 2.50,
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
             [
-                'name' => 'Medium Torque',
+                'name' => 'TW2',
                 'min' => 2.51,
                 'max' => 4.00,
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
             [
-                'name' => 'High Torque',
+                'name' => 'TW3',
+                'min' => 4.01,
+                'max' => 6.00,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'name' => 'TW4',
+                'min' => 4.01,
+                'max' => 6.00,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'name' => 'TW5',
                 'min' => 4.01,
                 'max' => 6.00,
                 'created_at' => now(),
@@ -49,7 +67,7 @@ class TorqueRecordItemSeeder extends Seeder
         $torques = DB::table('torque_tools')->get();
 
         foreach ($torques as $torque) {
-            for ($r = 0; $r < 100; $r++) {
+            for ($r = 0; $r < 5; $r++) {
                 // 3) Create 100 torque_records for each template
                 $recordId = DB::table('torque_records')->insertGetId([
                     'torque_id' => $torque->id,
@@ -73,11 +91,11 @@ class TorqueRecordItemSeeder extends Seeder
 
                     DB::table('torque_record_items')->insert([
                         'torque_record_id' => $recordId,
-                        'min' => rand((int)($torque->min * 100), (int)($torque->max * 100)) / 100,
-                        'max' => rand((int)($torque->max * 100), (int)($torque->max * 120)) / 100,
+                        'min' => rand((int)($torque->min * 1), (int)($torque->max * 3)) / 3,
+                        'max' => rand((int)($torque->max * 3), (int)($torque->max * 4)) / 4,
                         'value' => json_encode($values),
                         // 'average' => $average,
-                        'created_at' => now(),
+                        'created_at' => now($r)->addDays(5),
                         'updated_at' => now(),
                     ]);
                 }
