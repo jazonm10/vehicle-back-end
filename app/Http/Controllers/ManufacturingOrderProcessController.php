@@ -656,7 +656,7 @@ class ManufacturingOrderProcessController extends Controller
         if (!$torque) {
             return response([
                 "errors" => [
-                    "serial" => [
+                    "torque" => [
                         "Torque record is not match in this material!"
                     ]
                 ],
