@@ -58,8 +58,8 @@ class ProductSegmentSubProcessController extends Controller
 
         $result = ProductSegmentSubProcess::create([
             'product_segment_process_id' => $request->product_segment_process_id,
-            // 'name' => $request->name,
-            // 'ipn_number' => $request->ipn_number,
+            'description' => $request->description,
+            'ipn_number' => $request->ipn_number,
             'description' => $request->description,
             'serial_quantity' => $request->serial_quantity,
             'product_code' => $request->product_code,
