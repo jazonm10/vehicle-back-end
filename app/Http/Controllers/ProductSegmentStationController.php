@@ -115,7 +115,7 @@ class ProductSegmentStationController extends Controller
             'name' => $request->name,
             'description' => $request->description,
             'product_code' => $request->product_code,
-            'license_id' => $request->license_id,
+            'license_id' => $request->license_id ?? null,
             'is_serial' => $request->is_serial
         ]);
 
