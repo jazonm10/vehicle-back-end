@@ -22,6 +22,8 @@ return new class extends Migration
             $table->boolean('is_serial')->default(true);
             $table->boolean('is_kit_list')->default(true);
             $table->string('sub_assembly_serial')->nullable();
+            $table->string('description')->nullable();
+            $table->string('ipn_number')->nullable();
             $table->boolean('is_torque')->default(true);
             $table->string('invoice_serial_number')->nullable();
             $table->string('harness_serial_number')->nullable();

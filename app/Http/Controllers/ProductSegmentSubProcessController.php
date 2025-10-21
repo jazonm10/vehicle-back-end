@@ -66,7 +66,8 @@ class ProductSegmentSubProcessController extends Controller
             'is_serial' => $request->is_serial,
             'is_torque' => $request->is_torque,
             'is_chemical' => $request->is_chemical,
-            'is_kit_list' => $request->is_kit_list
+            'is_kit_list' => $request->is_kit_list,
+            'sub_assembly_serial' => $request->sub_assembly_serial
         ]);
 
         if ($request->product_segment_sub_process_torques) {
