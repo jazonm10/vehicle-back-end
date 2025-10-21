@@ -111,7 +111,13 @@ class ProductSegmentStationController extends Controller
     {
 
         $result = ProductSegmentStation::find($productSegmentStation->id);
-        $result->update($request->all());
+        $result->update([
+            'name' => $request->name,
+            'description' => $request->description,
+            'product_code' => $request->product_code,
+            'license_id' => $request->license_id,
+            'is_serial' => $request->is_serial
+        ]);
 
         $file = $request->hasFile('file');
         if ($file) {
