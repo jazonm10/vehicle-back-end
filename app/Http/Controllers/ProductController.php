@@ -139,10 +139,12 @@ class ProductController extends Controller implements HasMiddleware
         ]);
 
         $result = Product::create([
+            'product_item_id' => $request->product_item_id,
             'description' => $request->description,
             'bom_item' => $request->bom_item,
             'bom_revision_number' => $request->bom_revision_number,
             'product_code' => $request->product_code,
+            'product_status_id' => 1,
             'is_build_america_buy_america' => $request->is_build_america_buy_america ?? 0
         ]);
 
