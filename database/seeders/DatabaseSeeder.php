@@ -44,5 +44,9 @@ class DatabaseSeeder extends Seeder
 
         $this->call(ProductItemsSeeder::class);
         $this->call(ProductStatusSeeder::class);
+
+        $this->call(EmployeeSeeder::class);
+
+
     }
 }

@@ -89,10 +89,23 @@ class UserPermissionSeeder extends Seeder
         $permission['admin'] = $permissions;
         $permission['user'] = $permissions;
 
-        $permission['process_engineer'] = $permissions;
-        $permission['operator'] = $permissions;
-        $permission['quality'] = $permissions;
-        $permission['testing'] = $permissions;
+        $permission['process_engineer'] = array_merge(
+            $product, $product_segment, $product_segment_process,
+            $manufacture_order, $manufacture_order_segment
+        );
+        $permission['operator'] = array_merge(
+            $product, $product_segment, $product_segment_process,
+            $manufacture_order, $manufacture_order_segment
+        );
+        $permission['quality'] = array_merge(
+            $quality_inspection,
+            $product, $product_segment, $product_segment_process,
+            $manufacture_order, $manufacture_order_segment
+        );
+        $permission['testing'] = array_merge(
+            $manage_license, $manage_employee_license,
+            $employee, $department, $product_item
+        );
 
         $role = Role::create(['name' => 'super_admin', 'guard_name' => 'api']);
         $role->givePermissionTo($permission['super_admin']);
