@@ -665,9 +665,9 @@ class ManufacturingOrderProcessController extends Controller
 
         }
 
-        // $torque->update([
-        //     'value' => end($value)
-        // ]);
+        $torque->update([
+            'value' => end($value)
+        ]);
 
         return ManufacturingOrderSubProcess::with(['serial', 'torque'])->find($material_id);
     }
