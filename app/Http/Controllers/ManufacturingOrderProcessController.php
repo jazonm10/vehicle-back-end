@@ -514,6 +514,17 @@ class ManufacturingOrderProcessController extends Controller
             ], 422);
         }
 
+        if (!$sub_process) {
+            return response([
+                "errors" => [
+                    "material_id" => [
+                        $sub_process->name . " is not found!"
+                    ]
+                ],
+                "message" => $sub_process->name . " is not found!"
+            ], 422);
+        }
+
         if ($sub_process->is_kit_list) {
             $kit_serial_result = KitItemSerialNumber::where('kit_list_part_serial_number', $serial)
             ->whereIn('kit_list_item_serial_number_status_id', [1, 2])
@@ -575,6 +586,18 @@ class ManufacturingOrderProcessController extends Controller
                 ->update([
                     'serial_count' => DB::raw('serial_count - 1')
                 ]);
+
+                if (!$update_quantity) {
+                    return response([
+                        "errors" => [
+                            "serial_quantity" => [
+                                'This ' . $kit_serial_result->kit_list_item->ipn . ' is already assigned!'
+                            ]
+                        ],
+                        "message" => 'This ' . $kit_serial_result->kit_list_item->ipn . ' is already assigned!',
+                        "data" => []
+                    ], 422);
+                }
 
                 $received_items = DB::table('kit_list_received_items')
                 ->where('kit_list_item_id', $kit_serial_result->kit_list_item_id)
