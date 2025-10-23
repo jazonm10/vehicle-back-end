@@ -309,7 +309,7 @@ class KitListController extends Controller implements HasMiddleware
                     $mo_quantity = (int) $value["mo_quantity"];
                     $serialized = $value["track"];
                     if (in_array($serialized, ['Serialized', 'Common Item - Not Tracked'])) {
-                        for ($i = 0; $i < 50; $i++) {
+                        for ($i = 0; $i < 25; $i++) {
 
                             KitItemSerialNumber::create([
                                 'kit_list_item_id' => $res_item->id,
