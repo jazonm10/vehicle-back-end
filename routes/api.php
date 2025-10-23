@@ -208,6 +208,9 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/mo-clean', [ManufacturingOrderController::class, 'clean']);
     Route::get('/torque-clean', [TorqueToolController::class, 'clean']);
 
+    Route::post('/view-kit-serial', [ManufacturingOrderProcessController::class, 'view_kit_serial']);
+    Route::post('/view-material', [ManufacturingOrderProcessController::class, 'view_material']);
+
 use App\Http\Controllers\{
     LicenseController,
     LicenseTypeController,

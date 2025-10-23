@@ -736,4 +736,28 @@ class ManufacturingOrderProcessController extends Controller
     {
         //
     }
+
+
+
+    public function view_material(Request $request)
+    {
+        $process_id = $request->input('process_id');
+
+        return ManufacturingOrderSubProcess::where('manufacturing_order_process_id', $process_id)
+        ->with(['serial', 'torque', 'internal_part_number'])
+        ->get();
+    }
+
+    public function view_kit_serial(Request $request)
+    {
+        $ipn_number = $request->input('ipn_number');
+        $mo_id = $request->input('mo_id');
+
+        return KitItemSerialNumber::whereHas('kit_list_item', function ($query) use ($ipn_number, $mo_id) {
+            $query->where('ipn', $ipn_number);
+            $query->where('mo_id', $mo_id);
+        })
+        ->with(['kit_list_item', 'status'])
+        ->get();
+    }
 }
