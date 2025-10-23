@@ -59,6 +59,27 @@ class TorqueRecordItemSeeder extends Seeder
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
+            [
+                'name' => 'TW6',
+                'min' => 4.01,
+                'max' => 6.00,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'name' => 'TW7',
+                'min' => 4.01,
+                'max' => 6.00,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'name' => 'TW8',
+                'min' => 4.01,
+                'max' => 6.00,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
         ];
 
         DB::table('torque_tools')->insert($torqueTemplates);
