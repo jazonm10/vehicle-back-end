@@ -790,7 +790,8 @@ class ManufacturingOrderProcessController extends Controller
         $torque_name = $request->input('torque_name');
         $filter_date = $request->input('filter_date', now());
 
-        return TorqueRecord::whereDate('created_at', $filter_date)
+        return TorqueRecord::whereIN('torque_name', $torque_name)
+        ->whereDate('created_at', $filter_date)
         ->with(['items', 'torque_tool'])
         ->get();
     }
