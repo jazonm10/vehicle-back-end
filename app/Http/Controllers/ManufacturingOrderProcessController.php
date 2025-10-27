@@ -647,12 +647,12 @@ class ManufacturingOrderProcessController extends Controller
         $name = $request->input('name'); // kit serial or sub assembly serial
 
         $torque_item = TorqueRecordItem::whereHas('torque_record', function ($query) use ($name) {
-                // $query->whereDate('created_at', date('Y-m-d'))
+                $query->whereDate('created_at', now());
                 // ->where('torque_name', $name);
                 $query->where('torque_name', $name);
             })
             ->with(['torque_record'])
-            ->first();
+            ->get()->last();
 
         if (!$torque_item) {
             return response([
