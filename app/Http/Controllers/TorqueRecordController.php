@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\DB;
 
 class TorqueRecordController extends Controller
 {
-    public static function middleware () 
+    public static function middleware ()
     {
         return [
             new Middleware('auth:sanctum', except: [])
@@ -23,7 +23,7 @@ class TorqueRecordController extends Controller
     }
     /**
      * Get all torque tools
-     * 
+     *
      * @OA\Get(
      *     path="/api/torque-tools-record",
      *     summary="",
@@ -54,7 +54,7 @@ class TorqueRecordController extends Controller
     {
 
         $filter = $request->input('filter');
-        $filter_date = $request->input('filter_date');
+        $filter_date = $request->input('filter_date', now());
 
         $respond = TorqueRecord::where('torque_name', 'like', '%'.$filter.'%');
         if ($filter_date) {
@@ -77,7 +77,7 @@ class TorqueRecordController extends Controller
      */
     public function store(Request $request)
     {
-        
+
     }
 
     /**
@@ -175,8 +175,8 @@ class TorqueRecordController extends Controller
             return $torque_tools;
         }
 
-        
-        
+
+
         if ($torque_tools) {
             return response($torque_tools, 201);
         } else {
@@ -184,10 +184,10 @@ class TorqueRecordController extends Controller
         }
     }
 
-    
+
     /**
      * Get a specific torque tools record list
-     * 
+     *
      * @OA\Get(
      *     path="/api/torque-tools-record/{id}",
      *     summary="",
@@ -204,7 +204,7 @@ class TorqueRecordController extends Controller
     public function show($id)
     {
         $result = TorqueRecord::with(['items', 'torque_tool'])->find($id);
-        
+
         if (!$result) {
             return response()->json(['message' => 'Data not found'], 404);
         }

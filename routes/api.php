@@ -209,6 +209,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/torque-clean', [TorqueToolController::class, 'clean']);
 
     Route::post('/view-kit-serial', [ManufacturingOrderProcessController::class, 'view_kit_serial']);
+    Route::post('/view-torque', [ManufacturingOrderProcessController::class, 'view_torque']);
     Route::post('/view-material', [ManufacturingOrderProcessController::class, 'view_material']);
 
 use App\Http\Controllers\{
