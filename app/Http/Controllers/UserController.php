@@ -111,7 +111,8 @@ class UserController extends Controller implements HasMiddleware
         $file = $request->hasFile('file');
         if ($file) {
             $profile->addMedia($request->file('file'))
-            ->toMediaCollection('profile', 'profile');
+            ->toMediaCollection('images');
+            // ->toMediaCollection('profile', 'profile');
         }
 
         return [
@@ -154,9 +155,11 @@ class UserController extends Controller implements HasMiddleware
 
         $file = $request->hasFile('file');
         if ($file) {
-            $profile->clearMediaCollection('profile'); // Delete old image
+            $profile->clearMediaCollection('images'); // Delete old image
+            // $profile->clearMediaCollection('profile'); // Delete old image
             $profile->addMedia($request->file('file'))
-            ->toMediaCollection('profile', 'profile'); // Add new image
+            ->toMediaCollection('images');
+            // ->toMediaCollection('profile', 'profile'); // Add new image
         }
 
         return [

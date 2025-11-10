@@ -13,6 +13,13 @@ class Profile extends Model implements HasMedia
     /** @use HasFactory<\Database\Factories\ProfileFactory> */
     use HasFactory, InteractsWithMedia;
 
+    public function registerMediaCollections(): void
+    {
+        $this
+            ->addMediaCollection('images')
+            ->useDisk('dropbox');  // or rely on default disk
+    }
+
     protected $fillable = [
         'user_id',
         'first_name',

@@ -13,6 +13,13 @@ class ProductSegmentStation extends Model implements HasMedia
     /** @use HasFactory<\Database\Factories\ProductSegmentStationFactory> */
     use HasFactory, InteractsWithMedia;
 
+    public function registerMediaCollections(): void
+    {
+        $this
+            ->addMediaCollection('product-template')
+            ->useDisk('dropbox');  // or rely on default disk
+    }
+
     protected $fillable = [
         'sequence_number',
         'product_segment_id',

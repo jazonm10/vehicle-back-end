@@ -16,6 +16,7 @@
         "laravel/telescope": "^5.6",
         "laravel/tinker": "^2.10.1",
         "owen-it/laravel-auditing": "^14.0",
+        "spatie/flysystem-dropbox": "^3.0",
         "spatie/laravel-health": "^1.32",
         "spatie/laravel-medialibrary": "^11.12",
         "spatie/laravel-permission": "^6.16",

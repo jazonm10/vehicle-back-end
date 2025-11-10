@@ -77,8 +77,10 @@ class ProductSegmentStationController extends Controller
 
         $file = $request->hasFile('file');
         if ($file) {
+            // $result->addMedia($request->file('file'))
+            // ->toMediaCollection('product-station', 'product-station');
             $result->addMedia($request->file('file'))
-            ->toMediaCollection('product-station', 'product-station');
+            ->toMediaCollection('product-template');
         }
 
         if ($result) {
@@ -121,9 +123,12 @@ class ProductSegmentStationController extends Controller
 
         $file = $request->hasFile('file');
         if ($file) {
-            $result->clearMediaCollection('product-station'); // Delete old image
+            // $result->clearMediaCollection('product-station'); // Delete old image
+            // $result->addMedia($request->file('file'))
+            // ->toMediaCollection('product-station', 'product-station'); // Add new image
+            $result->clearMediaCollection('product-template'); // Delete old image
             $result->addMedia($request->file('file'))
-            ->toMediaCollection('product-station', 'product-station'); // Add new image
+            ->toMediaCollection('product-template');
         }
 
         if ($result) {

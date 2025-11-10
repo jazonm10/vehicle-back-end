@@ -234,3 +234,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
 
 Route::post('/employee-access', [EmployeeController::class, 'employee_access'])->middleware(['throttle:5,1']);
+
+
+Route::get('/dropbox/auth', [DropboxController::class, 'redirectToDropbox']);
+Route::get('/dropbox/callback', [DropboxController::class, 'handleDropboxCallback']);

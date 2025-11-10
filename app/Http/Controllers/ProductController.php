@@ -208,7 +208,7 @@ class ProductController extends Controller implements HasMiddleware
                 $newStation->product_segment_id = $newSegment->id; // link to new order
                 $newStation->save();
 
-                foreach ($station->getMedia('product-station') as $media) {
+                foreach ($station->getMedia('product-template') as $media) {
                     $media->copy($newStation, $media->collection_name);
                 }
 
