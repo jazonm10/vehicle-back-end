@@ -19,7 +19,8 @@ class ManufacturingOrderProcess extends Model
         'operator_completed',
         'is_quality',
         'quality_validated',
-        'cycle_time'
+        'cycle_time',
+        'is_hold'
     ];
 
     public function status()

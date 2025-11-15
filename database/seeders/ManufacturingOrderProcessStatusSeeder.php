@@ -22,6 +22,7 @@ class ManufacturingOrderProcessStatusSeeder extends Seeder
             ['name' => 'Completed',  'color' => '#10B981'], // green-500
             ['name' => 'Pause',      'color' => '#6B7280'], // gray-500
             ['name' => 'Cancelled',  'color' => '#EF4444'], // red-500
+            ['name' => 'On Hold',    'color' => '#EF4444'], // red-500
         ];
 
         foreach ($status as $key=>$value) {

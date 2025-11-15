@@ -27,8 +27,6 @@ class CreateManufacturingOrder implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
-    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
-
     protected $requestData;
 
     public function __construct(array $requestData)

@@ -91,6 +91,7 @@ class ManufacturingOrderProcessController extends Controller
     public function process(Request $request)
     {
         $status = $request->input('status', 'START_TIME');
+        $is_hold = $request->input('is_hold');
         $process_id = $request->input('process_id');
         $remarks = $request->input('remarks', 'No Remarks');
         $employee_rfid = $request->input('employee_rfid');
@@ -141,64 +142,123 @@ class ManufacturingOrderProcessController extends Controller
             ->where('id', '<', $process_id)
             ->where('is_quality', 1)
             ->orderByDesc('id')
-            ->first();
+            ->first(); // look previous process if qc inspection
 
             if ($check_point) {
                 if (!$check_point->quality_validated) {
                     return response([
                         "errors" => [
                             "check_point" => [
-                                $check_point->name . " required for quality inspection!"
+                                $check_point->name . " is still processing!"
                             ]
                         ],
-                        "message" => "please wait for " . $check_point->name . " required for quality inspection!",
+                        "message" => "please wait for " . $check_point->name . " is still processing!",
                         "data" => $check_point
                     ], 422);
+                } else {
+
+                    $check_operator = ManufacturingOrderProcess::where('manufacturing_order_station_id', $process->manufacturing_order_station_id)
+                    ->where('id', '<', $process_id)
+                    ->where('is_quality', '!=', 1)
+                    ->orderByDesc('id')
+                    ->first(); // look previous process if qc inspection
+
+                    if ($check_operator) {
+                        if (!$check_operator->operator_completed) {
+                            return response([
+                                "errors" => [
+                                    "process_name" => [
+                                        $check_operator->name . " is not completed!"
+                                    ]
+                                ],
+                                "message" => $check_operator->name . " is not completed!"
+                            ], 422);
+                        }
+                    }
+                }
+            } else {
+                $check_operator = ManufacturingOrderProcess::where('manufacturing_order_station_id', $process->manufacturing_order_station_id)
+                ->where('id', '<', $process_id)
+                ->orderByDesc('id')
+                ->first(); // look previous process if qc inspection
+
+                if ($check_operator) {
+                    if (!$check_operator->operator_completed) {
+                        return response([
+                            "errors" => [
+                                "process_name" => [
+                                    $check_operator->name . " is not completed!"
+                                ]
+                            ],
+                            "message" => $check_operator->name . " is not completed!"
+                        ], 422);
+                    }
                 }
             }
         }
 
+        // if ($type_id == 2) {
+
+        //     if (!$process->operator_completed) {
+        //         return response([
+        //             "errors" => [
+        //                 "process_name" => [
+        //                     $process->name . " is not completed by operator!"
+        //                 ]
+        //             ],
+        //             "message" => $process->name . " is not completed by operator!"
+        //         ], 422);
+        //     }
+
+        //     if ($process->quality_validated) {
+        //         return response([
+        //             "errors" => [
+        //                 "process_name" => [
+        //                     $process->name . " is already validated!"
+        //                 ]
+        //             ],
+        //             "message" => $process->name . " is already validated!"
+        //         ], 422);
+        //     }
+
+        //     $check_point = ManufacturingOrderProcess::where('manufacturing_order_station_id', $process->manufacturing_order_station_id)
+        //     ->where('id', $process_id)
+        //     // ->where('manufacturing_order_process_status_id', $process_id)
+        //     ->where('is_quality', 1)
+        //     ->orderByDesc('id')
+        //     ->first();
+
+        //     if (!$check_point) {
+        //         return response([
+        //             "errors" => [
+        //                 "quality_inspection" => [
+        //                     "this is not required for quality inspection!"
+        //                 ]
+        //             ],
+        //             "message" => "this is not required for quality inspection!",
+        //             "data" => []
+        //         ], 422);
+        //     }
+        // }
+
         if ($type_id == 2) {
 
-            if (!$process->operator_completed) {
-                return response([
-                    "errors" => [
-                        "process_name" => [
-                            $process->name . " is not completed by operator!"
-                        ]
-                    ],
-                    "message" => $process->name . " is not completed by operator!"
-                ], 422);
-            }
+            if (!$process->is_quality) {
+                $checkIfExist = ManufacturingOrderProcessDuration::where('manufacturing_order_process_id', $process_id)
+                    ->where('manufacturing_order_process_type_id', 1)
+                    ->orderByDesc('id')
+                    ->first();
 
-            if ($process->quality_validated) {
-                return response([
-                    "errors" => [
-                        "process_name" => [
-                            $process->name . " is already validated!"
-                        ]
-                    ],
-                    "message" => $process->name . " is already validated!"
-                ], 422);
-            }
-
-            $check_point = ManufacturingOrderProcess::where('manufacturing_order_station_id', $process->manufacturing_order_station_id)
-            ->where('id', $process_id)
-            // ->where('manufacturing_order_process_status_id', $process_id)
-            ->where('is_quality', 1)
-            ->orderByDesc('id')
-            ->first();
-
-            if (!$check_point) {
-                return response([
-                    "errors" => [
-                        "quality_inspection" => [
-                            "this is not required for quality inspection!"
-                        ]
-                    ],
-                    "message" => "this is not required for quality inspection!",
-                    "data" => []
-                ], 422);
+                if (!$checkIfExist) {
+                    return response([
+                        "errors" => [
+                            "process_name" => [
+                                $process->name . " is not start by operator!"
+                            ]
+                        ],
+                        "message" => $process->name . " is not start by operator!"
+                    ], 422);
+                }
             }
         }
 
@@ -216,6 +276,7 @@ class ManufacturingOrderProcessController extends Controller
         // }
 
         $latest = ManufacturingOrderProcessDuration::where('manufacturing_order_process_id', $process_id)
+        ->where('manufacturing_order_process_type_id', $type_id)
         ->orderByDesc('id')
         ->first();
 
@@ -227,19 +288,44 @@ class ManufacturingOrderProcessController extends Controller
                     'start_time' => now(),
                     'manufacturing_order_process_type_id' => $type_id
                 ]);
-            } elseif ($latest->end_time) {
+
                 if ($type_id == 1) {
+                    if ($process->is_hold) {
+                        $process->update([
+                            'is_hold' => 0
+                        ]);
+                    }
+                }
+            } elseif ($latest->end_time) {
+                if ($is_hold) {
+                    ManufacturingOrderProcessDuration::create([
+                        'manufacturing_order_process_id' => $process_id,
+                        'manufacturing_order_process_status_id' => 6,
+                        'start_time' => now(),
+                        'end_time' => now(),
+                        'manufacturing_order_process_type_id' => 2
+                    ]);
                     $process->update([
+                        'is_hold' => 1
+                    ]);
+
+                    return ManufacturingOrderProcess::where('id', $process_id)
+                    ->with(['status', 'duration'])
+                    ->first();
+                } else {
+                    if ($type_id == 1) {
+                        $process->update([
+                            'manufacturing_order_process_status_id' => 2,
+                            'operator_completed' => false
+                        ]);
+                    }
+                    ManufacturingOrderProcessDuration::create([
+                        'manufacturing_order_process_id' => $process_id,
                         'manufacturing_order_process_status_id' => 2,
-                        'operator_completed' => false
+                        'start_time' => now(),
+                        'manufacturing_order_process_type_id' => $type_id
                     ]);
                 }
-                ManufacturingOrderProcessDuration::create([
-                    'manufacturing_order_process_id' => $process_id,
-                    'manufacturing_order_process_status_id' => 2,
-                    'start_time' => now(),
-                    'manufacturing_order_process_type_id' => $type_id
-                ]);
             }
 
             if ($type_id == 1) {

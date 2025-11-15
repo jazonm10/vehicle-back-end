@@ -22,6 +22,7 @@ return new class extends Migration
             $table->boolean('is_quality')->default(true);
             $table->boolean('quality_validated')->default(false);
             $table->string('cycle_time')->nullable();
+            $table->boolean('is_hold')->default(false);
             $table->timestamps();
         });
     }
