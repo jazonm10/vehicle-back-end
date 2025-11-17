@@ -126,40 +126,63 @@ class ManufacturingOrderProcessController extends Controller
         }
 
         if ($type_id == 1) {
-
-            if ($process->operator_completed) {
-                return response([
-                    "errors" => [
-                        "process_name" => [
-                            $process->name . " is already completed!"
-                        ]
-                    ],
-                    "message" => $process->name . " is already completed!"
-                ], 422);
-            }
-
-            $check_point = ManufacturingOrderProcess::where('manufacturing_order_station_id', $process->manufacturing_order_station_id)
-            ->where('id', '<', $process_id)
-            ->where('is_quality', 1)
-            ->orderByDesc('id')
-            ->first(); // look previous process if qc inspection
-
-            if ($check_point) {
-                if (!$check_point->quality_validated) {
+            if ($process->is_hold) {
+                $process->update([
+                    'is_hold' => 0
+                ]);
+            } else {
+                if ($process->operator_completed) {
                     return response([
                         "errors" => [
-                            "check_point" => [
-                                $check_point->name . " is still processing!"
+                            "process_name" => [
+                                $process->name . " is already completed!"
                             ]
                         ],
-                        "message" => "please wait for " . $check_point->name . " is still processing!",
-                        "data" => $check_point
+                        "message" => $process->name . " is already completed!"
                     ], 422);
-                } else {
+                }
 
+                $check_point = ManufacturingOrderProcess::where('manufacturing_order_station_id', $process->manufacturing_order_station_id)
+                ->where('id', '<', $process_id)
+                ->where('is_quality', 1)
+                ->orderByDesc('id')
+                ->first(); // look previous process if qc inspection
+
+                if ($check_point) {
+                    if (!$check_point->quality_validated) {
+                        return response([
+                            "errors" => [
+                                "check_point" => [
+                                    $check_point->name . " is still processing!"
+                                ]
+                            ],
+                            "message" => "please wait for " . $check_point->name . " is still processing!",
+                            "data" => $check_point
+                        ], 422);
+                    } else {
+
+                        $check_operator = ManufacturingOrderProcess::where('manufacturing_order_station_id', $process->manufacturing_order_station_id)
+                        ->where('id', '<', $process_id)
+                        ->where('is_quality', '!=', 1)
+                        ->orderByDesc('id')
+                        ->first(); // look previous process if qc inspection
+
+                        if ($check_operator) {
+                            if (!$check_operator->operator_completed) {
+                                return response([
+                                    "errors" => [
+                                        "process_name" => [
+                                            $check_operator->name . " is not completed!"
+                                        ]
+                                    ],
+                                    "message" => $check_operator->name . " is not completed!"
+                                ], 422);
+                            }
+                        }
+                    }
+                } else {
                     $check_operator = ManufacturingOrderProcess::where('manufacturing_order_station_id', $process->manufacturing_order_station_id)
                     ->where('id', '<', $process_id)
-                    ->where('is_quality', '!=', 1)
                     ->orderByDesc('id')
                     ->first(); // look previous process if qc inspection
 
@@ -174,24 +197,6 @@ class ManufacturingOrderProcessController extends Controller
                                 "message" => $check_operator->name . " is not completed!"
                             ], 422);
                         }
-                    }
-                }
-            } else {
-                $check_operator = ManufacturingOrderProcess::where('manufacturing_order_station_id', $process->manufacturing_order_station_id)
-                ->where('id', '<', $process_id)
-                ->orderByDesc('id')
-                ->first(); // look previous process if qc inspection
-
-                if ($check_operator) {
-                    if (!$check_operator->operator_completed) {
-                        return response([
-                            "errors" => [
-                                "process_name" => [
-                                    $check_operator->name . " is not completed!"
-                                ]
-                            ],
-                            "message" => $check_operator->name . " is not completed!"
-                        ], 422);
                     }
                 }
             }
@@ -243,6 +248,24 @@ class ManufacturingOrderProcessController extends Controller
 
         if ($type_id == 2) {
 
+            if ($is_hold) {
+                ManufacturingOrderProcessDuration::create([
+                    'manufacturing_order_process_id' => $process_id,
+                    'manufacturing_order_process_status_id' => 6,
+                    'start_time' => now(),
+                    'end_time' => now(),
+                    'manufacturing_order_process_type_id' => 2
+                ]);
+                $process->update([
+                    'is_hold' => 1,
+                    'manufacturing_order_process_status_id' => 6
+                ]);
+
+                return ManufacturingOrderProcess::where('id', $process_id)
+                ->with(['status', 'duration'])
+                ->first();
+            }
+
             if (!$process->is_quality) {
                 $checkIfExist = ManufacturingOrderProcessDuration::where('manufacturing_order_process_id', $process_id)
                     ->where('manufacturing_order_process_type_id', 1)
@@ -264,17 +287,6 @@ class ManufacturingOrderProcessController extends Controller
 
         $station = $process->station;
 
-        // if ($process->operator_completed) {
-        //     return response([
-        //         "errors" => [
-        //             "process_name" => [
-        //                 $process->name . " is already completed!"
-        //             ]
-        //         ],
-        //         "message" => $process->name . " is already completed!"
-        //     ], 422);
-        // }
-
         $latest = ManufacturingOrderProcessDuration::where('manufacturing_order_process_id', $process_id)
         ->where('manufacturing_order_process_type_id', $type_id)
         ->orderByDesc('id')
@@ -288,44 +300,19 @@ class ManufacturingOrderProcessController extends Controller
                     'start_time' => now(),
                     'manufacturing_order_process_type_id' => $type_id
                 ]);
-
-                if ($type_id == 1) {
-                    if ($process->is_hold) {
-                        $process->update([
-                            'is_hold' => 0
-                        ]);
-                    }
-                }
             } elseif ($latest->end_time) {
-                if ($is_hold) {
-                    ManufacturingOrderProcessDuration::create([
-                        'manufacturing_order_process_id' => $process_id,
-                        'manufacturing_order_process_status_id' => 6,
-                        'start_time' => now(),
-                        'end_time' => now(),
-                        'manufacturing_order_process_type_id' => 2
-                    ]);
+                if ($type_id == 1) {
                     $process->update([
-                        'is_hold' => 1
-                    ]);
-
-                    return ManufacturingOrderProcess::where('id', $process_id)
-                    ->with(['status', 'duration'])
-                    ->first();
-                } else {
-                    if ($type_id == 1) {
-                        $process->update([
-                            'manufacturing_order_process_status_id' => 2,
-                            'operator_completed' => false
-                        ]);
-                    }
-                    ManufacturingOrderProcessDuration::create([
-                        'manufacturing_order_process_id' => $process_id,
                         'manufacturing_order_process_status_id' => 2,
-                        'start_time' => now(),
-                        'manufacturing_order_process_type_id' => $type_id
+                        'operator_completed' => false
                     ]);
                 }
+                ManufacturingOrderProcessDuration::create([
+                    'manufacturing_order_process_id' => $process_id,
+                    'manufacturing_order_process_status_id' => 2,
+                    'start_time' => now(),
+                    'manufacturing_order_process_type_id' => $type_id
+                ]);
             }
 
             if ($type_id == 1) {
