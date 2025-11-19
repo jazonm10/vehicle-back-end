@@ -226,6 +226,20 @@ class ManufacturingOrderController extends Controller implements HasMiddleware
         $sequence_number = $request->input('sequence_number');
         $filter = $request->input('filter');
 
+
+        $per_row = $request->input('per_row');
+
+        if ($per_row) {
+            return ManufacturingOrderStation::where('mo_id', $mo_id)
+                ->where('serial_number', 'like', '%'.$filter.'%')
+                ->where('sequence_number', $sequence_number)
+                ->where('manufacturing_order_segment_sequence_number', 1)
+                ->with(['status', 'process', 'product_station'])
+                // ->orderBy('sequence_number')
+                ->paginate($request->input('per_row'));
+        }
+
+
         return ManufacturingOrderStation::where('mo_id', $mo_id)
             ->where('serial_number', 'like', '%'.$filter.'%')
             ->where('sequence_number', $sequence_number)
