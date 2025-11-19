@@ -202,50 +202,6 @@ class ManufacturingOrderProcessController extends Controller
             }
         }
 
-        // if ($type_id == 2) {
-
-        //     if (!$process->operator_completed) {
-        //         return response([
-        //             "errors" => [
-        //                 "process_name" => [
-        //                     $process->name . " is not completed by operator!"
-        //                 ]
-        //             ],
-        //             "message" => $process->name . " is not completed by operator!"
-        //         ], 422);
-        //     }
-
-        //     if ($process->quality_validated) {
-        //         return response([
-        //             "errors" => [
-        //                 "process_name" => [
-        //                     $process->name . " is already validated!"
-        //                 ]
-        //             ],
-        //             "message" => $process->name . " is already validated!"
-        //         ], 422);
-        //     }
-
-        //     $check_point = ManufacturingOrderProcess::where('manufacturing_order_station_id', $process->manufacturing_order_station_id)
-        //     ->where('id', $process_id)
-        //     // ->where('manufacturing_order_process_status_id', $process_id)
-        //     ->where('is_quality', 1)
-        //     ->orderByDesc('id')
-        //     ->first();
-
-        //     if (!$check_point) {
-        //         return response([
-        //             "errors" => [
-        //                 "quality_inspection" => [
-        //                     "this is not required for quality inspection!"
-        //                 ]
-        //             ],
-        //             "message" => "this is not required for quality inspection!",
-        //             "data" => []
-        //         ], 422);
-        //     }
-        // }
-
         if ($type_id == 2) {
 
             if ($is_hold) {
@@ -351,6 +307,17 @@ class ManufacturingOrderProcessController extends Controller
         }
 
         if ($status == 'END_TIME') {
+            // return $latest->manufacturing_order_process_status_id;
+            if ($latest->manufacturing_order_process_status_id == 4) {
+                return response([
+                    "errors" => [
+                        "process_name" => [
+                            'You cannot stop this process: [' . $process->name . "], please refresh or scan again!"
+                        ]
+                    ],
+                    "message" => 'You cannot stop this process: [' . $process->name . "], please refresh or scan again!"
+                ], 422);
+            }
 
             if ($process->manufacturing_order_process_status_id == 4) {
                 ManufacturingOrderProcessDuration::create([
