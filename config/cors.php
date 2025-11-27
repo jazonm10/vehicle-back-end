@@ -17,7 +17,7 @@ return [
 
     'paths' => ['api/*', 'drive/*', '*'],
     'allowed_methods' => ['*'],
-    'allowed_origins' => ['http://localhost:9000'],
+    'allowed_origins' => ['http://localhost:9000', 'file://'],
     'allowed_headers' => ['*'],
     'exposed_headers' => ['Content-Disposition'],
     'supports_credentials' => true,

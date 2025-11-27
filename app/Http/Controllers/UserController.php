@@ -167,6 +167,16 @@ class UserController extends Controller implements HasMiddleware
         ];
     }
 
+    public function user_profile(Request $request)
+    {
+        // Get authenticated user via Sanctum
+        $user = $request->user(); // or Auth::user()
+
+        return User::where('id', $user->id)
+            ->with(['permissions', 'settings', 'profile', 'employee'])
+            ->first(); // use first() since it's a single record
+    }
+
     /**
      * Remove the specified resource from storage.
      */

@@ -78,6 +78,10 @@ Route::prefix('user-role')->middleware(['auth:sanctum'])->group(function () {
     Route::get('/', [UserController::class, 'role']);
 });
 
+Route::prefix('user-profile')->middleware(['auth:sanctum'])->group(function () {
+    Route::get('/', [UserController::class, 'user_profile']);
+});
+
 Route::prefix('user-permission')->middleware(['auth:sanctum'])->group(function () {
     Route::put('/{user}', [UserController::class, 'manage_permission']);
 });

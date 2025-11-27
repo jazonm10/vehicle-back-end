@@ -51,7 +51,7 @@ class AuthController extends Controller
 
     /**
      * Athenticate user
-     * 
+     *
      * @OA\Post(
      *     path="/api/login",
      *     summary="Authenticate user and return token",
@@ -85,7 +85,7 @@ class AuthController extends Controller
         $field = filter_var($login, FILTER_VALIDATE_EMAIL) ? 'email' : 'name';
 
         $user = User::where($field, $login)
-        ->with(['permissions', 'settings', 'profile'])
+        ->with(['permissions', 'settings', 'profile', 'employee'])
         ->first();
 
         if (!$user || !Hash::check($request->password, $user->password)) {
@@ -106,7 +106,7 @@ class AuthController extends Controller
 
     public function login_production(Request $request)
     {
-        
+
         $request->validate([
             'rfid_no' => ['required', 'exists:users']
         ]);
