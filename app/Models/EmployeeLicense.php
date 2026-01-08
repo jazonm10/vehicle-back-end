@@ -41,4 +41,10 @@ class EmployeeLicense extends Model
         return $this->belongsTo(License::class, 'license_id')
         ->with(['license_type']);
     }
+
+    public function logs()
+    {
+        return $this->hasMany(EmployeeLicenseLog::class, 'employee_license_id')
+        ->with(['status']);
+    }
 }

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\EmployeeLicense;
+use App\Models\EmployeeLicenseLog;
 
 use Illuminate\Http\Request;
 
@@ -39,7 +40,7 @@ class EmployeeLicenseController extends Controller
         $respond->orWhereHas('license', function ($query) use ($filter) {
             $query->where('code', 'like', '%'.$filter.'%');
         });
-        return $respond->with(['employee', 'product', 'license'])
+        return $respond->with(['employee', 'product', 'license', 'logs'])
         ->paginate($request->input('per_row'));
     }
 
@@ -99,6 +100,17 @@ class EmployeeLicenseController extends Controller
         ->where('license_id', $request->license_id)
         ->where('license_code', $request->license_code)
         ->where('product_id', $request->product_id)
+        // ->whereDate('expiry_date', '>=', Carbon::now()->format('Y-m-d'))
+        ->orderBy('id', 'desc')
+        ->first();
+    }
+
+    public function check_if_expired($request)
+    {
+        return EmployeeLicense::where('employee_id', $request->employee_id)
+        ->where('license_id', $request->license_id)
+        ->where('license_code', $request->license_code)
+        ->where('product_id', $request->product_id)
         ->whereDate('expiry_date', '>=', Carbon::now()->format('Y-m-d'))
         ->orderBy('id', 'desc')
         ->first();
@@ -118,13 +130,21 @@ class EmployeeLicenseController extends Controller
         ]);
         $check = $this->check_if_exist($request);
         if ($check) {
+            // return response([
+            //     "errors" => [
+            //         "expiry_date" => [
+            //             'License still active. Expiry date: ' . Carbon::parse($check->expiry_date)->format('Y-m-d')
+            //         ]
+            //     ],
+            //     "message" => 'License still active. Expiry date: ' . Carbon::parse($check->expiry_date)->format('Y-m-d')
+            // ], 422);
             return response([
                 "errors" => [
-                    "expiry_date" => [
-                        'License still active. Expiry date: ' . Carbon::parse($check->expiry_date)->format('Y-m-d')
-                    ]
+                    // "expiry_date" => [
+                    //     'You already have this product license!'
+                    // ]
                 ],
-                "message" => 'License still active. Expiry date: ' . Carbon::parse($check->expiry_date)->format('Y-m-d')
+                "message" => 'You already own a license for this product.'
             ], 422);
         }
 
@@ -135,12 +155,50 @@ class EmployeeLicenseController extends Controller
         $items['approved'] = 1;
         $items['is_active'] = 1;
 
-        $employee = EmployeeLicense::create($items);
+        $employee_license = EmployeeLicense::create($items);
 
-        if ($employee) {
-            return response($employee, 201);
+        EmployeeLicenseLog::create([
+            'employee_license_id' => $employee_license->id,
+            'employee_license_status_id' => 1,
+            'approved_date' => $request->approved_date,
+            'expiry_date' => $request->expiry_date,
+            'remarks' => 'CREATED'
+        ]);
+
+        if ($employee_license) {
+            return response($employee_license, 201);
         } else {
             return response('Their seems to be a problem, with the request.', 500);
+        }
+    }
+
+    public function renew_license(Request $request)
+    {
+        $result = EmployeeLicense::where('id', $request->id)
+            ->first();
+
+        if ($result) {
+            $result->update([
+                'expiry_date' => $request->expiry_date
+            ]);
+            EmployeeLicenseLog::create([
+                'employee_license_id' => $request->id,
+                'employee_license_status_id' => 2,
+                'approved_date' => $request->approved_date,
+                'renew_date' => $request->renew_date,
+                'expiry_date' => $request->expiry_date,
+                'remarks' => 'RENEW'
+            ]);
+            return response($result, 201);
+        } else {
+            return response([
+                "errors" => [
+                    // "expiry_date" => [
+                    //     'You already have this product license!'
+                    // ]
+                ],
+                "message" => 'Please contact administrator.'
+            ], 422);
         }
     }
 

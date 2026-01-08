@@ -234,6 +234,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
 
     Route::post('/generate-licenses', [EmployeeLicenseController::class, 'generate_license']);
+    Route::post('/renew-licenses', [EmployeeLicenseController::class, 'renew_license']);
 });
 
 
