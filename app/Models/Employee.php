@@ -30,7 +30,7 @@ class Employee extends Model
     public function licenses()
     {
         return $this->hasMany(EmployeeLicense::class)
-        ->with(['license']);
+        ->with(['license', 'logs']);
     }
 
 }
