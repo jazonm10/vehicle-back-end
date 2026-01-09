@@ -161,6 +161,7 @@ class EmployeeLicenseController extends Controller
             'employee_license_id' => $employee_license->id,
             'employee_license_status_id' => 1,
             'approved_date' => $request->approved_date,
+            'renew_date' => Carbon::now(),
             'expiry_date' => $request->expiry_date,
             'remarks' => 'CREATED'
         ]);
