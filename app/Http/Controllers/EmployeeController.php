@@ -156,10 +156,33 @@ class EmployeeController extends Controller
      */
     public function update(Request $request, Employee $employee)
     {
-        $result = Employee::find($license->id);
-        $result->update($request->all());
-        if ($result) {
-            return response($result, 201);
+        $data = $request->all();
+
+        $employee_result = Employee::find($employee->id);
+        $employee_result->update([
+            'employee_id_no' => $data['employee_id_no'],
+            'department_id' => $data['department_id']
+        ]);
+
+        $user = User::find($employee_result->user_id);
+        $user->update([
+            'rfid_no' => $data['rfid_no']
+        ]);
+
+        $profile = Profile::where('user_id', $user->id)->first();
+        $profile->update([
+            'first_name' => $data['first_name'],
+            'middle_name' => $data['middle_name'],
+            'last_name' => $data['last_name'],
+            'gender' => $data['gender'],
+            'birth_date' => $data['birth_date'],
+            'contact_number' => $data['contact_number']
+            // 'permanent_address' => $data['permanent_address'],
+            // 'present_address' => $data['present_address']
+        ]);
+
+        if ($employee_result) {
+            return response($employee_result, 201);
         } else {
             return response('Their seems to be a problem, with the request.', 500);
         }
