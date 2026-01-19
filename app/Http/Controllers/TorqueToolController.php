@@ -15,7 +15,7 @@ use Illuminate\Http\Request;
 class TorqueToolController extends Controller
 {
 
-    public static function middleware () 
+    public static function middleware ()
     {
         return [
             new Middleware('auth:sanctum', except: ['clean'])
@@ -24,7 +24,7 @@ class TorqueToolController extends Controller
 
     /**
      * Get all torque tools
-     * 
+     *
      * @OA\Get(
      *     path="/api/torque-tools",
      *     summary="",
@@ -44,6 +44,13 @@ class TorqueToolController extends Controller
 
         $filter = $request->input('filter');
         $respond = TorqueTool::where('name', 'like', '%'.$filter.'%');
+
+        $name = $request->input('name');
+
+        if ($name) {
+            $respond->where('name', $name);
+        }
+
         return $respond->paginate($request->input('per_row'));
     }
 
@@ -96,7 +103,7 @@ class TorqueToolController extends Controller
 
         $result = new TorqueTool($request->all());
         $result->save();
-        
+
         if ($result) {
             return response($result, 201);
         } else {
@@ -114,7 +121,7 @@ class TorqueToolController extends Controller
 
     /**
      * Get a specific torque tools list
-     * 
+     *
      * @OA\Get(
      *     path="/api/torque-tools/{id}",
      *     summary="",
@@ -131,7 +138,7 @@ class TorqueToolController extends Controller
     public function show(TorqueTool $torqueTool)
     {
         $result = TorqueTool::find($torqueTool->id);
-        
+
         if (!$result) {
             return response()->json(['message' => 'Data not found'], 404);
         }
@@ -142,7 +149,7 @@ class TorqueToolController extends Controller
         //
     }
 
-    
+
 
     /**
      * @OA\Put(
