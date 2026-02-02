@@ -19,6 +19,16 @@ class ManufacturingOrderProcessDuration extends Model
         'manage_user_stop'
     ];
 
+    public function start_by()
+    {
+        return $this->hasOne('App\Models\User', 'id', 'manage_user_start')->with(['profile']);
+    }
+
+    public function stop_by()
+    {
+        return $this->hasOne('App\Models\User', 'id', 'manage_user_stop')->with(['profile']);
+    }
+
     public function status()
     {
         return $this->hasOne('App\Models\ManufacturingOrderProcessStatus', 'id', 'manufacturing_order_process_status_id');

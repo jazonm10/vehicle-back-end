@@ -192,8 +192,7 @@ Route::middleware('auth:sanctum')->group(function () {
     });
 
     Route::post('/view-sub-assembly', [ManufacturingOrderController::class, 'view_sub_assembly']);
-});
-    // start test
+
     Route::post('/scan-mo', [ManufacturingOrderController::class, 'scan']);
     Route::post('/scan-serial', [ManufacturingOrderStationController::class, 'scan']);
 
@@ -207,6 +206,21 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/material-assign-torque', [ManufacturingOrderProcessController::class, 'material_assign_torque']);
     Route::post('/material-assign-chemical', [ManufacturingOrderProcessController::class, 'material_assign_chemical']);
     Route::post('/check-list', [ManufacturingOrderProcessController::class, 'check_list']);
+});
+    // start test
+    // Route::post('/scan-mo', [ManufacturingOrderController::class, 'scan']);
+    // Route::post('/scan-serial', [ManufacturingOrderStationController::class, 'scan']);
+
+    // Route::post('/scan-torque', [TorqueRecordController::class, 'scan']);
+
+    // Route::post('/scan', [ManufacturingOrderProcessController::class, 'scan']);
+    // Route::post('/view-sub-process', [ManufacturingOrderProcessController::class, 'view_sub_process']);
+    // Route::post('/view-check-list', [ManufacturingOrderProcessController::class, 'view_check_list']);
+    // Route::post('/process', [ManufacturingOrderProcessController::class, 'process']);
+    // Route::post('/material-assign-serial', [ManufacturingOrderProcessController::class, 'material_assign_serial']);
+    // Route::post('/material-assign-torque', [ManufacturingOrderProcessController::class, 'material_assign_torque']);
+    // Route::post('/material-assign-chemical', [ManufacturingOrderProcessController::class, 'material_assign_chemical']);
+    // Route::post('/check-list', [ManufacturingOrderProcessController::class, 'check_list']);
     // end test
 
     Route::get('/mo-clean', [ManufacturingOrderController::class, 'clean']);

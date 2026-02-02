@@ -42,6 +42,8 @@ class User extends Authenticatable
         'remember_token',
     ];
 
+    protected $appends = ['full_name'];
+
     public function settings()
     {
         return $this->hasOne('App\Models\UserSetting', 'user_id', 'id');
@@ -51,6 +53,17 @@ class User extends Authenticatable
     {
         return $this->hasOne('App\Models\Profile', 'user_id', 'id')
         ->with(['media']);
+    }
+
+    public function getFullNameAttribute(): ?string
+    {
+        if (!$this->profile) {
+            return null;
+        }
+
+        return trim(
+            "{$this->profile->first_name} {$this->profile->last_name}"
+        );
     }
 
     public function employee()

@@ -19,6 +19,8 @@ use Illuminate\Support\Facades\DB;
 
 use Illuminate\Http\Request;
 
+use Carbon\Carbon;
+
 class ManufacturingOrderProcessController extends Controller
 {
     /**
@@ -72,6 +74,7 @@ class ManufacturingOrderProcessController extends Controller
 
     public function scan(Request $request)
     {
+        $check_license = $request->input('check_license');
 
         $sequence_number = $request->input('sequence_number');
         $serial_number = $request->input('serial_number');
@@ -81,15 +84,50 @@ class ManufacturingOrderProcessController extends Controller
         //     'sequence_number' => $sequence_number
         // ];
 
+        if ($check_license) {
+            $station = ManufacturingOrderStation::where('serial_number', $serial_number)
+            ->when($sequence_number, fn($q) => $q->where('sequence_number', $sequence_number))
+            ->with(['process', 'license', 'duration'])
+            ->orderByDesc('id')
+            ->get();
+
+            $licenses = auth()->user()?->employee?->licenses;
+
+            foreach ($licenses as $index => $license) {
+                if ($station[0]['license']['id'] == $license['license_id']) {
+                    $expiryDate = Carbon::parse($license['expiry_date']);
+
+                    if ($expiryDate->isFuture()) {
+                        // ✅ License is valid
+                        return $station;
+                    }
+                }
+            }
+
+            // ❌ License is expired
+            return response([
+                "errors" => [
+                    "status" => [
+                        "License is expired"
+                    ]
+                ],
+                "message" => "License is expired"
+            ], 422);
+        }
+
         return ManufacturingOrderStation::where('serial_number', $serial_number)
-        ->when($sequence_number, fn($q) => $q->where('sequence_number', $sequence_number))
-        ->with(['process', 'license', 'duration'])
-        ->orderByDesc('id')
-        ->get();
+            ->when($sequence_number, fn($q) => $q->where('sequence_number', $sequence_number))
+            ->with(['process', 'license', 'duration'])
+            ->orderByDesc('id')
+            ->get();
+
+
+        // return $station;
     }
 
     public function process(Request $request)
     {
+
         $status = $request->input('status', 'START_TIME');
         $is_hold = $request->input('is_hold');
         $process_id = $request->input('process_id');
@@ -248,13 +286,16 @@ class ManufacturingOrderProcessController extends Controller
         ->orderByDesc('id')
         ->first();
 
+        $userId = auth()->id();
+
         if ($status == 'START_TIME') {
             if (!$latest) {
                 ManufacturingOrderProcessDuration::create([
                     'manufacturing_order_process_id' => $process_id,
                     'manufacturing_order_process_status_id' => 2,
                     'start_time' => now(),
-                    'manufacturing_order_process_type_id' => $type_id
+                    'manufacturing_order_process_type_id' => $type_id,
+                    'manage_user_start' => $userId
                 ]);
             } elseif ($latest->end_time) {
                 if ($type_id == 1) {
@@ -267,7 +308,8 @@ class ManufacturingOrderProcessController extends Controller
                     'manufacturing_order_process_id' => $process_id,
                     'manufacturing_order_process_status_id' => 2,
                     'start_time' => now(),
-                    'manufacturing_order_process_type_id' => $type_id
+                    'manufacturing_order_process_type_id' => $type_id,
+                    'manage_user_start' => $userId
                 ]);
             }
 
@@ -302,7 +344,8 @@ class ManufacturingOrderProcessController extends Controller
             ->update([
                 'manufacturing_order_process_status_id' => 4,
                 'end_time' => now(),
-                'remarks' => $remarks
+                'remarks' => $remarks,
+                'manage_user_stop' => $userId
             ]);
         }
 
@@ -324,14 +367,17 @@ class ManufacturingOrderProcessController extends Controller
                     'manufacturing_order_process_id' => $process_id,
                     'manufacturing_order_process_status_id' => 3,
                     'start_time' => now(),
-                    'end_time' => now()
+                    'end_time' => now(),
+                    'manage_user_start' => $userId,
+                    'manage_user_stop' => $userId
                 ]);
             } else {
                 ManufacturingOrderProcessDuration::where('id', $latest->id)
                 ->update([
                     'manufacturing_order_process_status_id' => 3,
                     'manage_user_stop' => $employee_rfid,
-                    'end_time' => now()
+                    'end_time' => now(),
+                    'manage_user_stop' => $userId
                 ]);
             }
 

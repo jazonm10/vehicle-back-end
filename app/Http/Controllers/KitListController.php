@@ -307,17 +307,18 @@ class KitListController extends Controller implements HasMiddleware
 
                     // auto generate kit serial
                     // $mo_quantity = (int) $value["mo_quantity"];
+                    $mo_quantity = 20;
                     // $serialized = $value["track"];
                     // if (in_array($serialized, ['Serialized', 'Common Item - Not Tracked'])) {
-                    //     for ($i = 0; $i < $mo_quantity; $i++) {
+                        for ($i = 0; $i < $mo_quantity; $i++) {
 
-                    //         KitItemSerialNumber::create([
-                    //             'kit_list_item_id' => $res_item->id,
-                    //             'kit_list_item_serial_number_status_id' => 1,
-                    //             'kit_list_part_serial_number' => $this->generateSerial(),
-                    //             'is_scan' => 1
-                    //         ]);
-                    //     }
+                            KitItemSerialNumber::create([
+                                'kit_list_item_id' => $res_item->id,
+                                'kit_list_item_serial_number_status_id' => 1,
+                                'kit_list_part_serial_number' => $this->generateSerial(),
+                                'is_scan' => 1
+                            ]);
+                        }
                     // }
 
                     KitListItemLog::create([
