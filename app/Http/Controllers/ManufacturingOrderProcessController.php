@@ -7,6 +7,7 @@ use App\Models\ManufacturingOrderProcess;
 use App\Models\ManufacturingOrderSubProcess;
 use App\Models\ManufacturingOrderProcessDuration;
 use App\Models\ManufacturingOrderProcessCheckList;
+use App\Models\ManufacturingOrderProcessCheckListLog;
 use App\Models\KitItemSerialNumber;
 use App\Models\ManufacturingOrderSerial;
 use App\Models\TorqueRecord;
@@ -93,6 +94,28 @@ class ManufacturingOrderProcessController extends Controller
 
             $licenses = auth()->user()?->employee?->licenses;
 
+            // if (!$licenses?->isEmpty()) {
+            //     return response([
+            //         "errors" => [
+            //             "status" => [
+            //                 "You don’t have a license for this process."
+            //             ]
+            //         ],
+            //         "message" => "You don’t have a license for this process."
+            //     ], 422);
+            // }
+
+            if (empty($station[0]['license'])) {
+                return response([
+                    "errors" => [
+                        "status" => [
+                            "License not set for this process."
+                        ]
+                    ],
+                    "message" => "License not set for this process."
+                ], 422);
+            }
+
             foreach ($licenses as $index => $license) {
                 if ($station[0]['license']['id'] == $license['license_id']) {
                     $expiryDate = Carbon::parse($license['expiry_date']);
@@ -100,6 +123,15 @@ class ManufacturingOrderProcessController extends Controller
                     if ($expiryDate->isFuture()) {
                         // ✅ License is valid
                         return $station;
+                    } else {
+                       return response([
+                            "errors" => [
+                                "status" => [
+                                    "License is expired"
+                                ]
+                            ],
+                            "message" => "License is expired"
+                        ], 422);
                     }
                 }
             }
@@ -108,10 +140,10 @@ class ManufacturingOrderProcessController extends Controller
             return response([
                 "errors" => [
                     "status" => [
-                        "License is expired"
+                        "You don’t have a license for this process."
                     ]
                 ],
-                "message" => "License is expired"
+                "message" => "You don’t have a license for this process."
             ], 422);
         }
 
@@ -567,16 +599,22 @@ class ManufacturingOrderProcessController extends Controller
     public function view_check_list(Request $request)
     {
 
-        $process_id = $request->input('process_id');
+        $check_list_id = $request->input('check_list_id');
 
-        // return ManufacturingOrderProcess::where('id', $process_id)
-        // ->with(['status', 'sub_process', 'duration', 'check_list'])
-        // ->first();
-
-        return ManufacturingOrderProcess::where('id', $process_id)
-        ->with(['status', 'check_list', 'duration'])
+        return ManufacturingOrderProcessCheckList::where('id', $check_list_id)
+        ->with(['status', 'logs'])
         ->first();
     }
+
+    // public function view_check_list(Request $request)
+    // {
+
+    //     $process_id = $request->input('process_id');
+
+    //     return ManufacturingOrderProcess::where('id', $process_id)
+    //     ->with(['status', 'check_list', 'duration'])
+    //     ->first();
+    // }
 
     public function material_assign_serial(Request $request)
     {
@@ -803,6 +841,7 @@ class ManufacturingOrderProcessController extends Controller
         $id = $request->input('id');
         $remarks = $request->input('remarks');
         $status_id = $request->input('status_id', 1);
+        $userId = auth()->id();
 
         $check_list = ManufacturingOrderProcessCheckList::find($id);
         $check_list->update([
@@ -810,7 +849,31 @@ class ManufacturingOrderProcessController extends Controller
             'manufacturing_order_process_check_list_status_id' => $status_id
         ]);
 
-        return ManufacturingOrderProcessCheckList::with(['status'])
+        $logs = ManufacturingOrderProcessCheckListLog::create([
+            'manufacturing_order_process_check_list_id' => $id,
+            'manufacturing_order_process_check_list_status_id' => $status_id,
+            'remarks' => $remarks,
+            'job' => '[]',
+            'manage_user' => $userId
+        ]);
+
+        if ($request->hasFile('files')) {
+
+            // If you want to REMOVE old images first
+            // $result->clearMediaCollection('product');
+
+            foreach ($request->file('files') as $file) {
+                $extension = $file->getClientOriginalExtension(); // jpg, jpeg, png, etc.
+
+                $logs->addMedia($file)
+                ->usingFileName(
+                    'SIGN_' . $id . '_' . now()->format('YmdHis') . '.' . $extension
+                )
+                ->toMediaCollection('check-list-log');
+            }
+        }
+
+        return ManufacturingOrderProcessCheckList::with(['status', 'logs'])
         ->find($id);
     }
 
