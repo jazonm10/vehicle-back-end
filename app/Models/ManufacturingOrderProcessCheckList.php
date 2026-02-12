@@ -24,6 +24,7 @@ class ManufacturingOrderProcessCheckList extends Model implements HasMedia
         'manufacturing_order_id', 'manufacturing_order_station_id', 'manufacturing_order_process_id', 'manufacturing_order_process_check_list_status_id', 'check_items', 'remarks'
     ];
 
+
     public function status()
     {
         return $this->belongsTo('App\Models\ManufacturingOrderProcessCheckListStatus', 'manufacturing_order_process_check_list_status_id', 'id');

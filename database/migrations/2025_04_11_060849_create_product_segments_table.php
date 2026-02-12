@@ -22,6 +22,7 @@ return new class extends Migration
             $table->boolean('is_active')->default(true);
             $table->string('product_code')->nullable();
             $table->integer('order_by_id')->nullable();
+            $table->boolean('is_traveler')->default(false);
             $table->timestamps();
         });
     }

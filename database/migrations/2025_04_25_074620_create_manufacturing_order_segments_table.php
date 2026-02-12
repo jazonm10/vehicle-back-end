@@ -18,6 +18,7 @@ return new class extends Migration
             $table->integer('manufacturing_order_segment_status_id');
             $table->string('name')->nullable();
             $table->boolean('is_build_america_buy_america')->default(true);
+            $table->boolean('is_traveler')->default(false);
             $table->timestamps();
         });
     }

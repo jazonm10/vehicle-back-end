@@ -15,7 +15,8 @@ class ManufacturingOrderSegment extends Model
         'manufacturing_order_id',
         'manufacturing_order_segment_status_id',
         'name',
-        'is_build_america_buy_america'
+        'is_build_america_buy_america',
+        'is_traveler'
     ];
 
     public function station()

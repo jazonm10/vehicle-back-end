@@ -13,6 +13,13 @@ class Product extends Model implements HasMedia
     /** @use HasFactory<\Database\Factories\ProductFactory> */
     use HasFactory, InteractsWithMedia;
 
+    public function registerMediaCollections(): void
+    {
+        $this
+            ->addMediaCollection('product-traveler-template')
+            ->useDisk('dropbox');  // or rely on default disk
+    }
+
     protected $fillable = [
         'product_item_id',
         'product_status_id',

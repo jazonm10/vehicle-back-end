@@ -18,7 +18,9 @@ class ProductSegment extends Model
         'is_serial',
         'is_active',
         'is_any',
-        'product_code'
+        'product_code',
+        'order_by_id',
+        'is_traveler'
     ];
 
     public function station()

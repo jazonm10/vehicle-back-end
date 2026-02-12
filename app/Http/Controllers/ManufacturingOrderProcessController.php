@@ -94,16 +94,16 @@ class ManufacturingOrderProcessController extends Controller
 
             $licenses = auth()->user()?->employee?->licenses;
 
-            // if (!$licenses?->isEmpty()) {
-            //     return response([
-            //         "errors" => [
-            //             "status" => [
-            //                 "You don’t have a license for this process."
-            //             ]
-            //         ],
-            //         "message" => "You don’t have a license for this process."
-            //     ], 422);
-            // }
+            if (!$station) {
+                return response([
+                    "errors" => [
+                        "status" => [
+                            "Serial not found."
+                        ]
+                    ],
+                    "message" => "Serial not found."
+                ], 422);
+            }
 
             if (empty($station[0]['license'])) {
                 return response([

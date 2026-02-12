@@ -87,7 +87,8 @@ class ProductController extends Controller implements HasMiddleware
             $respond->with(['product_item', 'status']);
         }
 
-        return $respond->paginate($request->input('per_row'));
+        return $respond->with(['media'])
+        ->paginate($request->input('per_row'));
     }
 
     /**
@@ -151,7 +152,7 @@ class ProductController extends Controller implements HasMiddleware
         $file = $request->hasFile('file');
         if ($file) {
             $result->addMedia($request->file('file'))
-            ->toMediaCollection('product', 'product');
+            ->toMediaCollection('product-traveler-template');
         }
 
         if ($result) {
@@ -293,11 +294,21 @@ class ProductController extends Controller implements HasMiddleware
         $result = Product::find($product->id);
         $result->update($request->all());
 
+        // $file = $request->hasFile('file');
+        // if ($file) {
+        //     $result->clearMediaCollection('product'); // Delete old image
+        //     $result->addMedia($request->file('file'))
+        //     ->toMediaCollection('product', 'product'); // Add new image
+        // }
+
         $file = $request->hasFile('file');
         if ($file) {
-            $result->clearMediaCollection('product'); // Delete old image
+            // $result->clearMediaCollection('product-station'); // Delete old image
+            // $result->addMedia($request->file('file'))
+            // ->toMediaCollection('product-station', 'product-station'); // Add new image
+            $result->clearMediaCollection('product-traveler-template'); // Delete old image
             $result->addMedia($request->file('file'))
-            ->toMediaCollection('product', 'product'); // Add new image
+            ->toMediaCollection('product-traveler-template');
         }
 
         if ($result) {
