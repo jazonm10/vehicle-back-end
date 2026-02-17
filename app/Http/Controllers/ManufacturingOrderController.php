@@ -307,7 +307,8 @@ class ManufacturingOrderController extends Controller implements HasMiddleware
             $segment_result = ManufacturingOrderSegment::create([
                 'manufacturing_order_id' => $manufacture_order->id,
                 'manufacturing_order_segment_status_id' => 1,
-                'name' => $segment_value['name']
+                'name' => $segment_value['name'],
+                'is_traveler' => $segment_value['is_traveler']
             ]);
             $station = $segment_value['station'];
             foreach ($station as $station_key=>$station_value) {
@@ -443,7 +444,8 @@ class ManufacturingOrderController extends Controller implements HasMiddleware
             $segment_result = ManufacturingOrderSegment::create([
                 'manufacturing_order_id' => $manufacture_order->id,
                 'manufacturing_order_segment_status_id' => 1,
-                'name' => $segment_value['name']
+                'name' => $segment_value['name'],
+                'is_traveler' => $segment_value['is_traveler']
             ]);
             $station = $segment_value['station'];
             foreach ($station as $station_key=>$station_value) {

@@ -87,9 +87,9 @@ class ManufacturingOrderProcessController extends Controller
 
         if ($check_license) {
             $station = ManufacturingOrderStation::where('serial_number', $serial_number)
-            // ->when($sequence_number, fn($q) => $q->where('sequence_number', $sequence_number))
+            ->when($sequence_number, fn($q) => $q->where('manufacturing_order_segment_sequence_number', $sequence_number))
             ->with(['process', 'license', 'duration'])
-            ->orderByDesc('id')
+            // ->orderByDesc('id')
             ->get();
 
             $licenses = auth()->user()?->employee?->licenses;
@@ -106,14 +106,19 @@ class ManufacturingOrderProcessController extends Controller
             }
 
             if (empty($station[0]['license'])) {
-                return response([
-                    "errors" => [
-                        "status" => [
-                            "License not set for this process."
-                        ]
-                    ],
-                    "message" => "License not set for this process."
-                ], 422);
+                // return response([
+                //     "errors" => [
+                //         "status" => [
+                //             "License not set for this process."
+                //         ]
+                //     ],
+                //     "message" => "License not set for this process."
+                // ], 422);
+                return ManufacturingOrderStation::where('serial_number', $serial_number)
+                ->when($sequence_number, fn($q) => $q->where('manufacturing_order_segment_sequence_number', $sequence_number))
+                ->with(['process', 'license', 'duration'])
+                // ->orderByDesc('id')
+                ->get();
             }
 
             foreach ($licenses as $index => $license) {
@@ -148,9 +153,9 @@ class ManufacturingOrderProcessController extends Controller
         }
 
         return ManufacturingOrderStation::where('serial_number', $serial_number)
-            // ->when($sequence_number, fn($q) => $q->where('sequence_number', $sequence_number))
+            ->when($sequence_number, fn($q) => $q->where('manufacturing_order_segment_sequence_number', $sequence_number))
             ->with(['process', 'license', 'duration'])
-            ->orderByDesc('id')
+            // ->orderByDesc('id')
             ->get();
 
 

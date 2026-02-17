@@ -30,6 +30,11 @@ class ManufacturingOrderStation extends Model
         'license_id'
     ];
 
+    public function segment()
+    {
+        return $this->belongsTo('App\Models\ManufacturingOrderSegment', 'manufacturing_order_segment_id');
+    }
+
     public function product_station()
     {
         return $this->belongsTo('App\Models\ProductSegmentStation', 'product_station_id')
