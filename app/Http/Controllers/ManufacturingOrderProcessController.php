@@ -116,7 +116,7 @@ class ManufacturingOrderProcessController extends Controller
                 // ], 422);
                 return ManufacturingOrderStation::where('serial_number', $serial_number)
                 ->when($sequence_number, fn($q) => $q->where('manufacturing_order_segment_sequence_number', $sequence_number))
-                ->with(['process', 'license', 'duration'])
+                ->with(['process', 'license', 'duration', 'segment'])
                 // ->orderByDesc('id')
                 ->get();
             }
@@ -154,7 +154,7 @@ class ManufacturingOrderProcessController extends Controller
 
         return ManufacturingOrderStation::where('serial_number', $serial_number)
             ->when($sequence_number, fn($q) => $q->where('manufacturing_order_segment_sequence_number', $sequence_number))
-            ->with(['process', 'license', 'duration'])
+            ->with(['process', 'license', 'duration', 'segment'])
             // ->orderByDesc('id')
             ->get();
 
