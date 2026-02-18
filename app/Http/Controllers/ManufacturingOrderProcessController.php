@@ -77,7 +77,7 @@ class ManufacturingOrderProcessController extends Controller
     {
         $check_license = $request->input('check_license');
 
-        $sequence_number = $request->input('sequence_number');
+        $sequence_number = $request->input('sequence_number', 1);
         $serial_number = $request->input('serial_number');
 
         // return [
