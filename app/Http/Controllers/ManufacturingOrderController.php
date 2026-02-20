@@ -13,6 +13,7 @@ use App\Models\ManufacturingOrderProcess;
 use App\Models\ManufacturingOrderProcessDuration;
 use App\Models\ManufacturingOrderSerial;
 use App\Models\ManufacturingOrderProcessCheckList;
+use App\Models\ManufacturingOrderProcessCheckListLog;
 
 use App\Models\ManufacturingOrderSubProcess;
 use App\Models\ManufacturingOrderSubProcessInternalPartNumber;
@@ -525,6 +526,7 @@ class ManufacturingOrderController extends Controller implements HasMiddleware
 
         ManufacturingOrderProcessDuration::truncate();
         ManufacturingOrderProcessCheckList::truncate();
+        ManufacturingOrderProcessCheckListLog::truncate();
         ManufacturingOrderSubProcessTorque::truncate();
         KitList::truncate();
         KitListItem::truncate();
