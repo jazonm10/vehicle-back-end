@@ -16,9 +16,9 @@ class SettingSeeder extends Seeder
     {
         Setting::truncate();
         Setting::create([
-            'name' => 'BTC Power Cebu Inc.',
-            'address' => 'MEPZ1 Main Rd, MEPZ 1, Lapu-Lapu City, Cebu',
-            'contact' => '(032) 383 9299',
+            'name' => 'Your Company Name',
+            'address' => 'Your Company Address',
+            'contact' => 'Your Company Contact Number',
             'tin_number' => '',
             'license_key' => '',
             'logo_link' => ''

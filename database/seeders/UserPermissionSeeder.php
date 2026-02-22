@@ -26,58 +26,18 @@ class UserPermissionSeeder extends Seeder
     {
         $user = ['menu user', 'create user', 'edit user', 'view user', 'manage user password', 'manage user permission'];
 
-        $kit = ['menu kit', 'create kit', 'edit kit', 'view kit'];
-        $kit_item = ['menu kit item', 'create kit item', 'edit kit item', 'view kit item'];
-        $kit_item_serial = ['menu kit item serial', 'create kit item serial', 'edit kit item serial', 'view kit item serial'];
-
-        $product = ['menu product', 'create product', 'edit product', 'view product'];
-        $product_segment = ['menu product segment', 'create product segment', 'edit product segment', 'view product segment'];
-        $product_segment_process = ['menu product segment process', 'create product segment process', 'edit product segment process', 'view product segment process'];
-
-        $product_item = ['menu product item', 'create product item', 'edit product item', 'view product item'];
-
-        $manufacture_order = ['menu manufacture order', 'create manufacture order', 'edit manufacture order', 'view manufacture order'];
-        $manufacture_order_segment = ['menu manufacture order segment', 'create manufacture order segment', 'edit manufacture order segment', 'view manufacture order segment'];
-
-        $torque_tools = ['menu torque tools', 'create torque tools', 'edit torque tools', 'view torque tools'];
-
-        $quality_inspection = ['menu quality inspection', 'create quality inspection', 'edit quality inspection', 'view quality inspection'];
-
-        $manage_license = ['menu license', 'create license', 'edit license', 'view license'];
-        $manage_employee_license = ['menu employee license', 'create employee license', 'edit employee license', 'view employee license'];
-
-        $employee = ['menu employee', 'create employee', 'edit employee', 'view employee'];
-        $department = ['menu department', 'create department', 'edit department', 'view department'];
+        $vehicle = ['menu vehicle', 'create vehicle', 'edit vehicle', 'view vehicle'];
+        $customer = ['menu customer', 'create customer', 'edit customer', 'view customer'];
+        $sales = ['menu sales', 'create sales', 'edit sales', 'view sales'];
 
         $setting = ['menu setting', 'create setting', 'edit setting', 'view setting'];
 
         $permissions = array_merge(
             $user,
 
-            $kit,
-            $kit_item,
-            $kit_item_serial,
-
-            $product,
-            $product_segment,
-            $product_segment_process,
-
-            $product_item,
-
-            $manufacture_order,
-            $manufacture_order_segment,
-
-            $torque_tools,
-
-            $quality_inspection,
-
-            $setting,
-
-            $manage_license,
-            $manage_employee_license,
-
-            $employee,
-            $department
+            $vehicle,
+            $customer,
+            $sales
         );
 
         foreach ($permissions as $key=>$value) {
@@ -89,22 +49,16 @@ class UserPermissionSeeder extends Seeder
         $permission['admin'] = $permissions;
         $permission['user'] = $permissions;
 
-        $permission['process_engineer'] = array_merge(
-            $product, $product_segment, $product_segment_process,
-            $manufacture_order, $manufacture_order_segment
+        $permission['manager'] = array_merge(
+            $vehicle,
+            $customer,
+            $sales
         );
-        $permission['operator'] = array_merge(
-            $product, $product_segment, $product_segment_process,
-            $manufacture_order, $manufacture_order_segment
-        );
-        $permission['quality'] = array_merge(
-            $quality_inspection,
-            $product, $product_segment, $product_segment_process,
-            $manufacture_order, $manufacture_order_segment
-        );
-        $permission['testing'] = array_merge(
-            $manage_license, $manage_employee_license,
-            $employee, $department, $product_item
+        
+        $permission['employee'] = array_merge(
+            $vehicle,
+            $customer,
+            $sales
         );
 
         $role = Role::create(['name' => 'super_admin', 'guard_name' => 'api']);
@@ -116,17 +70,11 @@ class UserPermissionSeeder extends Seeder
         $role = Role::create(['name' => 'user', 'guard_name' => 'api']);
         $role->givePermissionTo($permission['user']);
 
-        $role = Role::create(['name' => 'process_engineer', 'guard_name' => 'api']);
-        $role->givePermissionTo($permission['process_engineer']);
+        $role = Role::create(['name' => 'manager', 'guard_name' => 'api']);
+        $role->givePermissionTo($permission['manager']);
 
-        $role = Role::create(['name' => 'operator', 'guard_name' => 'api']);
-        $role->givePermissionTo($permission['operator']);
-
-        $role = Role::create(['name' => 'quality', 'guard_name' => 'api']);
-        $role->givePermissionTo($permission['quality']);
-
-        $role = Role::create(['name' => 'testing', 'guard_name' => 'api']);
-        $role->givePermissionTo($permission['testing']);
+        $role = Role::create(['name' => 'employee', 'guard_name' => 'api']);
+        $role->givePermissionTo($permission['employee']);
 
         $list_role = Role::all()->pluck('name');
 
@@ -135,52 +83,13 @@ class UserPermissionSeeder extends Seeder
 
             $data = [
                 'name' => $value,
-                'email' => $value . '@btcpower.com',
+                'email' => $value . '@company_name.com',
                 'password' => Hash::make('password'),
                 'rfid_no' => $faker->unique()->ean8
             ];
             $user = User::create($data);
             $user->assignRole($value);
             $user->givePermissionTo($permission[$value]);
-
-            if (!in_array($value, ['super_admin', 'admin'])) {
-                Employee::create([
-                    'user_id' => $user->id,
-                    'employee_id_no' => $faker->unique()->ean8,
-                    'department_id' => 1
-                ]);
-            }
-
-            // $admin = array_merge(
-            //     $user,
-            //     $setting
-            // );
-            // $operator = array_merge(
-            //     $kit,
-            //     $kit_item,
-            //     $kit_item_serial,
-
-            //     $product,
-            //     $product_segment,
-            //     $product_segment_process,
-
-            //     $manufacture_order,
-            //     $manufacture_order_segment,
-
-            //     $torque_tools
-            // );
-            // if ($value == 'operator') {
-            //     $user->revokePermissionTo(array_merge(
-            //         $admin,
-            //         $quality_inspection
-            //     ));
-            // }
-            // if ($value == 'operator') {
-            //     $user->revokePermissionTo(array_merge(
-            //         $operator,
-            //         $quality_inspection
-            //     ));
-            // }
 
             $profile = Profile::create([
                 'user_id' => $user->id,
@@ -212,38 +121,5 @@ class UserPermissionSeeder extends Seeder
             ]);
 
         }
-
-        // $user_file = public_path() . "/user.json";
-        // $user_file = file_get_contents($user_file);
-        // $user = json_decode($user_file, true);
-
-        // foreach ($user as $key=>$value) {
-        //     var_dump('create user based on role ' . $value['employee_id']);
-        //     $data = [
-        //         'name' => $value['user_name'],
-        //         'email' => $value['email_address'],
-        //         'password' => Hash::make($value['employee_id']),
-        //         'rfid_no' => $value['rfid_no'],
-        //         'employee_id' => $value['employee_id'],
-        //         'job_title' => $value['job_title']
-        //     ];
-        //     $user = User::create($data);
-        //     $user->assignRole('user');
-        //     $user->givePermissionTo($permission['user']);
-
-        //     $profile_details = [
-        //         'user_id' => $user->id,
-        //         'first_name' => $value['first_name'],
-        //         'middle_name' => $value['middle_name'],
-        //         'last_name' => $value['last_name'],
-        //         'gender' => $value['gender'],
-        //         'birth_date' => $value['birthdate'],
-        //         'contact_number' => $value['contact'],
-        //         'permanent_address' => '',
-        //         'present_address' => ''
-        //     ];
-        //     $profile = new Profile($profile_details);
-        //     $profile->save();
-        // }
     }
 }

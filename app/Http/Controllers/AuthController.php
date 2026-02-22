@@ -85,7 +85,7 @@ class AuthController extends Controller
         $field = filter_var($login, FILTER_VALIDATE_EMAIL) ? 'email' : 'name';
 
         $user = User::where($field, $login)
-        ->with(['permissions', 'settings', 'profile', 'employee'])
+        ->with(['permissions', 'settings', 'profile'])
         ->first();
 
         if (!$user || !Hash::check($request->password, $user->password)) {
